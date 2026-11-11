@@ -3,7 +3,7 @@ use crate::runtime::runtime_client;
 use chrono::{TimeZone, Utc};
 use jiff::Timestamp;
 use kova::Error;
-use kova::codec::{Compatible, Encode, Static, Value};
+use kova::codec::{Encode, Value, codec, compatible};
 use kova::dsl::func::{JsonbAgg, JsonbBuildObject};
 use kova::query::Select;
 use models::runtime::comment::Comment;
@@ -19,12 +19,13 @@ use uuid::Uuid;
 
 // Custom type that intentionally fails in `Encode` to test `OperandNode::Error` deferred propagation.
 struct FailingPgParam;
-impl Compatible<Static<String>, AppCodec> for Static<FailingPgParam> {}
-impl<'a> Encode<'a, AppCodec> for FailingPgParam {
-    fn encode(self) -> kova::Result<Value<'a>> {
+impl Encode<AppCodec> for FailingPgParam {
+    fn encode(&self) -> kova::Result<Value<'_>> {
         Err(Error::ValidationError("Postgres encode rejected".into()))
     }
 }
+codec!(AppCodec, encode: FailingPgParam);
+compatible!(AppCodec, FailingPgParam => String);
 
 #[tokio::test]
 async fn pg_wire_protocol_primitives_and_error_variants() {

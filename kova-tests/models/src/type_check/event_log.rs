@@ -2,12 +2,12 @@ use chrono::{DateTime, Utc};
 use jiff::Timestamp;
 use kova::Result;
 use kova::codec::{Decode, Encode};
+use kova::dsl::Column;
 use kova::types::{ColumnMeta, Database, Engine, FromRow, Model, Relation, Row};
-use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use url::Url;
 use uuid::Uuid;
-use kova::dsl::Column;
 
 #[derive(Clone)]
 pub struct EventLog {
@@ -48,12 +48,12 @@ impl<X> FromRow<Engine, X> for EventLog
 impl<X> Model<Engine, X> for EventLog
     where
         Self: FromRow<Engine, X>,
-        for<'a> &'a Uuid: Encode<'a, X>,
-        for<'a> &'a String: Encode<'a, X>,
-        for<'a> &'a DateTime<Utc>: Encode<'a, X>,
-        for<'a> &'a Timestamp: Encode<'a, X>,
-        for<'a> &'a Url: Encode<'a, X>,
-        for<'a> &'a HashMap<String, String>: Encode<'a, X> {
+        Uuid: Encode<X>,
+        String: Encode<X>,
+        DateTime<Utc>: Encode<X>,
+        Timestamp: Encode<X>,
+        Url: Encode<X>,
+        HashMap<String, String>: Encode<X> {
     const COLUMNS_META: &'static [ColumnMeta] = &[
         ColumnMeta::new("event_log", "id", true),
         ColumnMeta::new("event_log", "description", false),
@@ -64,12 +64,12 @@ impl<X> Model<Engine, X> for EventLog
     ];
 
     fn write_values<'a>(&'a self, out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<()> {
-        out.push(Encode::<'a, X>::encode(&self.id)?);
-        out.push(Encode::<'a, X>::encode(&self.description)?);
-        out.push(Encode::<'a, X>::encode(&self.created_at)?);
-        out.push(Encode::<'a, X>::encode(&self.updated_at)?);
-        out.push(Encode::<'a, X>::encode(&self.website)?);
-        out.push(Encode::<'a, X>::encode(&self.metadata)?);
+        out.push(Encode::<X>::encode(&self.id)?);
+        out.push(Encode::<X>::encode(&self.description)?);
+        out.push(Encode::<X>::encode(&self.created_at)?);
+        out.push(Encode::<X>::encode(&self.updated_at)?);
+        out.push(Encode::<X>::encode(&self.website)?);
+        out.push(Encode::<X>::encode(&self.metadata)?);
         Ok(())
     }
 }

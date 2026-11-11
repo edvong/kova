@@ -71,14 +71,11 @@ error[E0599]: no method named `srf` found for struct `kova::query::Select<'_, mo
 error[E0599]: no method named `srf` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddJoin, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/select_tag_and_srf.rs:28:10
    |
-25 |       let _ = client
-   |  _____________-
-26 | |         .select::<User>()
-27 | |         .inner_join::<Order>(Order::user_id.eq(User::id))
-28 | |         .srf(JsonEach(User::name));
-   | |         -^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddJoin, ()>`
-   | |_________|
-   |
+25 |     let _ = client
+26 |         .select::<User>()
+27 |         .inner_join::<Order>(Order::user_id.eq(User::id))
+28 |         .srf(JsonEach(User::name));
+   |          ^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddJoin, ()>`
    |
    = note: the method was found for
            - `kova::query::Select<'a, T, D, kova_sqlite::query::select::JustAddFrom, X>`
@@ -87,14 +84,11 @@ error[E0599]: no method named `srf` found for struct `kova::query::Select<'_, mo
 error[E0599]: no method named `srf` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/select_tag_and_srf.rs:34:10
    |
-31 |       let _ = client
-   |  _____________-
-32 | |         .select::<User>()
-33 | |         .srf(JsonEach(User::name))
-34 | |         .srf(JsonEach(User::name));
-   | |         -^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
-   | |_________|
-   |
+31 |     let _ = client
+32 |         .select::<User>()
+33 |         .srf(JsonEach(User::name))
+34 |         .srf(JsonEach(User::name));
+   |          ^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
    |
    = note: the method was found for
            - `kova::query::Select<'a, T, D, kova_sqlite::query::select::JustAddFrom, X>`
@@ -151,15 +145,12 @@ help: some of the expressions' fields have a method of the same name
 error[E0599]: no method named `tag` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/select_tag_and_srf.rs:43:10
    |
-39 |       let _ = client
-   |  _____________-
-40 | |         .select::<User>()
-41 | |         .inner_join::<Order>(Order::user_id.eq(User::id))
-42 | |         .tag::<T1>()
-43 | |         .tag::<T2>();
-   | |         -^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
-   | |_________|
-   |
+39 |     let _ = client
+40 |         .select::<User>()
+41 |         .inner_join::<Order>(Order::user_id.eq(User::id))
+42 |         .tag::<T1>()
+43 |         .tag::<T2>();
+   |          ^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
    |
    = note: the method was found for
            - `kova::query::Select<'a, T, D, kova_sqlite::query::select::JustAddFrom, X>`

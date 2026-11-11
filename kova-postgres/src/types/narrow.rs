@@ -1,4 +1,4 @@
-use crate::types::{Decode, Encode, Postgres, Value};
+use crate::types::{Decode, Encode, EncodeParam, Postgres, Value};
 use kova_kernel::types::{FromValue, IntoValue};
 use kova_kernel::{Error, Result, impl_platform_decode_only, impl_platform_prim_codec};
 use std::convert::TryFrom;

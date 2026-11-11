@@ -1,5 +1,5 @@
 use kova::Error;
-use kova::codec::{Decode, Value, decode_column};
+use kova::codec::{Decode, Value, codec};
 use models::type_check::post_view::{Author, CommentDto};
 
 pub struct ViewCodec;
@@ -14,7 +14,6 @@ impl Decode<ViewCodec> for Author {
         }
     }
 }
-decode_column!(ViewCodec, Author);
 
 impl Decode<ViewCodec> for Vec<CommentDto> {
     fn decode(value: Value<'_>) -> kova::Result<Self> {
@@ -26,4 +25,5 @@ impl Decode<ViewCodec> for Vec<CommentDto> {
         }
     }
 }
-decode_column!(ViewCodec, Vec<CommentDto>);
+
+codec!(ViewCodec, decode: Author, Vec<CommentDto>);

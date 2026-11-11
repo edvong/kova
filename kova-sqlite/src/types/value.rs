@@ -44,6 +44,17 @@ impl<'a> Value<'a> {
             Value::Blob(cow) => Value::Blob(Cow::Borrowed(cow.as_ref())),
         }
     }
+
+    #[inline(always)]
+    pub fn into_owned<'b>(self) -> Value<'b> {
+        match self {
+            Value::Null => Value::Null,
+            Value::Int8(i) => Value::Int8(i),
+            Value::Float8(f) => Value::Float8(f),
+            Value::Text(cow) => Value::Text(Cow::Owned(cow.into_owned())),
+            Value::Blob(cow) => Value::Blob(Cow::Owned(cow.into_owned())),
+        }
+    }
 }
 
 impl<'a> ToSql for Value<'a> {

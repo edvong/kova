@@ -9,7 +9,7 @@ readme = false
 license.workspace = true
 repository.workspace = true
 keywords.workspace = true
-categories.workspace = true
+categories = ["database"]
 
 [dependencies]
 kova-kernel = { workspace = true }
@@ -18,3 +18,4 @@ rusqlite = { workspace = true, features = ["functions"] }
 [features]
 default = []
 narrow-cast = []
+bundled = ["rusqlite/bundled"]

@@ -22,8 +22,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:218:16
     |
+214 | impl<'a, T: TypedNode> Node<T> {
+215 |     #[inline(always)]
 216 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Postgres, T::Output, X>>
-    |            --- required by a bound in this associated function
 217 |         where
 218 |             T: CanMath<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`
@@ -52,8 +53,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::sub`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:226:16
     |
+214 | impl<'a, T: TypedNode> Node<T> {
+...
 224 |     pub fn sub<V, K, X>(self, v: V) -> Node<Math<'a, Postgres, T::Output, X>>
-    |            --- required by a bound in this associated function
 225 |         where
 226 |             T: CanMath<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::sub`
@@ -82,8 +84,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `uuid::Uuid
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:218:16
     |
+214 | impl<'a, T: TypedNode> Node<T> {
+215 |     #[inline(always)]
 216 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Postgres, T::Output, X>>
-    |            --- required by a bound in this associated function
 217 |         where
 218 |             T: CanMath<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`
@@ -112,8 +115,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::increment`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:299:16
     |
+278 | impl<'a, T> Node<T>
+...
 297 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
-    |            --------- required by a bound in this associated function
 298 |         where
 299 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
@@ -142,8 +146,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::increment`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:299:16
     |
+278 | impl<'a, T> Node<T>
+...
 297 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
-    |            --------- required by a bound in this associated function
 298 |         where
 299 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
@@ -172,8 +177,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `bool`
 note: required by a bound in `Node::<T>::decrement`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:310:16
     |
+278 | impl<'a, T> Node<T>
+...
 308 |     pub fn decrement<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
-    |            --------- required by a bound in this associated function
 309 |         where
 310 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::decrement`
@@ -201,8 +207,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -232,8 +239,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -261,8 +269,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -290,8 +299,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -319,8 +329,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -349,8 +360,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:198:16
     |
+194 | impl<'a, T: TypedNode> Node<T> {
+195 |     #[inline(always)]
 196 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ---- required by a bound in this associated function
 197 |         where
 198 |             T: CanString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -380,8 +392,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
 note: required by a bound in `Node::<T>::ilike`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:356:16
     |
+352 | impl<'a, T: TypedNode> Node<T> {
+353 |     #[inline(always)]
 354 |     pub fn ilike<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ----- required by a bound in this associated function
 355 |         where
 356 |             T: CanPgString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^^ required by this bound in `Node::<T>::ilike`
@@ -410,8 +423,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:198:16
     |
+194 | impl<'a, T: TypedNode> Node<T> {
+195 |     #[inline(always)]
 196 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ---- required by a bound in this associated function
 197 |         where
 198 |             T: CanString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -441,8 +455,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
 note: required by a bound in `Node::<T>::matches`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:378:16
     |
+352 | impl<'a, T: TypedNode> Node<T> {
+...
 376 |     pub fn matches<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ------- required by a bound in this associated function
 377 |         where
 378 |             T: CanPgString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^^ required by this bound in `Node::<T>::matches`
@@ -472,8 +487,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uu
 note: required by a bound in `Node::<T>::ilike`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:356:16
     |
+352 | impl<'a, T: TypedNode> Node<T> {
+353 |     #[inline(always)]
 354 |     pub fn ilike<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ----- required by a bound in this associated function
 355 |         where
 356 |             T: CanPgString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^^ required by this bound in `Node::<T>::ilike`
@@ -501,8 +517,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -532,8 +549,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -561,8 +579,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -590,8 +609,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -620,8 +640,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i64`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:198:16
     |
+194 | impl<'a, T: TypedNode> Node<T> {
+195 |     #[inline(always)]
 196 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            ---- required by a bound in this associated function
 197 |         where
 198 |             T: CanString<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -649,8 +670,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -678,8 +700,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -708,8 +731,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:218:16
     |
+214 | impl<'a, T: TypedNode> Node<T> {
+215 |     #[inline(always)]
 216 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Postgres, T::Output, X>>
-    |            --- required by a bound in this associated function
 217 |         where
 218 |             T: CanMath<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`

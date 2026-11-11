@@ -6,26 +6,26 @@ error[E0277]: cannot convert `i128` into SQL argument(s) of type `kova_kernel::d
    |                                           |
    |                                           required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `i128`
+   = help: the trait `EncodeParam<'_>` is not implemented for `i128`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, i128, ()>`
    = note: required for `i128` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -38,26 +38,26 @@ error[E0277]: cannot convert `u128` into SQL argument(s) of type `kova_kernel::d
    |                                           |
    |                                           required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `u128`
+   = help: the trait `EncodeParam<'_>` is not implemented for `u128`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, u128, ()>`
    = note: required for `u128` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -71,31 +71,32 @@ error[E0277]: cannot extract `i128` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `i128`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `i128` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), i128)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
 help: the following other types implement trait `DecodeColumn<DB, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:43:13
+   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:79:13
     |
- 43 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
+ 79 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |             |
     |             `f64`
     |             `i32`
     |             `i64`
     |
-   ::: /Users/me/Workspace/kova/kova-sqlite/src/types/codec.rs:26:1
+   ::: /Users/me/Workspace/kova/kova-sqlite/src/types/codec.rs:42:1
     |
- 26 | impl_platform_codec!(Sqlite, i32, i64, f64, bool, String, Vec<u8>);
+ 42 | impl_platform_codec!(Sqlite, i32, i64, f64, bool, String, Vec<u8>);
     | ------------------------------------------------------------------ in this macro invocation
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:228:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 226 |     pub fn load_in<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 227 |         where
 228 |             U: DecodeColumn<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
-    = note: this error originates in the macro `$crate::impl_platform_prim_codec` which comes from the expansion of the macro `impl_platform_codec` (in Nightly builds, run with -Z macro-backtrace for more info)
+    = note: this error originates in the macro `$crate::impl_platform_decode_only` which comes from the expansion of the macro `impl_platform_codec` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0277]: cannot extract `u128` from the database column(s)
    --> src/type_check/compile_fail/default_only/unsupported_types.rs:11:47
@@ -106,28 +107,29 @@ error[E0277]: cannot extract `u128` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u128`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u128` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u128)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
 help: the following other types implement trait `DecodeColumn<DB, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:43:13
+   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:79:13
     |
- 43 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
+ 79 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |             |
     |             `f64`
     |             `i32`
     |             `i64`
     |
-   ::: /Users/me/Workspace/kova/kova-sqlite/src/types/codec.rs:26:1
+   ::: /Users/me/Workspace/kova/kova-sqlite/src/types/codec.rs:42:1
     |
- 26 | impl_platform_codec!(Sqlite, i32, i64, f64, bool, String, Vec<u8>);
+ 42 | impl_platform_codec!(Sqlite, i32, i64, f64, bool, String, Vec<u8>);
     | ------------------------------------------------------------------ in this macro invocation
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:228:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 226 |     pub fn load_in<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 227 |         where
 228 |             U: DecodeColumn<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
-    = note: this error originates in the macro `$crate::impl_platform_prim_codec` which comes from the expansion of the macro `impl_platform_codec` (in Nightly builds, run with -Z macro-backtrace for more info)
+    = note: this error originates in the macro `$crate::impl_platform_decode_only` which comes from the expansion of the macro `impl_platform_codec` (in Nightly builds, run with -Z macro-backtrace for more info)

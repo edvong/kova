@@ -13,7 +13,7 @@ pub use crate::dsl::function::srf::{
 
 use crate::dsl::can::{CanPgArray, CanPgJsonb};
 use crate::dsl::node::Node;
-use crate::types::{Encode, Postgres};
+use crate::types::{EncodeParam, Postgres};
 use kova_kernel::dsl::{AstNode, Operand};
 
 pub enum ExtSrfFunction<'a> {
@@ -58,44 +58,44 @@ impl<'a, T, X> IntoArraySrf<'a, X> for Node<T>
 
 impl<'a, T, X> IntoArraySrf<'a, X> for Vec<T>
     where
-        Vec<T>: Encode<'a, X> {
+        Vec<T>: EncodeParam<'a, X> {
     fn into_array_srf(self) -> Operand<'a, Postgres> {
-        Operand::from_result(self.encode())
+        Operand::from_result(self.encode_param())
     }
 }
 
 impl<'a, 'b, T, X> IntoArraySrf<'a, X> for &'b Vec<T>
     where
-        &'b Vec<T>: Encode<'a, X> {
+        &'b Vec<T>: EncodeParam<'a, X> {
     #[inline(always)]
     fn into_array_srf(self) -> Operand<'a, Postgres> {
-        Operand::from_result(self.encode())
+        Operand::from_result(self.encode_param())
     }
 }
 
 impl<'a, 'b, T, X> IntoArraySrf<'a, X> for &'b [T]
     where
-        &'b [T]: Encode<'a, X> {
+        &'b [T]: EncodeParam<'a, X> {
     #[inline(always)]
     fn into_array_srf(self) -> Operand<'a, Postgres> {
-        Operand::from_result(self.encode())
+        Operand::from_result(self.encode_param())
     }
 }
 
 impl<'a, T, const N: usize, X> IntoArraySrf<'a, X> for [T; N]
     where
-        [T; N]: Encode<'a, X> {
+        [T; N]: EncodeParam<'a, X> {
     #[inline(always)]
     fn into_array_srf(self) -> Operand<'a, Postgres> {
-        Operand::from_result(self.encode())
+        Operand::from_result(self.encode_param())
     }
 }
 
 impl<'a, 'b, T, const N: usize, X> IntoArraySrf<'a, X> for &'b [T; N]
     where
-        &'b [T; N]: Encode<'a, X> {
+        &'b [T; N]: EncodeParam<'a, X> {
     #[inline(always)]
     fn into_array_srf(self) -> Operand<'a, Postgres> {
-        Operand::from_result(self.encode())
+        Operand::from_result(self.encode_param())
     }
 }

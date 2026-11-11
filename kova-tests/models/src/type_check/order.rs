@@ -43,11 +43,11 @@ impl<X> Model<Engine, X> for Order {
     ];
 
     fn write_values<'a>(&'a self, out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<(), Error> {
-        out.push(Encode::<'a, X>::encode(&self.user_id)?);
-        out.push(Encode::<'a, X>::encode(&self.amount)?);
-        out.push(Encode::<'a, X>::encode(&self.discount)?);
-        out.push(Encode::<'a, X>::encode(&self.is_active)?);
-        out.push(Encode::<'a, X>::encode(&self.raw_data)?);
+        out.push(Encode::<X>::encode(&self.user_id)?);
+        out.push(Encode::<X>::encode(&self.amount)?);
+        out.push(Encode::<X>::encode(&self.discount)?);
+        out.push(Encode::<X>::encode(&self.is_active)?);
+        out.push(Encode::<X>::encode(&self.raw_data)?);
         Ok(())
     }
 }

@@ -44,14 +44,11 @@ impl<X> Model<Engine, X> for User {
         ColumnMeta::new("user", "is_active", false),
     ];
 
-    fn write_values<'a>(
-        &'a self,
-        out: &mut Vec<<Engine as Database>::Value<'a>>,
-    ) -> Result<()> {
-        out.push(Encode::<'a, X>::encode(&self.name)?);
-        out.push(Encode::<'a, X>::encode(&self.bio)?);
-        out.push(Encode::<'a, X>::encode(&self.balance)?);
-        out.push(Encode::<'a, X>::encode(&self.is_active)?);
+    fn write_values<'a>(&'a self, out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<()> {
+        out.push(Encode::<X>::encode(&self.name)?);
+        out.push(Encode::<X>::encode(&self.bio)?);
+        out.push(Encode::<X>::encode(&self.balance)?);
+        out.push(Encode::<X>::encode(&self.is_active)?);
         Ok(())
     }
 }

@@ -47,7 +47,7 @@ pub trait Row<'a, DB: Database> {
 #[diagnostic::on_unimplemented(
     message = "cannot extract `{Self}` from the database column(s)",
     label = "invalid column extraction target",
-    note = "expected a type that implements `DecodeColumn` or `Decode`.\nif passing a tuple, ensure every element can be decoded from the database."
+    note = "if `{Self}` is a custom scalar type, implement `Decode<{X}>` and register `kova::codec!({X}, {Self})`.\nif passing a tuple, ensure every element implements `Decode<{X}>`."
 )]
 pub trait DecodeColumn<DB: Database, X>: Sized {
     #[inline(always)]

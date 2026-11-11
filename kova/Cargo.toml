@@ -31,6 +31,7 @@ native-tls = ["kova-postgres?/native-tls"]
 
 # SQLite-specific features
 sqlite = ["dep:kova-sqlite"]
+bundled = ["kova-sqlite?/bundled"]
 
 [package.metadata.docs.rs]
 no-default-features = true

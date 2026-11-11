@@ -23,6 +23,7 @@ help: the trait `Model<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -51,6 +52,7 @@ help: the trait `Model<Engine, ()>` is not implemented for `OnlyCte`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -75,6 +77,7 @@ error[E0277]: `models::type_check::post_view::PostView` is not a valid `Model` u
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -103,6 +106,7 @@ help: the trait `Model<Engine, _>` is not implemented for `OnlyCte`
 note: required by a bound in `kova::query::Select::<'a, (), kova_postgres::query::select::InnerQuery, kova_postgres::query::select::Normal, X>::from`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:256:20
     |
+255 | impl<'a, X> Select<'a, (), InnerQuery, Normal, X> {
 256 |     pub fn from<M: Model<Postgres, X>>() -> Select<'a, M, InnerQuery, JustAddFrom, X> {
     |                    ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, (), InnerQuery, Normal, X>::from`
 
@@ -131,6 +135,8 @@ help: the trait `Model<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova_kernel::types::query::Query::Update`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:18:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
+...
 18 |     type Update<'c, T: Model<DB, X>, E, X>: Update<'c, 'a, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Update`
 
@@ -159,6 +165,8 @@ help: the trait `Model<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova_kernel::types::query::Query::Delete`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:23:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
+...
 23 |     type Delete<'c, T: Model<DB, X>, E, X>: Delete<'c, 'a, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Delete`
 
@@ -183,6 +191,8 @@ error[E0277]: `models::type_check::post_view::PostView` is not a valid `Model` u
 note: required by a bound in `kova_kernel::types::query::Query::Delete`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:23:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
+...
 23 |     type Delete<'c, T: Model<DB, X>, E, X>: Delete<'c, 'a, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Delete`
 
@@ -213,8 +223,9 @@ help: the trait `Model<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::lock`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:187:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 184 |     pub fn lock<M>(mut self, mode: LockMode, wait: Option<WaitPolicy>)
-    |            ---- required by a bound in this associated function
 ...
 187 |             M: Model<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::lock`
@@ -240,6 +251,8 @@ help: the following other types implement trait `Cte`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::with`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:99:20
    |
+90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 99 |     pub fn with<C: Cte>(mut self, query: impl IntoSelectStatement<'a, Postgres, X>)
    |                    ^^^ required by this bound in `Select::<'a, T, D, S, X>::with`
    = note: this error originates in the derive macro `Cte` (in Nightly builds, run with -Z macro-backtrace for more info)
@@ -270,6 +283,8 @@ help: the following other types implement trait `Cte`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::with`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:99:20
    |
+90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 99 |     pub fn with<C: Cte>(mut self, query: impl IntoSelectStatement<'a, Postgres, X>)
    |                    ^^^ required by this bound in `Select::<'a, T, D, S, X>::with`
    = note: this error originates in the derive macro `Cte` (in Nightly builds, run with -Z macro-backtrace for more info)
@@ -295,6 +310,8 @@ error[E0277]: the trait bound `models::type_check::post_view::PostView: Relation
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:117:26
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 117 |     pub fn inner_join<R: Relation>(
     |                          ^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
@@ -320,6 +337,8 @@ error[E0277]: the trait bound `models::type_check::post_view::PostView: kova_ker
 note: required by a bound in `kova::query::Update::<'c, 'a, T, E, R, S, X>::from`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/update.rs:58:22
    |
+55 | impl<'c, 'a, T, E, R, S, X> Update<'c, 'a, T, E, R, S, X>
+...
 58 |     pub fn from<REL: IntoRelationList>(mut self) -> Self {
    |                      ^^^^^^^^^^^^^^^^ required by this bound in `Update::<'c, 'a, T, E, R, S, X>::from`
 
@@ -335,6 +354,8 @@ error[E0277]: the trait bound `(models::type_check::order::Order, models::type_c
 note: required by a bound in `kova::query::Update::<'c, 'a, T, E, R, S, X>::from`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/update.rs:58:22
    |
+55 | impl<'c, 'a, T, E, R, S, X> Update<'c, 'a, T, E, R, S, X>
+...
 58 |     pub fn from<REL: IntoRelationList>(mut self) -> Self {
    |                      ^^^^^^^^^^^^^^^^ required by this bound in `Update::<'c, 'a, T, E, R, S, X>::from`
 
@@ -366,8 +387,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -398,8 +420,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -430,8 +453,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -464,8 +488,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -496,8 +521,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -528,8 +554,9 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 239 |     pub async fn load_as<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 240 |         where
 241 |             U: FromRow<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -553,6 +580,8 @@ error[E0277]: the trait bound `models::type_check::post::Post: kova_kernel::dsl:
 note: required by a bound in `kova_kernel::database::operations::Operations::<DB, E, X>::insert`
   --> /Users/me/Workspace/kova/kova-kernel/src/database/operations.rs:38:47
    |
+29 | impl<'c, DB: Database, E, X> Operations<DB, E, X> {
+...
 38 |     pub fn insert<'a, T>(&'c self, data: impl IntoInsertSource<'a, DB, T, X>)
    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Operations::<DB, E, X>::insert`
 
@@ -576,5 +605,7 @@ help: the following other types implement trait `kova_kernel::dsl::clause::inser
 note: required by a bound in `kova_kernel::database::operations::Operations::<DB, E, X>::insert`
   --> /Users/me/Workspace/kova/kova-kernel/src/database/operations.rs:38:47
    |
+29 | impl<'c, DB: Database, E, X> Operations<DB, E, X> {
+...
 38 |     pub fn insert<'a, T>(&'c self, data: impl IntoInsertSource<'a, DB, T, X>)
    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Operations::<DB, E, X>::insert`

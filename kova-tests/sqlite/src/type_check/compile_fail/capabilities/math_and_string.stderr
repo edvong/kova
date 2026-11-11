@@ -22,8 +22,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:224:16
     |
+220 | impl<'a, T: TypedNode> Node<T> {
+221 |     #[inline(always)]
 222 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Sqlite, T::Output, X>>
-    |            --- required by a bound in this associated function
 223 |         where
 224 |             T: CanMath<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`
@@ -52,8 +53,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::sub`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:232:16
     |
+220 | impl<'a, T: TypedNode> Node<T> {
+...
 230 |     pub fn sub<V, K, X>(self, v: V) -> Node<Math<'a, Sqlite, T::Output, X>>
-    |            --- required by a bound in this associated function
 231 |         where
 232 |             T: CanMath<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::sub`
@@ -82,8 +84,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `uuid::Uuid
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:224:16
     |
+220 | impl<'a, T: TypedNode> Node<T> {
+221 |     #[inline(always)]
 222 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Sqlite, T::Output, X>>
-    |            --- required by a bound in this associated function
 223 |         where
 224 |             T: CanMath<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`
@@ -112,8 +115,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::increment`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:305:16
     |
+284 | impl<'a, T> Node<T>
+...
 303 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-    |            --------- required by a bound in this associated function
 304 |         where
 305 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
@@ -142,8 +146,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::increment`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:305:16
     |
+284 | impl<'a, T> Node<T>
+...
 303 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-    |            --------- required by a bound in this associated function
 304 |         where
 305 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
@@ -172,8 +177,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `bool`
 note: required by a bound in `Node::<T>::decrement`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:316:16
     |
+284 | impl<'a, T> Node<T>
+...
 314 |     pub fn decrement<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-    |            --------- required by a bound in this associated function
 315 |         where
 316 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::decrement`
@@ -201,8 +207,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -232,8 +239,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -261,8 +269,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -290,8 +299,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -319,8 +329,9 @@ help: the trait `CanMath<AppCodec>` is implemented for `models::type_check::even
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -349,8 +360,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:204:16
     |
+200 | impl<'a, T: TypedNode> Node<T> {
+201 |     #[inline(always)]
 202 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            ---- required by a bound in this associated function
 203 |         where
 204 |             T: CanString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -379,8 +391,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:204:16
     |
+200 | impl<'a, T: TypedNode> Node<T> {
+201 |     #[inline(always)]
 202 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            ---- required by a bound in this associated function
 203 |         where
 204 |             T: CanString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -410,8 +423,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
 note: required by a bound in `Node::<T>::regexp`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:388:16
     |
+384 | impl<'a, T: TypedNode> Node<T> {
+385 |     #[inline(always)]
 386 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-    |            ------ required by a bound in this associated function
 387 |         where
 388 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::regexp`
@@ -441,8 +455,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uu
 note: required by a bound in `Node::<T>::regexp`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:388:16
     |
+384 | impl<'a, T: TypedNode> Node<T> {
+385 |     #[inline(always)]
 386 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-    |            ------ required by a bound in this associated function
 387 |         where
 388 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::regexp`
@@ -464,8 +479,9 @@ help: the trait `CanString<_>` is not implemented for `InnerJsonObject<kova_sqli
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:204:16
     |
+200 | impl<'a, T: TypedNode> Node<T> {
+201 |     #[inline(always)]
 202 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            ---- required by a bound in this associated function
 203 |         where
 204 |             T: CanString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -493,8 +509,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -524,8 +541,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -553,8 +571,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -582,8 +601,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -612,8 +632,9 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i64`
 note: required by a bound in `Node::<T>::like`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:204:16
     |
+200 | impl<'a, T: TypedNode> Node<T> {
+201 |     #[inline(always)]
 202 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            ---- required by a bound in this associated function
 203 |         where
 204 |             T: CanString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
@@ -641,8 +662,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -670,8 +692,9 @@ help: the trait `CanString<AppCodec>` is implemented for `url::Url`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -700,8 +723,9 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:224:16
     |
+220 | impl<'a, T: TypedNode> Node<T> {
+221 |     #[inline(always)]
 222 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Sqlite, T::Output, X>>
-    |            --- required by a bound in this associated function
 223 |         where
 224 |             T: CanMath<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::add`

@@ -126,7 +126,7 @@ pub struct Open;
 #[diagnostic::on_unimplemented(
     message = "cannot use `{Self}` as an operand where `{Target}` is expected (under codec `{X}`)",
     label = "invalid or incompatible SQL operand",
-    note = "ensure the operand type is compatible with `{Target}` and implements `Encode` under codec `{X}`."
+    note = "ensure the operand type is compatible with `{Target}` (see `kova::compatible!`) and encodable under codec `{X}` (implement `Encode<{X}>` and register `kova::codec!`)."
 )]
 pub trait IntoOperand<'a, Target, DB: Database, K, X> {
     fn into_operand(self) -> Operand<'a, DB>;
@@ -148,7 +148,7 @@ impl<'a, T, Target, DB, X> IntoOperand<'a, Target, DB, Open, X> for T
 #[diagnostic::on_unimplemented(
     message = "SQL type mismatch: `{Self}` is not compatible with `{Target}` (under codec `{X}`)",
     label = "incompatible SQL type",
-    note = "if this is a custom cross-type comparison, implement `Compatible<{Target}, {X}> for {Self}`."
+    note = "if this is a custom cross-type operation, declare `kova::compatible!({X}, SourceType => TargetType)`."
 )]
 pub trait Compatible<Target, X> {}
 
@@ -229,14 +229,17 @@ impl<X> Compatible<Static<JsonType>, X> for Static<i32> {}
 impl<X> Compatible<Static<JsonType>, X> for Static<bool> {}
 
 macro_rules! impl_compatible_cast {
-    ($from:ty =>$($to:ty),+) => {$(
+    ($from:ty => $($to:ty),+) => {$(
         impl<X> Compatible<Static<$to>, X> for Static<$from> {}
-        impl<'a, X> Compatible<Static<$to>, X> for Static<&'a$from> {}
+        impl<'a, X> Compatible<Static<$to>, X> for Static<&'a $from> {}
+        impl<'a, 'b, X> Compatible<Static<$to>, X> for Static<&'b &'a $from> {}
         impl<X> Compatible<Static<Option<$to>>, X> for Static<$from> {}
-        impl<'a, X> Compatible<Static<Option<$to>>, X> for Static<&'a$from> {}
+        impl<'a, X> Compatible<Static<Option<$to>>, X> for Static<&'a $from> {}
+        impl<'a, 'b, X> Compatible<Static<Option<$to>>, X> for Static<&'b &'a $from> {}
         impl<X> Compatible<Static<Option<$to>>, X> for Static<Option<$from>> {}
-        impl<'a, X> Compatible<Static<Option<$to>>, X> for Static<Option<&'a$from>> {}
         impl<'a, X> Compatible<Static<Option<$to>>, X> for Static<&'a Option<$from>> {}
+        impl<'a, X> Compatible<Static<Option<$to>>, X> for Static<Option<&'a $from>> {}
+        impl<'a, 'b, X> Compatible<Static<Option<$to>>, X> for Static<&'b Option<&'a $from>> {}
     )+};
 }
 

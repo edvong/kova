@@ -23,8 +23,9 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::CountMarker` cannot be use
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -54,8 +55,9 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -85,8 +87,9 @@ error[E0277]: `kova_postgres::dsl::function::aggregate::ArrayAggMarker` cannot b
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -116,8 +119,9 @@ error[E0277]: `kova_postgres::dsl::function::aggregate::JsonbAggMarker` cannot b
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -146,8 +150,9 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -176,8 +181,9 @@ error[E0277]: `kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -206,8 +212,9 @@ error[E0277]: `kova_postgres::dsl::function::window::ntile::InnerNtile<'_, {inte
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -239,8 +246,9 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -269,8 +277,9 @@ error[E0277]: `kova_postgres::dsl::function::json::jsonb_build_object::InnerJson
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -300,8 +309,9 @@ error[E0277]: `kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -331,8 +341,9 @@ error[E0277]: `Table<models::type_check::user::User>` cannot be used in a `GROUP
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:157:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 155 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 156 |         where
 157 |             A: IntoArg<GroupBy<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -361,8 +372,9 @@ error[E0277]: the trait bound `kova_postgres::dsl::function::json::jsonb_build_o
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:169:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 167 |     pub fn order_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 168 |         where
 169 |             A: IntoArg<Ordering<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::order_by`
@@ -391,8 +403,9 @@ error[E0277]: the trait bound `kova_postgres::dsl::function::json::row_to_json::
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:169:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 167 |     pub fn order_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 168 |         where
 169 |             A: IntoArg<Ordering<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::order_by`
@@ -422,8 +435,8 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
 note: required by a bound in `Window::<'a, DB, X>::partition_by`
   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/window.rs:56:16
    |
+53 | impl<'a, DB: Database, X> Window<'a, DB, X> {
 54 |     pub fn partition_by<C, M>(mut self, cols: C) -> Self
-   |            ------------ required by a bound in this associated function
 55 |         where
 56 |             C: IntoArg<PartitionBy<'a, DB, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Window::<'a, DB, X>::partition_by`
@@ -452,8 +465,8 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
 note: required by a bound in `Window::<'a, DB, X>::partition_by`
   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/window.rs:56:16
    |
+53 | impl<'a, DB: Database, X> Window<'a, DB, X> {
 54 |     pub fn partition_by<C, M>(mut self, cols: C) -> Self
-   |            ------------ required by a bound in this associated function
 55 |         where
 56 |             C: IntoArg<PartitionBy<'a, DB, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Window::<'a, DB, X>::partition_by`
@@ -488,8 +501,9 @@ help: the following other types implement trait `kova_kernel::dsl::can::CanWindo
 note: required by a bound in `Node::<T>::over`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:16
     |
+328 | impl<'a, T> Node<T> {
+329 |     #[inline(always)]
 330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-    |            ---- required by a bound in this associated function
 331 |         where
 332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::over`
@@ -526,8 +540,9 @@ help: the following other types implement trait `kova_kernel::dsl::function::Set
 note: required by a bound in `Node::<T>::over`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:28
     |
+328 | impl<'a, T> Node<T> {
+329 |     #[inline(always)]
 330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-    |            ---- required by a bound in this associated function
 331 |         where
 332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::over`
@@ -562,8 +577,9 @@ help: the following other types implement trait `kova_kernel::dsl::can::CanWindo
 note: required by a bound in `Node::<T>::over`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:16
     |
+328 | impl<'a, T> Node<T> {
+329 |     #[inline(always)]
 330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-    |            ---- required by a bound in this associated function
 331 |         where
 332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::over`
@@ -601,8 +617,9 @@ help: the following other types implement trait `kova_kernel::dsl::function::Set
 note: required by a bound in `Node::<T>::over`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:28
     |
+328 | impl<'a, T> Node<T> {
+329 |     #[inline(always)]
 330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-    |            ---- required by a bound in this associated function
 331 |         where
 332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::over`
@@ -637,8 +654,9 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
@@ -660,8 +678,9 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`
@@ -680,8 +699,9 @@ help: the trait `kova_kernel::dsl::can::CanOrderBy` is implemented for `kova_ker
 note: required by a bound in `Node::<T>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:16
     |
+328 | impl<'a, T> Node<T> {
+...
 344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-    |            -------- required by a bound in this associated function
 345 |         where
 346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
@@ -700,8 +720,9 @@ help: the trait `kova_kernel::dsl::function::SetOrderBy<'a, DB, X>` is implement
 note: required by a bound in `Node::<T>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:29
     |
+328 | impl<'a, T> Node<T> {
+...
 344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-    |            -------- required by a bound in this associated function
 345 |         where
 346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
@@ -736,8 +757,9 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
@@ -759,8 +781,9 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`
@@ -780,8 +803,9 @@ help: the trait `kova_kernel::dsl::can::CanOrderBy` is implemented for `kova_ker
 note: required by a bound in `Node::<T>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:16
     |
+328 | impl<'a, T> Node<T> {
+...
 344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-    |            -------- required by a bound in this associated function
 345 |         where
 346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
@@ -801,8 +825,9 @@ help: the trait `kova_kernel::dsl::function::SetOrderBy<'a, DB, X>` is implement
 note: required by a bound in `Node::<T>::order_by`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:29
     |
+328 | impl<'a, T> Node<T> {
+...
 344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-    |            -------- required by a bound in this associated function
 345 |         where
 346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
@@ -837,8 +862,9 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
@@ -860,8 +886,9 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
 note: required by a bound in `Node::<T>::filter`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
     |
+328 | impl<'a, T> Node<T> {
+...
 337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-    |            ------ required by a bound in this associated function
 338 |         where
 339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`

@@ -11,7 +11,7 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
     let from_row_impl = expand_from_row_impl(def);
 
     // Only non-auto fields are encoded in `write_values()`, so `#[kova(auto)]` fields
-    // don't need to force `for<'a> &'a Ty: Encode<'a, X>` bounds on `Model`.
+    // don't need to force `Ty: Encode<X>` bounds on `Model`.
     let encode_tys = unique_field_types(def.fields.iter().filter(|f| !f.is_auto));
 
     let mut const_columns = Vec::with_capacity(def.fields.len());
@@ -35,7 +35,7 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
 
         if !is_auto {
             insert_values.push(quote! {
-                out.push(::kova::codec::Encode::<'a, X>::encode(&self.#field_ident)?);
+                out.push(::kova::codec::Encode::<X>::encode(&self.#field_ident)?);
             });
         }
     }
@@ -59,7 +59,7 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
         impl<X> ::kova::types::Model<::kova::types::Engine, X> for #struct_ident
             where
                 Self: ::kova::types::FromRow<::kova::types::Engine, X>,
-                #( for<'a> &'a #encode_tys: ::kova::codec::Encode<'a, X>, )* {
+                #( #encode_tys: ::kova::codec::Encode<X>, )* {
             const COLUMNS_META: &'static [::kova::types::ColumnMeta] = &[
                 #(#meta_columns),*
             ];

@@ -3,10 +3,8 @@ use crate::runtime::runtime_client;
 use chrono::{TimeZone, Utc};
 use jiff::Timestamp;
 use kova::Error;
-use kova::codec::{Compatible, Encode, Static, Value};
-use kova::dsl::func::{
-    Abs, Avg, Json, JsonObject, JsonbGroupArray, JsonbObject, Sum,
-};
+use kova::codec::{Encode, Value, codec, compatible};
+use kova::dsl::func::{Abs, Avg, Json, JsonObject, JsonbGroupArray, JsonbObject, Sum};
 use kova::query::Select;
 use models::runtime::comment::Comment;
 use models::runtime::event_log::{AuditPayload, Decimal, EventLog, TagList};
@@ -21,12 +19,13 @@ use uuid::Uuid;
 
 // Custom type that intentionally fails during `Encode` to test `OperandNode::Error` propagation.
 struct FailingParam;
-impl Compatible<Static<String>, AppCodec> for Static<FailingParam> {}
-impl<'a> Encode<'a, AppCodec> for FailingParam {
-    fn encode(self) -> kova::Result<Value<'a>> {
+impl Encode<AppCodec> for FailingParam {
+    fn encode(&self) -> kova::Result<Value<'_>> {
         Err(Error::ValidationError("failing param rejected in encode()".into()))
     }
 }
+codec!(AppCodec, encode: FailingParam);
+compatible!(AppCodec, FailingParam => String);
 
 #[test]
 fn primitive_codecs_zero_copy_slices_and_error_boundaries() {

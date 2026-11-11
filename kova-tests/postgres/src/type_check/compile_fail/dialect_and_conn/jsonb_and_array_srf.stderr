@@ -22,8 +22,9 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
 note: required by a bound in `Node::<T>::json_path`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:459:16
     |
+455 | impl<'a, T: TypedNode> Node<T> {
+456 |     #[inline(always)]
 457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
-    |            --------- required by a bound in this associated function
 458 |         where
 459 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
@@ -52,8 +53,9 @@ help: the trait `CanPgJsonb<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
    |
+53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
 61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-   |            --- required by a bound in this associated function
 62 |         where
 63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -82,8 +84,9 @@ help: the trait `CanPgJsonb<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
    |
+53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
 61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-   |            --- required by a bound in this associated function
 62 |         where
 63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -109,8 +112,9 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
 note: required by a bound in `Node::<T>::json_path`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:459:16
     |
+455 | impl<'a, T: TypedNode> Node<T> {
+456 |     #[inline(always)]
 457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
-    |            --------- required by a bound in this associated function
 458 |         where
 459 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
@@ -136,8 +140,9 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
 note: required by a bound in `Node::<T>::json_contains`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:518:16
     |
+455 | impl<'a, T: TypedNode> Node<T> {
+...
 516 |     pub fn json_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
-    |            ------------- required by a bound in this associated function
 517 |         where
 518 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_contains`
@@ -166,8 +171,9 @@ help: the trait `CanPgJsonb<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
    |
+53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
 61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-   |            --- required by a bound in this associated function
 62 |         where
 63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -181,7 +187,7 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
     |                                    required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<String>, _>` is not implemented for `Static<i32>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<String>, _> for Static<i32>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: `Static<i32>` implements trait `Compatible<Target, X>`:
               Compatible<Static<JsonType>, X>
               Compatible<Static<JsonbType>, X>
@@ -193,8 +199,9 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
 note: required by a bound in `Node::<T>::json_path`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:460:16
     |
+455 | impl<'a, T: TypedNode> Node<T> {
+456 |     #[inline(always)]
 457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
-    |            --------- required by a bound in this associated function
 ...
 460 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
@@ -208,7 +215,7 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
     |                                    required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<String>, _>` is not implemented for `Static<i32>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<String>, _> for Static<i32>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: `Static<i32>` implements trait `Compatible<Target, X>`:
               Compatible<Static<JsonType>, X>
               Compatible<Static<JsonbType>, X>
@@ -220,8 +227,9 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
 note: required by a bound in `Node::<T>::json_has_key`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:541:16
     |
+455 | impl<'a, T: TypedNode> Node<T> {
+...
 538 |     pub fn json_has_key<V, K, X>(self, key: V) -> Condition<'a, Postgres, X>
-    |            ------------ required by a bound in this associated function
 ...
 541 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_has_key`
@@ -250,8 +258,9 @@ error[E0277]: PostgreSQL array capability (`CanPgArray<_>`) is not satisfied for
 note: required by a bound in `Node::<T>::array_contains`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:424:16
     |
+420 | impl<'a, T: TypedNode> Node<T> {
+421 |     #[inline(always)]
 422 |     pub fn array_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
-    |            -------------- required by a bound in this associated function
 423 |         where
 424 |             T: CanPgArray<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::array_contains`
@@ -280,8 +289,9 @@ help: the trait `CanPgArray<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
    |
+53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
 61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-   |            --- required by a bound in this associated function
 62 |         where
 63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -306,8 +316,9 @@ error[E0277]: the trait bound `i32: kova_postgres::dsl::function::srf::IntoArray
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
    |
+53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
 61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-   |            --- required by a bound in this associated function
 62 |         where
 63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -334,8 +345,9 @@ help: the trait `CanPgArray<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -362,8 +374,9 @@ help: the trait `CanPgArray<AppCodec>` is implemented for `models::type_check::e
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -377,7 +390,7 @@ error[E0277]: cannot use `kova::dsl::func::Any<Vec<&str>>` as an operand where `
    |                          required by a bound introduced by this call
    |
    = help: the trait `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, _, _>` is not implemented for `kova::dsl::func::Any<Vec<&str>>`
-   = note: ensure the operand type is compatible with `Static<i32>` and implements `Encode` under codec `_`.
+   = note: ensure the operand type is compatible with `Static<i32>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
 help: the following other types implement trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, DB, K, X>`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/any_all.rs:11:1
    |
@@ -395,8 +408,9 @@ help: the following other types implement trait `kova_kernel::dsl::operand::Into
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:83:16
    |
+76 | impl<'a, T> Node<T>
+...
 80 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-   |            -- required by a bound in this associated function
 ...
 83 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -410,7 +424,7 @@ error[E0277]: cannot use `All<[&str; 1]>` as an operand where `Static<i32>` is e
    |                          required by a bound introduced by this call
    |
    = help: the trait `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, _, _>` is not implemented for `All<[&str; 1]>`
-   = note: ensure the operand type is compatible with `Static<i32>` and implements `Encode` under codec `_`.
+   = note: ensure the operand type is compatible with `Static<i32>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
 help: the following other types implement trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, DB, K, X>`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/any_all.rs:23:1
    |
@@ -428,8 +442,9 @@ help: the following other types implement trait `kova_kernel::dsl::operand::Into
 note: required by a bound in `Node::<T>::gt`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:99:16
    |
+76 | impl<'a, T> Node<T>
+...
 96 |     pub fn gt<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-   |            -- required by a bound in this associated function
 ...
 99 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::gt`
@@ -443,16 +458,16 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
     |                                      required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<i32>, AppCodec>` is not implemented for `Static<&str>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, AppCodec> for Static<&str>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(AppCodec, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
+              `Static<&&String>` implements `Compatible<Static<Option<url::Url>>, AppCodec>`
+              `Static<&&String>` implements `Compatible<Static<url::Url>, AppCodec>`
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Option<Vec<String>>>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
             and $N others
     = note: required for `&str` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, AppCodec>`
     = note: required for `kova_postgres::dsl::function::window::ntile::InnerNtile<'_, &str, kova_kernel::dsl::operand::Open, AppCodec>` to implement `kova_kernel::dsl::operand::AstNode<'_, Engine, AppCodec>`
@@ -461,8 +476,9 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -476,16 +492,16 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
     |          required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<i32>, AppCodec>` is not implemented for `Static<&str>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, AppCodec> for Static<&str>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(AppCodec, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
+              `Static<&&String>` implements `Compatible<Static<Option<url::Url>>, AppCodec>`
+              `Static<&&String>` implements `Compatible<Static<url::Url>, AppCodec>`
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Option<Vec<String>>>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
             and $N others
     = note: required for `&str` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, AppCodec>`
     = note: required for `kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'_, kova_postgres::dsl::function::window::lag_lead::LagMarker, Node<kova_kernel::dsl::column::Column<f64>>, &str, Node<kova_kernel::dsl::column::Column<f64>>, kova_kernel::dsl::operand::Open, kova_kernel::dsl::operand::Close, AppCodec>` to implement `kova_kernel::dsl::operand::AstNode<'_, Engine, AppCodec>`
@@ -494,8 +510,9 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -509,16 +526,16 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<f
     |          required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<f64>, AppCodec>` is not implemented for `Static<&str>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<f64>, AppCodec> for Static<&str>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(AppCodec, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
+              `Static<&&String>` implements `Compatible<Static<Option<url::Url>>, AppCodec>`
+              `Static<&&String>` implements `Compatible<Static<url::Url>, AppCodec>`
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Option<Vec<String>>>, X>`
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
             and $N others
     = note: required for `&str` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<f64>, Engine, kova_kernel::dsl::operand::Open, AppCodec>`
     = note: required for `kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'_, kova_postgres::dsl::function::window::lag_lead::LeadMarker, Node<kova_kernel::dsl::column::Column<f64>>, i32, &str, kova_kernel::dsl::operand::Open, kova_kernel::dsl::operand::Open, AppCodec>` to implement `kova_kernel::dsl::operand::AstNode<'_, Engine, AppCodec>`
@@ -527,8 +544,9 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<f
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`

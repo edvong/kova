@@ -5,18 +5,34 @@ use std::borrow::Cow;
 use std::convert::TryFrom;
 
 #[diagnostic::on_unimplemented(
-    message = "type `{Self}` cannot be encoded as a SQLite parameter under codec `{X}`",
+    message = "type `{Self}` cannot be encoded as a SQLite value under codec `{X}`",
     label = "not encodable under codec `{X}`",
-    note = "if `{Self}` is a custom type, implement `Encode<'a, {X}> for {Self}` and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
+    note = "if `{Self}` is a custom type, implement `Encode<{X}> for {Self}`, register `kova::codec!({X}, {Self})`, and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
 )]
-pub trait Encode<'a, X = ()> {
-    fn encode(self) -> Result<Value<'a>>;
+pub trait Encode<X = ()> {
+    fn encode(&self) -> Result<Value<'_>>;
+
+    #[inline(always)]
+    fn encode_owned<'a>(self) -> Result<Value<'a>>
+        where
+            Self: Sized {
+        Ok(self.encode()?.into_owned())
+    }
+}
+
+#[diagnostic::on_unimplemented(
+    message = "type `{Self}` cannot be passed as a SQLite parameter under codec `{X}`",
+    label = "not registered as a SQLite parameter under codec `{X}`",
+    note = "if `{Self}` is a custom type, implement `Encode<{X}>` for its base type, register `kova::codec!({X}, BaseType)`, and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
+)]
+pub trait EncodeParam<'a, X = ()> {
+    fn encode_param(self) -> Result<Value<'a>>;
 }
 
 #[diagnostic::on_unimplemented(
     message = "type `{Self}` cannot be decoded from a SQLite value under codec `{X}`",
     label = "not decodable under codec `{X}`",
-    note = "if `{Self}` is a custom type, implement `Decode<'a, {X}> for {Self}` and `decode_column!({X}, {Self})`.\nfor narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature."
+    note = "if `{Self}` is a custom type, implement `Decode<{X}> for {Self}` and register `kova::codec!({X}, {Self})`.\nfor narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature."
 )]
 pub trait Decode<X = ()>: Sized {
     fn decode(value: Value<'_>) -> Result<Self>;

@@ -22,8 +22,9 @@ error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<i32>>, Nod
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -52,8 +53,9 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -82,8 +84,9 @@ error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<i32>>, Nod
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:156:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 154 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 155 |         where
 156 |             A: IntoArg<GroupBy<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -112,8 +115,9 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:156:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 154 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 155 |         where
 156 |             A: IntoArg<GroupBy<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -142,8 +146,9 @@ error[E0277]: cannot convert `((kova_kernel::dsl::clause::order::Ordering<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::order_by`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:168:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 166 |     pub fn order_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 167 |         where
 168 |             A: IntoArg<Ordering<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::order_by`
@@ -172,8 +177,9 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::order_by`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:168:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 166 |     pub fn order_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 167 |         where
 168 |             A: IntoArg<Ordering<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::order_by`
@@ -202,8 +208,9 @@ error[E0277]: cannot convert `((kova_kernel::dsl::assignment::Assignment<'_, Eng
 note: required by a bound in `Update::<'c, 'a, T, E, kova_sqlite::query::update::NoReturn, S, X>::set`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/update.rs:38:16
    |
+33 | impl<'c, 'a, T, E, S, X> Update<'c, 'a, T, E, NoReturn, S, X>
+...
 36 |     pub fn set<A, M>(mut self, assignments: A) -> Update<'c, 'a, T, E, NoReturn, Assigned, X>
-   |            --- required by a bound in this associated function
 37 |         where
 38 |             A: IntoArg<Assignment<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Update::<'c, 'a, T, E, NoReturn, S, X>::set`
@@ -232,8 +239,9 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
 note: required by a bound in `Update::<'c, 'a, T, E, kova_sqlite::query::update::NoReturn, S, X>::set`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/update.rs:38:16
    |
+33 | impl<'c, 'a, T, E, S, X> Update<'c, 'a, T, E, NoReturn, S, X>
+...
 36 |     pub fn set<A, M>(mut self, assignments: A) -> Update<'c, 'a, T, E, NoReturn, Assigned, X>
-   |            --- required by a bound in this associated function
 37 |         where
 38 |             A: IntoArg<Assignment<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Update::<'c, 'a, T, E, NoReturn, S, X>::set`
@@ -260,8 +268,9 @@ error[E0277]: `((Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -290,8 +299,9 @@ error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<i32>>, Nod
 note: required by a bound in `Insert::<'c, 'a, T, E, kova_sqlite::query::insert::NoReturn, C, X>::returning`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:48:16
    |
+43 | impl<'c, 'a, T, E, C, X> Insert<'c, 'a, T, E, NoReturn, C, X>
+...
 46 |     pub fn returning<A, M>(mut self, cols: A) -> Insert<'c, 'a, T, E, Returning, C, X>
-   |            --------- required by a bound in this associated function
 47 |         where
 48 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, NoReturn, C, X>::returning`
@@ -320,8 +330,8 @@ error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<i32>>, Nod
 note: required by a bound in `Window::<'a, DB, X>::partition_by`
   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/window.rs:56:16
    |
+53 | impl<'a, DB: Database, X> Window<'a, DB, X> {
 54 |     pub fn partition_by<C, M>(mut self, cols: C) -> Self
-   |            ------------ required by a bound in this associated function
 55 |         where
 56 |             C: IntoArg<PartitionBy<'a, DB, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Window::<'a, DB, X>::partition_by`
@@ -350,8 +360,8 @@ error[E0277]: cannot convert `((i32, i32), i32)` into SQL argument(s) of type `k
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -364,10 +374,10 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
    |                                          |
    |                                          required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `()`
+   = help: the trait `EncodeParam<'_>` is not implemented for `()`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
              &'b Box<T>
              &'b Option<T>
              &'b String
@@ -382,8 +392,8 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -412,8 +422,9 @@ error[E0277]: cannot convert `i32` into SQL argument(s) of type `kova_kernel::ds
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -438,8 +449,9 @@ help: the trait `IntoArg<kova_kernel::dsl::clause::projection::Projection<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -469,8 +481,9 @@ help: the trait `IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine,
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:156:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 154 |     pub fn group_by<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            -------- required by a bound in this associated function
 155 |         where
 156 |             A: IntoArg<GroupBy<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
@@ -503,8 +516,9 @@ help: the trait `kova_kernel::dsl::clause::join::IntoJoinConstraint<'a, DB, X>` 
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:117:36
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 116 |     pub fn inner_join<R: Relation>(
-    |            ---------- required by a bound in this associated function
 117 |         mut self, constraint: impl IntoJoinConstraint<'a, Sqlite, X>,
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
@@ -527,8 +541,9 @@ help: the trait `kova_kernel::dsl::clause::join::IntoJoinConstraint<'a, DB, X>` 
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:117:36
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 116 |     pub fn inner_join<R: Relation>(
-    |            ---------- required by a bound in this associated function
 117 |         mut self, constraint: impl IntoJoinConstraint<'a, Sqlite, X>,
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
@@ -554,8 +569,9 @@ help: the trait `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:117:36
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 116 |     pub fn inner_join<R: Relation>(
-    |            ---------- required by a bound in this associated function
 117 |         mut self, constraint: impl IntoJoinConstraint<'a, Sqlite, X>,
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
@@ -566,7 +582,7 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
     |                                                     ^^^^^^^ incompatible SQL type
     |
     = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<&str>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<&str>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -574,15 +590,16 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
+              `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+              `Static<&&f32>` implements `Compatible<Static<f64>, X>`
             and $N others
     = note: required for `&str` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::in_list`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:170:16
     |
+ 82 | impl<'a, T> Node<T>
+...
 166 |     pub fn in_list<I, V, K, X>(self, values: I) -> Condition<'a, Sqlite, X>
-    |            ------- required by a bound in this associated function
 ...
 170 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_list`
@@ -609,8 +626,9 @@ help: the following other types implement trait `kova_kernel::dsl::statement::se
 note: required by a bound in `Node::<T>::in_select`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:187:16
     |
+ 82 | impl<'a, T> Node<T>
+...
 184 |     pub fn in_select<V, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            --------- required by a bound in this associated function
 ...
 187 |             V: IntoSelectStatement<'a, Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_select`

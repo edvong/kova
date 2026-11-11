@@ -7,7 +7,7 @@ mod codec;
 #[cfg(feature = "narrow-cast")]
 mod narrow;
 
-pub use codec::{Decode, Encode};
+pub use codec::{Decode, Encode, EncodeParam};
 pub use conn::{Inspector, PgExecutor, PgPool};
 pub use db::Postgres;
 pub use row::Row;

@@ -4,18 +4,34 @@ use kova_kernel::{impl_platform_codec, impl_platform_encode_only, impl_platform_
 use std::borrow::Cow;
 
 #[diagnostic::on_unimplemented(
-    message = "type `{Self}` cannot be encoded as a PostgreSQL parameter under codec `{X}`",
+    message = "type `{Self}` cannot be encoded as a PostgreSQL value under codec `{X}`",
     label = "not encodable under codec `{X}`",
-    note = "if `{Self}` is a custom type, implement `Encode<'a, {X}> for {Self}` and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
+    note = "if `{Self}` is a custom type, implement `Encode<{X}> for {Self}`, register `kova::codec!({X}, {Self})`, and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
 )]
-pub trait Encode<'a, X = ()> {
-    fn encode(self) -> Result<Value<'a>>;
+pub trait Encode<X = ()> {
+    fn encode(&self) -> Result<Value<'_>>;
+
+    #[inline(always)]
+    fn encode_owned<'a>(self) -> Result<Value<'a>>
+        where
+            Self: Sized {
+        Ok(self.encode()?.into_owned())
+    }
+}
+
+#[diagnostic::on_unimplemented(
+    message = "type `{Self}` cannot be passed as a PostgreSQL parameter under codec `{X}`",
+    label = "not registered as a PostgreSQL parameter under codec `{X}`",
+    note = "if `{Self}` is a custom type, implement `Encode<{X}>` for its base type, register `kova::codec!({X}, BaseType)`, and configure `client.codec::<{X}>()`.\nfor overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature."
+)]
+pub trait EncodeParam<'a, X = ()> {
+    fn encode_param(self) -> Result<Value<'a>>;
 }
 
 #[diagnostic::on_unimplemented(
     message = "type `{Self}` cannot be decoded from a PostgreSQL value under codec `{X}`",
     label = "not decodable under codec `{X}`",
-    note = "if `{Self}` is a custom type, implement `Decode<'a, {X}> for {Self}` and `decode_column!({X}, {Self})`.\nfor narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature."
+    note = "if `{Self}` is a custom type, implement `Decode<{X}> for {Self}` and register `kova::codec!({X}, {Self})`.\nfor narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature."
 )]
 pub trait Decode<X = ()>: Sized {
     fn decode(value: Value<'_>) -> Result<Self>;
@@ -222,31 +238,57 @@ macro_rules! impl_native_array_type {
             }
         }
 
-        impl<'a, 'b: 'a, X> Encode<'a, X> for &'b [$ty] {
+        impl<X> Encode<X> for [$ty] {
             #[inline(always)]
-            fn encode(self) -> Result<Value<'a>> {
+            fn encode(&self) -> Result<Value<'_>> {
                 IntoValue::into_value(self)
             }
         }
 
-        impl<'a, 'b: 'a, 'c, X> Encode<'a, X> for &'c &'b [$ty] {
+        impl<X, const N: usize> Encode<X> for [$ty; N] {
             #[inline(always)]
-            fn encode(self) -> Result<Value<'a>> {
+            fn encode(&self) -> Result<Value<'_>> {
+                IntoValue::into_value(self)
+            }
+
+            #[inline(always)]
+            fn encode_owned<'a>(self) -> Result<Value<'a>> {
+                IntoValue::into_value(self)
+            }
+        }
+
+        impl<'a, 'b: 'a, X> EncodeParam<'a, X> for &'b [$ty] {
+            #[inline(always)]
+            fn encode_param(self) -> Result<Value<'a>> {
+                IntoValue::into_value(self)
+            }
+        }
+
+        impl<'a, 'b: 'a, 'c, X> EncodeParam<'a, X> for &'c &'b [$ty] {
+            #[inline(always)]
+            fn encode_param(self) -> Result<Value<'a>> {
                 IntoValue::into_value(*self)
             }
         }
 
-        impl<'a, X, const N: usize> Encode<'a, X> for [$ty; N] {
+        impl<'a, X, const N: usize> EncodeParam<'a, X> for [$ty; N] {
             #[inline(always)]
-            fn encode(self) -> Result<Value<'a>> {
+            fn encode_param(self) -> Result<Value<'a>> {
                 IntoValue::into_value(self)
             }
         }
 
-        impl<'a, 'b: 'a, X, const N: usize> Encode<'a, X> for &'b [$ty; N] {
+        impl<'a, 'b: 'a, X, const N: usize> EncodeParam<'a, X> for &'b [$ty; N] {
             #[inline(always)]
-            fn encode(self) -> Result<Value<'a>> {
+            fn encode_param(self) -> Result<Value<'a>> {
                 IntoValue::into_value(self)
+            }
+        }
+
+        impl<'a, 'b: 'a, 'c, X, const N: usize> EncodeParam<'a, X> for &'c &'b [$ty; N] {
+            #[inline(always)]
+            fn encode_param(self) -> Result<Value<'a>> {
+                IntoValue::into_value(*self)
             }
         }
     };
@@ -337,44 +379,44 @@ impl<'a, 'b: 'a, const N: usize> IntoValue<'a, Postgres> for &'a [&'b str; N] {
     }
 }
 
-impl<'a, 'b: 'a, X> Encode<'a, X> for Vec<&'b str> {
+impl<'a, 'b: 'a, X> EncodeParam<'a, X> for Vec<&'b str> {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(self)
     }
 }
 
-impl<'a, 'b: 'a, 'c: 'a, X> Encode<'a, X> for &'c Vec<&'b str> {
+impl<'a, 'b: 'a, 'c: 'a, X> EncodeParam<'a, X> for &'c Vec<&'b str> {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(self)
     }
 }
 
-impl<'a, 'b: 'a, 'c: 'a, X> Encode<'a, X> for &'c [&'b str] {
+impl<'a, 'b: 'a, 'c: 'a, X> EncodeParam<'a, X> for &'c [&'b str] {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(self)
     }
 }
 
-impl<'a, 'b: 'a, 'c: 'a, 'd, X> Encode<'a, X> for &'d &'c [&'b str] {
+impl<'a, 'b: 'a, 'c: 'a, 'd, X> EncodeParam<'a, X> for &'d &'c [&'b str] {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(*self)
     }
 }
 
-impl<'a, 'b: 'a, X, const N: usize> Encode<'a, X> for [&'b str; N] {
+impl<'a, 'b: 'a, X, const N: usize> EncodeParam<'a, X> for [&'b str; N] {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(self)
     }
 }
 
-impl<'a, 'b: 'a, 'c: 'a, X, const N: usize> Encode<'a, X> for &'c [&'b str; N] {
+impl<'a, 'b: 'a, 'c: 'a, X, const N: usize> EncodeParam<'a, X> for &'c [&'b str; N] {
     #[inline(always)]
-    fn encode(self) -> Result<Value<'a>> {
+    fn encode_param(self) -> Result<Value<'a>> {
         IntoValue::into_value(self)
     }
 }

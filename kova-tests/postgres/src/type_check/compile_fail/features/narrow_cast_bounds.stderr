@@ -6,26 +6,26 @@ error[E0277]: cannot convert `u64` into SQL argument(s) of type `kova_kernel::ds
    |                                           |
    |                                           required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `u64`
+   = help: the trait `EncodeParam<'_>` is not implemented for `u64`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, u64, ()>`
    = note: required for `u64` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -38,26 +38,26 @@ error[E0277]: cannot convert `usize` into SQL argument(s) of type `kova_kernel::
    |                                           |
    |                                           required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `usize`
+   = help: the trait `EncodeParam<'_>` is not implemented for `usize`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, usize, ()>`
    = note: required for `usize` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -70,26 +70,26 @@ error[E0277]: cannot convert `isize` into SQL argument(s) of type `kova_kernel::
    |                                           |
    |                                           required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `isize`
+   = help: the trait `EncodeParam<'_>` is not implemented for `isize`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, isize, ()>`
    = note: required for `isize` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
@@ -103,8 +103,8 @@ error[E0277]: cannot extract `u64` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u64`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u64` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u64)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -114,8 +114,9 @@ error[E0277]: cannot extract `u64` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -127,8 +128,8 @@ error[E0277]: cannot extract `u64` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u64`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u64` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u64)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -138,8 +139,9 @@ error[E0277]: cannot extract `u64` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -151,8 +153,8 @@ error[E0277]: cannot extract `u64` from the database column(s)
     |                                                      ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u64`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u64` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u64)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -162,8 +164,9 @@ error[E0277]: cannot extract `u64` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -177,8 +180,8 @@ error[E0277]: cannot extract `usize` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `usize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `usize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), usize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -188,8 +191,9 @@ error[E0277]: cannot extract `usize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -201,8 +205,8 @@ error[E0277]: cannot extract `usize` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `usize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `usize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), usize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -212,8 +216,9 @@ error[E0277]: cannot extract `usize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -225,8 +230,8 @@ error[E0277]: cannot extract `usize` from the database column(s)
     |                                                        ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `usize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `usize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), usize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -236,8 +241,9 @@ error[E0277]: cannot extract `usize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -251,8 +257,8 @@ error[E0277]: cannot extract `isize` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `isize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `isize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), isize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -262,8 +268,9 @@ error[E0277]: cannot extract `isize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -275,8 +282,8 @@ error[E0277]: cannot extract `isize` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `isize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `isize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), isize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -286,8 +293,9 @@ error[E0277]: cannot extract `isize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -299,8 +307,8 @@ error[E0277]: cannot extract `isize` from the database column(s)
     |                                                        ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `isize`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `isize` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), isize)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -310,8 +318,9 @@ error[E0277]: cannot extract `isize` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -325,8 +334,8 @@ error[E0277]: cannot extract `i8` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `i8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `i8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), i8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -336,8 +345,9 @@ error[E0277]: cannot extract `i8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -349,8 +359,8 @@ error[E0277]: cannot extract `i8` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `i8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `i8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), i8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -360,8 +370,9 @@ error[E0277]: cannot extract `i8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -373,8 +384,8 @@ error[E0277]: cannot extract `i8` from the database column(s)
     |                                                     ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `i8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `i8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), i8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -384,8 +395,9 @@ error[E0277]: cannot extract `i8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -399,8 +411,8 @@ error[E0277]: cannot extract `u8` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -410,8 +422,9 @@ error[E0277]: cannot extract `u8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -423,8 +436,8 @@ error[E0277]: cannot extract `u8` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -434,8 +447,9 @@ error[E0277]: cannot extract `u8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -447,8 +461,8 @@ error[E0277]: cannot extract `u8` from the database column(s)
     |                                                     ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u8`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u8` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u8)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -458,8 +472,9 @@ error[E0277]: cannot extract `u8` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -473,8 +488,8 @@ error[E0277]: cannot extract `u16` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u16`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u16` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u16)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -484,8 +499,9 @@ error[E0277]: cannot extract `u16` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -497,8 +513,8 @@ error[E0277]: cannot extract `u16` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u16`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u16` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u16)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -508,8 +524,9 @@ error[E0277]: cannot extract `u16` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -521,8 +538,8 @@ error[E0277]: cannot extract `u16` from the database column(s)
     |                                                      ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u16`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u16` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u16)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -532,8 +549,9 @@ error[E0277]: cannot extract `u16` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -547,8 +565,8 @@ error[E0277]: cannot extract `u32` from the database column(s)
     |                                     required by a bound introduced by this call
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u32`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u32` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u32)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -558,8 +576,9 @@ error[E0277]: cannot extract `u32` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -571,8 +590,8 @@ error[E0277]: cannot extract `u32` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u32`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u32` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u32)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -582,8 +601,9 @@ error[E0277]: cannot extract `u32` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -595,8 +615,8 @@ error[E0277]: cannot extract `u32` from the database column(s)
     |                                                      ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `u32`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `u32` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u32)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               f32
               f64
@@ -606,8 +626,9 @@ error[E0277]: cannot extract `u32` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -621,7 +642,7 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
     |                                     required by a bound introduced by this call
     |
     = help: the trait `Decode` is not implemented for `u8`
-    = note: if `u8` is a custom type, implement `Decode<'a, ()> for u8` and `decode_column!((), u8)`.
+    = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
     = help: the following other types implement trait `Decode<X>`:
               f32
@@ -635,8 +656,9 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -648,7 +670,7 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not decodable under codec `()`
     |
     = help: the trait `Decode` is not implemented for `u8`
-    = note: if `u8` is a custom type, implement `Decode<'a, ()> for u8` and `decode_column!((), u8)`.
+    = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
     = help: the following other types implement trait `Decode<X>`:
               f32
@@ -662,8 +684,9 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -675,7 +698,7 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
     |                                                             ^^^^^ not decodable under codec `()`
     |
     = help: the trait `Decode` is not implemented for `u8`
-    = note: if `u8` is a custom type, implement `Decode<'a, ()> for u8` and `decode_column!((), u8)`.
+    = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
     = help: the following other types implement trait `Decode<X>`:
               f32
@@ -689,8 +712,9 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -702,8 +726,8 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
     |                                     ^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `(i32, u16)`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `(i32, u16)` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), (i32, u16))`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               `Box<T>` implements `DecodeColumn<DB, X>`
               `Option<T>` implements `DecodeColumn<DB, X>`
@@ -717,8 +741,9 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -730,8 +755,8 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `(i32, u16)`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `(i32, u16)` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), (i32, u16))`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               `Box<T>` implements `DecodeColumn<DB, X>`
               `Option<T>` implements `DecodeColumn<DB, X>`
@@ -745,8 +770,9 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
@@ -758,8 +784,8 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
     |                                                             ^^^^^ invalid column extraction target
     |
     = help: the trait `DecodeColumn<Engine, ()>` is not implemented for `(i32, u16)`
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `(i32, u16)` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), (i32, u16))`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               `Box<T>` implements `DecodeColumn<DB, X>`
               `Option<T>` implements `DecodeColumn<DB, X>`
@@ -773,8 +799,9 @@ error[E0277]: cannot extract `(i32, u16)` from the database column(s)
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
     |
+231 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 245 |     pub async fn load_in<U>(self) -> Result<Vec<U>>
-    |                  ------- required by a bound in this associated function
 246 |         where
 247 |             U: DecodeColumn<Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`

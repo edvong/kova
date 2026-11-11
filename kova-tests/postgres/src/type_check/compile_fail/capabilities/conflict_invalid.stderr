@@ -21,8 +21,9 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -50,8 +51,9 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -76,8 +78,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -102,8 +105,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -131,8 +135,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -161,8 +166,9 @@ error[E0277]: `Table<models::type_check::user::User>` cannot be used as an `ON C
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -190,8 +196,9 @@ error[E0277]: `kova_postgres::dsl::function::json::jsonb_build_object::InnerJson
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -219,8 +226,9 @@ error[E0277]: `kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel:
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -252,8 +260,9 @@ error[E0277]: `(Constraint, Constraint)` cannot be used as an `ON CONFLICT` targ
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -280,8 +289,9 @@ error[E0277]: `(Constraint, Constraint)` cannot be used as an `ON CONFLICT` targ
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -308,8 +318,9 @@ error[E0277]: `(Node<kova_kernel::dsl::column::Column<i32>>, Constraint)` cannot
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -337,8 +348,9 @@ error[E0277]: `kova_kernel::dsl::math::Math<'_, Engine, Static<i32>, AppCodec>` 
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -371,8 +383,9 @@ error[E0277]: `kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, AppCodec>` can
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_postgres::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-postgres/src/query/insert.rs:60:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 ...
 60 |             A: IntoConflictTarget<'a, Postgres, M, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`

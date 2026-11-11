@@ -76,15 +76,14 @@ help: there is a method `execute_as` with a similar name
 error[E0599]: no method named `execute` found for struct `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:24:10
    |
-20 |       let _ = client
-   |  _____________-
-21 | |         .update::<User>()
-   | |          ---------------- method `execute` is available on `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::NoReturn, kova_sqlite::query::update::Unset, ()>`
-22 | |         .set(User::name.set("a"))
-   | |          ------------------------ method `execute` is available on `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::NoReturn, kova_sqlite::query::update::Assigned, ()>`
-23 | |         .returning(User::id)
-24 | |         .execute();
-   | |_________-^^^^^^^
+20 |     let _ = client
+21 |         .update::<User>()
+   |          ---------------- method `execute` is available on `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::NoReturn, kova_sqlite::query::update::Unset, ()>`
+22 |         .set(User::name.set("a"))
+   |          ------------------------ method `execute` is available on `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::NoReturn, kova_sqlite::query::update::Assigned, ()>`
+23 |         .returning(User::id)
+24 |         .execute();
+   |          ^^^^^^^
    |
 help: there is a method `execute_as` with a similar name
    |
@@ -115,30 +114,24 @@ error[E0599]: no method named `returning` found for struct `Insert<'_, '_, model
 error[E0599]: no method named `returning` found for struct `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:33:10
    |
-29 |       let _ = client
-   |  _____________-
-30 | |         .update::<User>()
-31 | |         .set(User::name.set("a"))
-32 | |         .returning(User::id)
-33 | |         .returning(User::name);
-   | |         -^^^^^^^^^ method not found in `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>`
-   | |_________|
-   |
+29 |     let _ = client
+30 |         .update::<User>()
+31 |         .set(User::name.set("a"))
+32 |         .returning(User::id)
+33 |         .returning(User::name);
+   |          ^^^^^^^^^ method not found in `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>`
    |
    = note: the method was found for `Update<'c, 'a, T, E, kova_sqlite::query::update::NoReturn, kova_sqlite::query::update::Assigned, X>`
 
 error[E0599]: no method named `set` found for struct `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:38:10
    |
-34 |       let _ = client
-   |  _____________-
-35 | |         .update::<User>()
-36 | |         .set(User::name.set("a"))
-37 | |         .returning(User::id)
-38 | |         .set(User::is_active.set(true));
-   | |         -^^^ method not found in `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>`
-   | |_________|
-   |
+34 |     let _ = client
+35 |         .update::<User>()
+36 |         .set(User::name.set("a"))
+37 |         .returning(User::id)
+38 |         .set(User::is_active.set(true));
+   |          ^^^ method not found in `Update<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::update::Returning, kova_sqlite::query::update::Assigned, ()>`
    |
    = note: the method was found for `Update<'c, 'a, T, E, kova_sqlite::query::update::NoReturn, S, X>`
 
@@ -198,20 +191,17 @@ error[E0599]: the method `execute` exists for struct `Insert<'_, '_, models::typ
 error[E0599]: the method `execute_in` exists for struct `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::Returning, kova_sqlite::query::insert::ConflictTarget, ()>`, but its trait bounds were not satisfied
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:53:10
    |
-49 |       let _ = client
-   |  _____________-
-50 | |         .insert(&user)
-51 | |         .on_conflict(User::id)
-52 | |         .returning(User::id)
-53 | |         .execute_in::<i32>();
-   | |         -^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
-   | |_________|
-   |
+49 |     let _ = client
+50 |         .insert(&user)
+51 |         .on_conflict(User::id)
+52 |         .returning(User::id)
+53 |         .execute_in::<i32>();
+   |          ^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
    |
   ::: /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:13:1
    |
-13 |   pub struct ConflictTarget;
-   |   ------------------------- doesn't satisfy `_: CanExecute`
+13 | pub struct ConflictTarget;
+   | ------------------------- doesn't satisfy `_: CanExecute`
    |
    = note: the following trait bounds were not satisfied:
            `kova_sqlite::query::insert::ConflictTarget: kova_sqlite::query::insert::CanExecute`
@@ -219,19 +209,16 @@ error[E0599]: the method `execute_in` exists for struct `Insert<'_, '_, models::
 error[E0599]: `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>` is not an iterator
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:57:10
    |
-54 |       let _ = client
-   |  _____________-
-55 | |         .insert(&user)
-56 | |         .on_conflict(User::id)
-57 | |         .filter(User::is_active.eq(true));
-   | |         -^^^^^^ `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>` is not an iterator
-   | |_________|
-   |
+54 |     let _ = client
+55 |         .insert(&user)
+56 |         .on_conflict(User::id)
+57 |         .filter(User::is_active.eq(true));
+   |          ^^^^^^ `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>` is not an iterator
    |
   ::: /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:25:1
    |
-25 |   pub struct Insert<'c, 'a, T, E, R, C, X> {
-   |   ---------------------------------------- doesn't satisfy `_: Iterator`
+25 | pub struct Insert<'c, 'a, T, E, R, C, X> {
+   | ---------------------------------------- doesn't satisfy `_: Iterator`
    |
    = note: the following trait bounds were not satisfied:
            `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>: Iterator`
@@ -240,20 +227,17 @@ error[E0599]: `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types
 error[E0599]: `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>` is not an iterator
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:64:10
    |
-60 |       let _ = client
-   |  _____________-
-61 | |         .insert(&user)
-62 | |         .on_conflict(User::id)
-63 | |         .do_nothing()
-64 | |         .filter(User::is_active.eq(true));
-   | |         -^^^^^^ `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>` is not an iterator
-   | |_________|
-   |
+60 |     let _ = client
+61 |         .insert(&user)
+62 |         .on_conflict(User::id)
+63 |         .do_nothing()
+64 |         .filter(User::is_active.eq(true));
+   |          ^^^^^^ `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>` is not an iterator
    |
   ::: /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:25:1
    |
-25 |   pub struct Insert<'c, 'a, T, E, R, C, X> {
-   |   ---------------------------------------- doesn't satisfy `_: Iterator`
+25 | pub struct Insert<'c, 'a, T, E, R, C, X> {
+   | ---------------------------------------- doesn't satisfy `_: Iterator`
    |
    = note: the following trait bounds were not satisfied:
            `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>: Iterator`
@@ -262,28 +246,22 @@ error[E0599]: `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types
 error[E0599]: no method named `update` found for struct `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:69:10
    |
-65 |       let _ = client
-   |  _____________-
-66 | |         .insert(&user)
-67 | |         .on_conflict(User::id)
-68 | |         .do_nothing()
-69 | |         .update(User::name.set("a"));
-   | |         -^^^^^^ method not found in `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>`
-   | |_________|
-   |
+65 |     let _ = client
+66 |         .insert(&user)
+67 |         .on_conflict(User::id)
+68 |         .do_nothing()
+69 |         .update(User::name.set("a"));
+   |          ^^^^^^ method not found in `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictNothing, ()>`
    |
    = note: the method was found for `Insert<'c, 'a, T, E, R, kova_sqlite::query::insert::ConflictTarget, X>`
 
 error[E0599]: no method named `on_conflict` found for struct `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>` in the current scope
   --> src/type_check/compile_fail/typestate/mutation_returning_and_conflict.rs:75:10
    |
-72 |       let _ = client
-   |  _____________-
-73 | |         .insert(&user)
-74 | |         .on_conflict(User::id)
-75 | |         .on_conflict(User::name);
-   | |         -^^^^^^^^^^^ method not found in `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>`
-   | |_________|
-   |
+72 |     let _ = client
+73 |         .insert(&user)
+74 |         .on_conflict(User::id)
+75 |         .on_conflict(User::name);
+   |          ^^^^^^^^^^^ method not found in `Insert<'_, '_, models::type_check::user::User, kova_sqlite::types::conn::SqlitePool, kova_sqlite::query::insert::NoReturn, kova_sqlite::query::insert::ConflictTarget, ()>`
    |
    = note: the method was found for `Insert<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>`

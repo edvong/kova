@@ -7,7 +7,7 @@ mod value;
 #[cfg(feature = "narrow-cast")]
 mod narrow;
 
-pub use codec::{Decode, Encode};
+pub use codec::{Decode, Encode, EncodeParam};
 pub use conn::{Inspector, SqliteExecutor, SqlitePool};
 pub use db::Sqlite;
 pub use row::Row;

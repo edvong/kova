@@ -1,5 +1,5 @@
 use kova::Error;
-use kova::codec::{Decode, Value, decode_column};
+use kova::codec::Decode;
 use kova::dsl::Column;
 use kova::types::{Database, Engine, FromRow, IdentifierMeta, Row};
 use serde::Deserialize;

@@ -1,120 +1,115 @@
-error[E0277]: type `&'a Uuid` cannot be encoded as a SQLite parameter under codec `()`
+error[E0277]: type `Uuid` cannot be encoded as a SQLite value under codec `()`
   --> src/type_check/compile_fail/codec/isolation.rs:27:28
    |
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not encodable under codec `()`
    |
-   = help: the trait `for<'a> Encode<'a>` is not implemented for `&'a Uuid`
-   = note: if `&'a Uuid` is a custom type, implement `Encode<'a, ()> for &'a Uuid` and configure `client.codec::<()>()`.
+   = note: if `Uuid` is a custom type, implement `Encode<()> for Uuid`, register `kova::codec!((), Uuid)`, and configure `client.codec::<()>()`.
            for overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-help: the following other types implement trait `Encode<'a, X>`
+help: the trait `Encode<()>` is not implemented for `Uuid`
+      but trait `Encode<AppCodec>` is implemented for it
   --> src/type_check/codec.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for Uuid {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Uuid`
-...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Uuid {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&Uuid`
+   | impl Encode<AppCodec> for Uuid {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for that trait implementation, expected `AppCodec`, found `()`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
-error[E0277]: type `&'a chrono::datetime::DateTime<chrono::offset::utc::Utc>` cannot be encoded as a SQLite parameter under codec `()`
+error[E0277]: type `chrono::datetime::DateTime<chrono::offset::utc::Utc>` cannot be encoded as a SQLite value under codec `()`
   --> src/type_check/compile_fail/codec/isolation.rs:27:28
    |
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not encodable under codec `()`
    |
-   = help: the trait `for<'a> Encode<'a>` is not implemented for `&'a chrono::datetime::DateTime<chrono::offset::utc::Utc>`
-   = note: if `&'a chrono::datetime::DateTime<chrono::offset::utc::Utc>` is a custom type, implement `Encode<'a, ()> for &'a chrono::datetime::DateTime<chrono::offset::utc::Utc>` and configure `client.codec::<()>()`.
+   = note: if `chrono::datetime::DateTime<chrono::offset::utc::Utc>` is a custom type, implement `Encode<()> for chrono::datetime::DateTime<chrono::offset::utc::Utc>`, register `kova::codec!((), chrono::datetime::DateTime<chrono::offset::utc::Utc>)`, and configure `client.codec::<()>()`.
            for overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-help: the following other types implement trait `Encode<'a, X>`
+help: the trait `Encode<()>` is not implemented for `chrono::datetime::DateTime<chrono::offset::utc::Utc>`
+      but trait `Encode<AppCodec>` is implemented for it
   --> src/type_check/codec.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for DateTime<Utc> {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `chrono::datetime::DateTime<chrono::offset::utc::Utc>`
-...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b DateTime<Utc> {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&chrono::datetime::DateTime<chrono::offset::utc::Utc>`
+   | impl Encode<AppCodec> for DateTime<Utc> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for that trait implementation, expected `AppCodec`, found `()`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
-error[E0277]: type `&'a jiff::timestamp::Timestamp` cannot be encoded as a SQLite parameter under codec `()`
+error[E0277]: type `jiff::timestamp::Timestamp` cannot be encoded as a SQLite value under codec `()`
   --> src/type_check/compile_fail/codec/isolation.rs:27:28
    |
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not encodable under codec `()`
    |
-   = help: the trait `for<'a> Encode<'a>` is not implemented for `&'a jiff::timestamp::Timestamp`
-   = note: if `&'a jiff::timestamp::Timestamp` is a custom type, implement `Encode<'a, ()> for &'a jiff::timestamp::Timestamp` and configure `client.codec::<()>()`.
+   = note: if `jiff::timestamp::Timestamp` is a custom type, implement `Encode<()> for jiff::timestamp::Timestamp`, register `kova::codec!((), jiff::timestamp::Timestamp)`, and configure `client.codec::<()>()`.
            for overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-help: the following other types implement trait `Encode<'a, X>`
+help: the trait `Encode<()>` is not implemented for `jiff::timestamp::Timestamp`
+      but trait `Encode<AppCodec>` is implemented for it
   --> src/type_check/codec.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for Timestamp {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `jiff::timestamp::Timestamp`
-...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Timestamp {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&jiff::timestamp::Timestamp`
+   | impl Encode<AppCodec> for Timestamp {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for that trait implementation, expected `AppCodec`, found `()`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
-error[E0277]: type `&'a url::Url` cannot be encoded as a SQLite parameter under codec `()`
+error[E0277]: type `url::Url` cannot be encoded as a SQLite value under codec `()`
   --> src/type_check/compile_fail/codec/isolation.rs:27:28
    |
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not encodable under codec `()`
    |
-   = help: the trait `for<'a> Encode<'a>` is not implemented for `&'a url::Url`
-   = note: if `&'a url::Url` is a custom type, implement `Encode<'a, ()> for &'a url::Url` and configure `client.codec::<()>()`.
+   = note: if `url::Url` is a custom type, implement `Encode<()> for url::Url`, register `kova::codec!((), url::Url)`, and configure `client.codec::<()>()`.
            for overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-help: the following other types implement trait `Encode<'a, X>`
+help: the trait `Encode<()>` is not implemented for `url::Url`
+      but trait `Encode<AppCodec>` is implemented for it
   --> src/type_check/codec.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for Url {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `url::Url`
-...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Url {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&url::Url`
+   | impl Encode<AppCodec> for Url {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for that trait implementation, expected `AppCodec`, found `()`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
-error[E0277]: type `&'a HashMap<String, String>` cannot be encoded as a SQLite parameter under codec `()`
+error[E0277]: type `HashMap<String, String>` cannot be encoded as a SQLite value under codec `()`
   --> src/type_check/compile_fail/codec/isolation.rs:27:28
    |
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not encodable under codec `()`
    |
-   = help: the trait `for<'a> Encode<'a>` is not implemented for `&'a HashMap<String, String>`
-   = note: if `&'a HashMap<String, String>` is a custom type, implement `Encode<'a, ()> for &'a HashMap<String, String>` and configure `client.codec::<()>()`.
+   = note: if `HashMap<String, String>` is a custom type, implement `Encode<()> for HashMap<String, String>`, register `kova::codec!((), HashMap<String, String>)`, and configure `client.codec::<()>()`.
            for overflow-prone 64-bit unsigned/pointer types (`u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-help: the following other types implement trait `Encode<'a, X>`
+help: the trait `Encode<()>` is not implemented for `HashMap<String, String>`
+      but trait `Encode<AppCodec>` is implemented for it
   --> src/type_check/codec.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for HashMap<String, String> {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `HashMap<String, String>`
-...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b HashMap<String, String> {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&HashMap<String, String>`
+   | impl Encode<AppCodec> for HashMap<String, String> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for that trait implementation, expected `AppCodec`, found `()`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -124,7 +119,7 @@ error[E0277]: type `Uuid` cannot be decoded from a SQLite value under codec `()`
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not decodable under codec `()`
    |
-   = note: if `Uuid` is a custom type, implement `Decode<'a, ()> for Uuid` and `decode_column!((), Uuid)`.
+   = note: if `Uuid` is a custom type, implement `Decode<()> for Uuid` and register `kova::codec!((), Uuid)`.
            for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `Uuid`
       but trait `Decode<AppCodec>` is implemented for it
@@ -138,6 +133,7 @@ help: the trait `Decode<()>` is not implemented for `Uuid`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -147,7 +143,7 @@ error[E0277]: type `chrono::datetime::DateTime<chrono::offset::utc::Utc>` cannot
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not decodable under codec `()`
    |
-   = note: if `chrono::datetime::DateTime<chrono::offset::utc::Utc>` is a custom type, implement `Decode<'a, ()> for chrono::datetime::DateTime<chrono::offset::utc::Utc>` and `decode_column!((), chrono::datetime::DateTime<chrono::offset::utc::Utc>)`.
+   = note: if `chrono::datetime::DateTime<chrono::offset::utc::Utc>` is a custom type, implement `Decode<()> for chrono::datetime::DateTime<chrono::offset::utc::Utc>` and register `kova::codec!((), chrono::datetime::DateTime<chrono::offset::utc::Utc>)`.
            for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `chrono::datetime::DateTime<chrono::offset::utc::Utc>`
       but trait `Decode<AppCodec>` is implemented for it
@@ -161,6 +157,7 @@ help: the trait `Decode<()>` is not implemented for `chrono::datetime::DateTime<
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -170,7 +167,7 @@ error[E0277]: type `jiff::timestamp::Timestamp` cannot be decoded from a SQLite 
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not decodable under codec `()`
    |
-   = note: if `jiff::timestamp::Timestamp` is a custom type, implement `Decode<'a, ()> for jiff::timestamp::Timestamp` and `decode_column!((), jiff::timestamp::Timestamp)`.
+   = note: if `jiff::timestamp::Timestamp` is a custom type, implement `Decode<()> for jiff::timestamp::Timestamp` and register `kova::codec!((), jiff::timestamp::Timestamp)`.
            for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `jiff::timestamp::Timestamp`
       but trait `Decode<AppCodec>` is implemented for it
@@ -184,6 +181,7 @@ help: the trait `Decode<()>` is not implemented for `jiff::timestamp::Timestamp`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -193,7 +191,7 @@ error[E0277]: type `url::Url` cannot be decoded from a SQLite value under codec 
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not decodable under codec `()`
    |
-   = note: if `url::Url` is a custom type, implement `Decode<'a, ()> for url::Url` and `decode_column!((), url::Url)`.
+   = note: if `url::Url` is a custom type, implement `Decode<()> for url::Url` and register `kova::codec!((), url::Url)`.
            for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `url::Url`
       but trait `Decode<AppCodec>` is implemented for it
@@ -207,6 +205,7 @@ help: the trait `Decode<()>` is not implemented for `url::Url`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -216,7 +215,7 @@ error[E0277]: type `HashMap<String, String>` cannot be decoded from a SQLite val
 27 |     let _ = default_client.select::<EventLog>();
    |                            ^^^^^^ not decodable under codec `()`
    |
-   = note: if `HashMap<String, String>` is a custom type, implement `Decode<'a, ()> for HashMap<String, String>` and `decode_column!((), HashMap<String, String>)`.
+   = note: if `HashMap<String, String>` is a custom type, implement `Decode<()> for HashMap<String, String>` and register `kova::codec!((), HashMap<String, String>)`.
            for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `HashMap<String, String>`
       but trait `Decode<AppCodec>` is implemented for it
@@ -230,6 +229,7 @@ help: the trait `Decode<()>` is not implemented for `HashMap<String, String>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
    |
+ 6 | pub trait Query<'a, DB: Database> {
  7 |     type Select<'c, T: Model<DB, X>, E, X>: Select<'c, 'a, DB, T, E, X>
    |                        ^^^^^^^^^^^^ required by this bound in `Query::Select`
 
@@ -241,7 +241,7 @@ error[E0277]: type `models::type_check::post_view::Author` cannot be decoded fro
     |                                             |
     |                                             required by a bound introduced by this call
     |
-    = note: if `models::type_check::post_view::Author` is a custom type, implement `Decode<'a, ()> for models::type_check::post_view::Author` and `decode_column!((), models::type_check::post_view::Author)`.
+    = note: if `models::type_check::post_view::Author` is a custom type, implement `Decode<()> for models::type_check::post_view::Author` and register `kova::codec!((), models::type_check::post_view::Author)`.
             for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `models::type_check::post_view::Author`
       but trait `Decode<ViewCodec>` is implemented for it
@@ -254,8 +254,9 @@ help: the trait `Decode<()>` is not implemented for `models::type_check::post_vi
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 220 |     pub fn load_as<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 221 |         where
 222 |             U: FromRow<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -268,7 +269,7 @@ error[E0277]: type `Vec<models::type_check::post_view::CommentDto>` cannot be de
     |                                             |
     |                                             required by a bound introduced by this call
     |
-    = note: if `Vec<models::type_check::post_view::CommentDto>` is a custom type, implement `Decode<'a, ()> for Vec<models::type_check::post_view::CommentDto>` and `decode_column!((), Vec<models::type_check::post_view::CommentDto>)`.
+    = note: if `Vec<models::type_check::post_view::CommentDto>` is a custom type, implement `Decode<()> for Vec<models::type_check::post_view::CommentDto>` and register `kova::codec!((), Vec<models::type_check::post_view::CommentDto>)`.
             for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<()>` is not implemented for `Vec<models::type_check::post_view::CommentDto>`
       but trait `Decode<ViewCodec>` is implemented for it
@@ -281,8 +282,9 @@ help: the trait `Decode<()>` is not implemented for `Vec<models::type_check::pos
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 220 |     pub fn load_as<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 221 |         where
 222 |             U: FromRow<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -295,7 +297,7 @@ error[E0277]: type `models::type_check::post_view::Author` cannot be decoded fro
     |                                         |
     |                                         required by a bound introduced by this call
     |
-    = note: if `models::type_check::post_view::Author` is a custom type, implement `Decode<'a, AppCodec> for models::type_check::post_view::Author` and `decode_column!(AppCodec, models::type_check::post_view::Author)`.
+    = note: if `models::type_check::post_view::Author` is a custom type, implement `Decode<AppCodec> for models::type_check::post_view::Author` and register `kova::codec!(AppCodec, models::type_check::post_view::Author)`.
             for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<AppCodec>` is not implemented for `models::type_check::post_view::Author`
       but trait `Decode<ViewCodec>` is implemented for it
@@ -308,8 +310,9 @@ help: the trait `Decode<AppCodec>` is not implemented for `models::type_check::p
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 220 |     pub fn load_as<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 221 |         where
 222 |             U: FromRow<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -322,7 +325,7 @@ error[E0277]: type `Vec<models::type_check::post_view::CommentDto>` cannot be de
     |                                         |
     |                                         required by a bound introduced by this call
     |
-    = note: if `Vec<models::type_check::post_view::CommentDto>` is a custom type, implement `Decode<'a, AppCodec> for Vec<models::type_check::post_view::CommentDto>` and `decode_column!(AppCodec, Vec<models::type_check::post_view::CommentDto>)`.
+    = note: if `Vec<models::type_check::post_view::CommentDto>` is a custom type, implement `Decode<AppCodec> for Vec<models::type_check::post_view::CommentDto>` and register `kova::codec!(AppCodec, Vec<models::type_check::post_view::CommentDto>)`.
             for narrowing extractions (`i8`, `u8`, `i16`, `u16`, `u32`, `u64`, `usize`, `isize`, `f32`), enable the `narrow-cast` feature.
 help: the trait `Decode<AppCodec>` is not implemented for `Vec<models::type_check::post_view::CommentDto>`
       but trait `Decode<ViewCodec>` is implemented for it
@@ -335,8 +338,9 @@ help: the trait `Decode<AppCodec>` is not implemented for `Vec<models::type_chec
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 220 |     pub fn load_as<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 221 |         where
 222 |             U: FromRow<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_as`
@@ -356,6 +360,23 @@ note: method defined here
     |
 149 |     pub fn filter(mut self, cond: Condition<'a, Sqlite, X>) -> Select<'a, T, D, Normal, X> {
     |            ^^^^^^
+note: the `filter` call is resolved to the method in `kova::query::Select<'a, T, D, S, X>`, shadowing the method of the same name on trait `std::iter::Iterator`
+   --> src/type_check/compile_fail/codec/isolation.rs:32:45
+    |
+ 32 |     let _ = default_client.select::<User>().filter(EventLog::id.eq(id));
+    |                                             ^^^^^^ refers to `kova::query::Select::<'a, T, D, S, X>::filter`
+    = note: additionally, there are 2 other available methods that aren't in scope
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+    |
+ 32 -     let _ = default_client.select::<User>().filter(EventLog::id.eq(id));
+ 32 +     let _ = <_ as std::iter::Iterator>::filter::<_>(default_client.select::<User>(), EventLog::id.eq(id));
+    |
+ 32 -     let _ = default_client.select::<User>().filter(EventLog::id.eq(id));
+ 32 +     let _ = <_ as fallible_iterator::FallibleIterator>::filter::<_>(default_client.select::<User>(), EventLog::id.eq(id));
+    |
+ 32 -     let _ = default_client.select::<User>().filter(EventLog::id.eq(id));
+ 32 +     let _ = <_ as fallible_streaming_iterator::FallibleStreamingIterator>::filter::<_>(default_client.select::<User>(), EventLog::id.eq(id));
+    |
 
 error[E0277]: cannot convert `Uuid` into SQL argument(s) of type `kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>`
   --> src/type_check/compile_fail/codec/isolation.rs:33:55
@@ -365,27 +386,42 @@ error[E0277]: cannot convert `Uuid` into SQL argument(s) of type `kova_kernel::d
    |                                                  |
    |                                                  required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_>` is not implemented for `Uuid`
+   = help: the trait `EncodeParam<'_>` is not implemented for `Uuid`
    = note: expected a valid SQL construct or encodable value.
            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-help: the following other types implement trait `Encode<'a, X>`
-  --> src/type_check/codec.rs
+help: the following other types implement trait `EncodeParam<'a, X>`
+  --> $KOVA/src/macros.rs
    |
-   | impl<'a> Encode<'a, AppCodec> for Uuid {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Uuid`
+   |               impl<'a, 'b: 'a> $crate::codec::EncodeParam<'a, $codec> for &'b $type {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&Uuid`
 ...
-   | impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Uuid {
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&Uuid`
+   |               impl<'a, 'b: 'a, 'c> $crate::codec::EncodeParam<'a, $codec> for &'c &'b $type {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&&Uuid`
+...
+   |               impl<'a> $crate::codec::EncodeParam<'a, $codec> for $type {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Uuid`
+   |
+  ::: src/type_check/codec.rs
+   |
+   | / codec!(
+   | |     AppCodec,
+   | |     Uuid,
+   | |     Url,
+...  |
+   | |     AuditPayload,
+   | | );
+   | |_- in this macro invocation
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, Uuid, ()>`
    = note: required for `Uuid` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::bind::Bind<'_, Engine, ()>, kova_kernel::dsl::arg::ArgEncode>`
 note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/statement.rs:27:16
    |
+24 | impl<'c, 'a, E, X> Statement<'c, 'a, E, X> {
 25 |     pub fn bind<A, M>(mut self, args: A) -> Self
-   |            ---- required by a bound in this associated function
 26 |         where
 27 |             A: IntoArg<Bind<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
+   = note: this error originates in the macro `$crate::codec` which comes from the expansion of the macro `codec` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0277]: cannot extract `Uuid` from the database column(s)
    --> src/type_check/compile_fail/codec/isolation.rs:34:55
@@ -395,31 +431,36 @@ error[E0277]: cannot extract `Uuid` from the database column(s)
     |                                             |
     |                                             required by a bound introduced by this call
     |
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `Uuid` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), Uuid)`.
+            if passing a tuple, ensure every element implements `Decode<()>`.
 help: the trait `DecodeColumn<Sqlite, ()>` is not implemented for `Uuid`
       but trait `DecodeColumn<Sqlite, AppCodec>` is implemented for it
    --> $KOVA/src/macros.rs
     |
-    | /             impl ::kova::codec::DecodeColumn<::kova::types::Engine, $codec> for $type
-    | |                 where
-    | |                     $type: ::kova::codec::Decode<$codec> {
-    | |________________________________________________________^
+    |               impl $crate::codec::DecodeColumn<$crate::types::Engine, $codec> for $type {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |
    ::: src/type_check/codec.rs
     |
-    |   decode_column!(AppCodec, Uuid);
-    |   ------------------------------ in this macro invocation
+    | / codec!(
+    | |     AppCodec,
+    | |     Uuid,
+    | |     Url,
+...   |
+    | |     AuditPayload,
+    | | );
+    | |_- in this macro invocation
     = help: for that trait implementation, expected `AppCodec`, found `()`
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:228:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 226 |     pub fn load_in<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 227 |         where
 228 |             U: DecodeColumn<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`
-    = note: this error originates in the macro `decode_column` (in Nightly builds, run with -Z macro-backtrace for more info)
+    = note: this error originates in the macro `$crate::codec` which comes from the expansion of the macro `codec` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0308]: mismatched types
    --> src/type_check/compile_fail/codec/isolation.rs:37:50
@@ -436,6 +477,23 @@ note: method defined here
     |
 149 |     pub fn filter(mut self, cond: Condition<'a, Sqlite, X>) -> Select<'a, T, D, Normal, X> {
     |            ^^^^^^
+note: the `filter` call is resolved to the method in `kova::query::Select<'a, T, D, S, X>`, shadowing the method of the same name on trait `std::iter::Iterator`
+   --> src/type_check/compile_fail/codec/isolation.rs:37:43
+    |
+ 37 |     let _ = other_client.select::<User>().filter(EventLog::id.eq(id));
+    |                                           ^^^^^^ refers to `kova::query::Select::<'a, T, D, S, X>::filter`
+    = note: additionally, there are 2 other available methods that aren't in scope
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+    |
+ 37 -     let _ = other_client.select::<User>().filter(EventLog::id.eq(id));
+ 37 +     let _ = <_ as std::iter::Iterator>::filter::<_>(other_client.select::<User>(), EventLog::id.eq(id));
+    |
+ 37 -     let _ = other_client.select::<User>().filter(EventLog::id.eq(id));
+ 37 +     let _ = <_ as fallible_iterator::FallibleIterator>::filter::<_>(other_client.select::<User>(), EventLog::id.eq(id));
+    |
+ 37 -     let _ = other_client.select::<User>().filter(EventLog::id.eq(id));
+ 37 +     let _ = <_ as fallible_streaming_iterator::FallibleStreamingIterator>::filter::<_>(other_client.select::<User>(), EventLog::id.eq(id));
+    |
 
 error[E0277]: cannot convert `kova_kernel::dsl::assignment::Assignment<'_, Engine, AppCodec>` into SQL argument(s) of type `kova_kernel::dsl::assignment::Assignment<'_, Engine, OtherCodec>`
   --> src/type_check/compile_fail/codec/isolation.rs:40:14
@@ -461,8 +519,9 @@ error[E0277]: cannot convert `kova_kernel::dsl::assignment::Assignment<'_, Engin
 note: required by a bound in `Update::<'c, 'a, T, E, kova_sqlite::query::update::NoReturn, S, X>::set`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/update.rs:38:16
    |
+33 | impl<'c, 'a, T, E, S, X> Update<'c, 'a, T, E, NoReturn, S, X>
+...
 36 |     pub fn set<A, M>(mut self, assignments: A) -> Update<'c, 'a, T, E, NoReturn, Assigned, X>
-   |            --- required by a bound in this associated function
 37 |         where
 38 |             A: IntoArg<Assignment<'a, Sqlite, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Update::<'c, 'a, T, E, NoReturn, S, X>::set`
@@ -487,8 +546,9 @@ help: the trait `AstNode<'_, Sqlite, OtherCodec>` is not implemented for `kova_k
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:111:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X>
+...
 109 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 110 |         where
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -513,6 +573,23 @@ note: method defined here
     |
 149 |     pub fn filter(mut self, cond: Condition<'a, Sqlite, X>) -> Select<'a, T, D, Normal, X> {
     |            ^^^^^^
+note: the `filter` call is resolved to the method in `kova::query::Select<'a, T, D, S, X>`, shadowing the method of the same name on trait `std::iter::Iterator`
+   --> src/type_check/compile_fail/codec/isolation.rs:46:10
+    |
+ 46 |         .filter(EventLog::website.matches("sqlite"));
+    |          ^^^^^^ refers to `kova::query::Select::<'a, T, D, S, X>::filter`
+    = note: additionally, there are 2 other available methods that aren't in scope
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+    |
+ 44 ~     let _ = <_ as std::iter::Iterator>::filter::<_>(other_client
+ 45 ~         .select::<User>(), EventLog::website.matches("sqlite"));
+    |
+ 44 ~     let _ = <_ as fallible_iterator::FallibleIterator>::filter::<_>(other_client
+ 45 ~         .select::<User>(), EventLog::website.matches("sqlite"));
+    |
+ 44 ~     let _ = <_ as fallible_streaming_iterator::FallibleStreamingIterator>::filter::<_>(other_client
+ 45 ~         .select::<User>(), EventLog::website.matches("sqlite"));
+    |
 
 error[E0308]: mismatched types
    --> src/type_check/compile_fail/codec/isolation.rs:49:17
@@ -529,6 +606,23 @@ note: method defined here
     |
 149 |     pub fn filter(mut self, cond: Condition<'a, Sqlite, X>) -> Select<'a, T, D, Normal, X> {
     |            ^^^^^^
+note: the `filter` call is resolved to the method in `kova::query::Select<'a, T, D, S, X>`, shadowing the method of the same name on trait `std::iter::Iterator`
+   --> src/type_check/compile_fail/codec/isolation.rs:49:10
+    |
+ 49 |         .filter(EventLog::payload.json_extract("$.actor").eq("admin"));
+    |          ^^^^^^ refers to `kova::query::Select::<'a, T, D, S, X>::filter`
+    = note: additionally, there are 2 other available methods that aren't in scope
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+    |
+ 47 ~     let _ = <_ as std::iter::Iterator>::filter::<_>(other_client
+ 48 ~         .select::<User>(), EventLog::payload.json_extract("$.actor").eq("admin"));
+    |
+ 47 ~     let _ = <_ as fallible_iterator::FallibleIterator>::filter::<_>(other_client
+ 48 ~         .select::<User>(), EventLog::payload.json_extract("$.actor").eq("admin"));
+    |
+ 47 ~     let _ = <_ as fallible_streaming_iterator::FallibleStreamingIterator>::filter::<_>(other_client
+ 48 ~         .select::<User>(), EventLog::payload.json_extract("$.actor").eq("admin"));
+    |
 
 error[E0277]: cannot extract `UnregisteredScalar` from the database column(s)
    --> src/type_check/compile_fail/codec/isolation.rs:54:20
@@ -543,8 +637,8 @@ help: the trait `DecodeColumn<Engine, AppCodec>` is not implemented for `Unregis
     |
  10 | pub struct UnregisteredScalar(pub i32);
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    = note: expected a type that implements `DecodeColumn` or `Decode`.
-            if passing a tuple, ensure every element can be decoded from the database.
+    = note: if `UnregisteredScalar` is a custom scalar type, implement `Decode<AppCodec>` and register `kova::codec!(AppCodec, UnregisteredScalar)`.
+            if passing a tuple, ensure every element implements `Decode<AppCodec>`.
     = help: the following other types implement trait `DecodeColumn<DB, X>`:
               HashMap<String, String>
               Uuid
@@ -556,8 +650,9 @@ help: the trait `DecodeColumn<Engine, AppCodec>` is not implemented for `Unregis
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:228:16
     |
+212 | impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
+...
 226 |     pub fn load_in<U>(self) -> Result<Vec<U>>
-    |            ------- required by a bound in this associated function
 227 |         where
 228 |             U: DecodeColumn<Sqlite, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, OuterQuery<'c, E>, S, X>::load_in`

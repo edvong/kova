@@ -52,8 +52,9 @@ help: the trait `IntoArg<Projection<'_, Postgres, ()>, _>` is not implemented fo
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
-    |            ------- required by a bound in this associated function
 111 |         where
 112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
@@ -77,8 +78,9 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
 note: required by a bound in `Node::<T>::in_select`
    --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:181:16
     |
+ 76 | impl<'a, T> Node<T>
+...
 178 |     pub fn in_select<V, X>(self, v: V) -> Condition<'a, Postgres, X>
-    |            --------- required by a bound in this associated function
 ...
 181 |             V: IntoSelectStatement<'a, Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_select`
@@ -102,6 +104,8 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::union`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:206:40
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 206 |     pub fn union(mut self, other: impl IntoSelectStatement<'a, Postgres, X>)
     |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::union`
 
@@ -124,6 +128,8 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::intersect`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:218:44
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 218 |     pub fn intersect(mut self, other: impl IntoSelectStatement<'a, Postgres, X>)
     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::intersect`
 
@@ -146,6 +152,8 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::except`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:224:41
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
 224 |     pub fn except(mut self, other: impl IntoSelectStatement<'a, Postgres, X>)
     |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::except`
 
@@ -168,6 +176,8 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::with`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:99:47
     |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
  99 |     pub fn with<C: Cte>(mut self, query: impl IntoSelectStatement<'a, Postgres, X>)
     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::with`
 
@@ -180,7 +190,7 @@ error[E0277]: cannot use `kova::dsl::func::Any<kova::query::Select<'_, models::t
    |                          required by a bound introduced by this call
    |
    = help: the trait `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, _, _>` is not implemented for `kova::dsl::func::Any<kova::query::Select<'_, models::type_check::user::User, kova_postgres::query::select::OuterQuery<'_, kova_postgres::types::conn::PgPool>, kova_postgres::query::select::Normal, ()>>`
-   = note: ensure the operand type is compatible with `Static<i32>` and implements `Encode` under codec `_`.
+   = note: ensure the operand type is compatible with `Static<i32>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
 help: the following other types implement trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, DB, K, X>`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/any_all.rs:11:1
    |
@@ -198,8 +208,9 @@ help: the following other types implement trait `kova_kernel::dsl::operand::Into
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:83:16
    |
+76 | impl<'a, T> Node<T>
+...
 80 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-   |            -- required by a bound in this associated function
 ...
 83 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -213,7 +224,7 @@ error[E0277]: cannot use `All<kova::query::Select<'_, models::type_check::user::
    |                          required by a bound introduced by this call
    |
    = help: the trait `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, _, _>` is not implemented for `All<kova::query::Select<'_, models::type_check::user::User, kova_postgres::query::select::OuterQuery<'_, kova_postgres::types::conn::PgPool>, kova_postgres::query::select::Normal, ()>>`
-   = note: ensure the operand type is compatible with `Static<i32>` and implements `Encode` under codec `_`.
+   = note: ensure the operand type is compatible with `Static<i32>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
 help: the following other types implement trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, DB, K, X>`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/any_all.rs:23:1
    |
@@ -231,8 +242,9 @@ help: the following other types implement trait `kova_kernel::dsl::operand::Into
 note: required by a bound in `Node::<T>::gt`
   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:99:16
    |
+76 | impl<'a, T> Node<T>
+...
 96 |     pub fn gt<V, K, X>(self, v: V) -> Condition<'a, Postgres, X>
-   |            -- required by a bound in this associated function
 ...
 99 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::gt`
@@ -259,8 +271,9 @@ help: the trait `kova_postgres::dsl::function::srf::IntoSrfFunction<'_, ()>` is 
 note: required by a bound in `kova::query::Select::<'a, T, D, kova_postgres::query::select::JustAddFrom, X>::srf`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:63:16
     |
+ 53 | impl<'a, T, D: Dispatch, X> Select<'a, T, D, JustAddFrom, X>
+...
  61 |     pub fn srf<A, M>(mut self, args: A) -> Select<'a, T, D, Normal, X>
-    |            --- required by a bound in this associated function
  62 |         where
  63 |             A: IntoArg<FromItem<'a, Postgres, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
@@ -286,5 +299,7 @@ help: the trait `kova_kernel::dsl::clause::insert::IntoInsertSource<'_, Engine, 
 note: required by a bound in `kova_kernel::database::operations::Operations::<DB, E, X>::insert`
    --> /Users/me/Workspace/kova/kova-kernel/src/database/operations.rs:38:47
     |
+ 29 | impl<'c, DB: Database, E, X> Operations<DB, E, X> {
+...
  38 |     pub fn insert<'a, T>(&'c self, data: impl IntoInsertSource<'a, DB, T, X>)
     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Operations::<DB, E, X>::insert`

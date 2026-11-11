@@ -1,10 +1,10 @@
 #![allow(unreachable_code, dead_code, unused)]
 
-use models::type_check::event_log::{AuditPayload, Decimal, TagList};
 use chrono::{DateTime, Utc};
 use jiff::Timestamp;
 use kova::codec::*;
 use kova::{Error, Result};
+use models::type_check::event_log::{AuditPayload, Decimal, TagList};
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::str::FromStr;
@@ -13,18 +13,8 @@ use uuid::Uuid;
 
 pub struct AppCodec;
 
-// Custom cross-type compatibility rule under AppCodec.
-// Allows passing raw `&str` or `String` directly into `Column<Url>` filters/assignments.
-impl<'a> Compatible<Static<Url>, AppCodec> for Static<&'a str> {}
-impl Compatible<Static<Url>, AppCodec> for Static<String> {}
-
-impl<'a> Encode<'a, AppCodec> for Uuid {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Blob(Cow::Owned(self.into_bytes().to_vec())))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Uuid {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for Uuid {
+    fn encode(&self) -> Result<Value<'_>> {
         // Zero-copy 16-byte slice borrow directly from Uuid
         Ok(Value::Blob(Cow::Borrowed(self.as_bytes())))
     }
@@ -38,16 +28,14 @@ impl Decode<AppCodec> for Uuid {
         }
     }
 }
-decode_column!(AppCodec, Uuid);
 
-impl<'a> Encode<'a, AppCodec> for Url {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Text(Cow::Owned(String::from(self))))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Url {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for Url {
+    fn encode(&self) -> Result<Value<'_>> {
         Ok(Value::Text(Cow::Borrowed(self.as_str())))
+    }
+
+    fn encode_owned<'a>(self) -> Result<Value<'a>> {
+        Ok(Value::Text(Cow::Owned(String::from(self))))
     }
 }
 impl Decode<AppCodec> for Url {
@@ -58,15 +46,9 @@ impl Decode<AppCodec> for Url {
         }
     }
 }
-decode_column!(AppCodec, Url);
 
-impl<'a> Encode<'a, AppCodec> for DateTime<Utc> {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Int8(self.timestamp_millis()))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b DateTime<Utc> {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for DateTime<Utc> {
+    fn encode(&self) -> Result<Value<'_>> {
         Ok(Value::Int8(self.timestamp_millis()))
     }
 }
@@ -79,15 +61,9 @@ impl Decode<AppCodec> for DateTime<Utc> {
         }
     }
 }
-decode_column!(AppCodec, DateTime<Utc>);
 
-impl<'a> Encode<'a, AppCodec> for Timestamp {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Text(Cow::Owned(self.to_string())))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Timestamp {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for Timestamp {
+    fn encode(&self) -> Result<Value<'_>> {
         Ok(Value::Text(Cow::Owned(self.to_string())))
     }
 }
@@ -99,17 +75,9 @@ impl Decode<AppCodec> for Timestamp {
         }
     }
 }
-decode_column!(AppCodec, Timestamp);
 
-impl<'a> Encode<'a, AppCodec> for HashMap<String, String> {
-    fn encode(self) -> Result<Value<'a>> {
-        let json_str =
-            serde_json::to_string(&self).map_err(|e| Error::ConversionError(e.to_string()))?;
-        Ok(Value::Text(Cow::Owned(json_str)))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b HashMap<String, String> {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for HashMap<String, String> {
+    fn encode(&self) -> Result<Value<'_>> {
         let json_str =
             serde_json::to_string(self).map_err(|e| Error::ConversionError(e.to_string()))?;
         Ok(Value::Text(Cow::Owned(json_str)))
@@ -125,23 +93,9 @@ impl Decode<AppCodec> for HashMap<String, String> {
         }
     }
 }
-decode_column!(AppCodec, HashMap<String, String>);
 
-// 1. Custom Textual Capability: Url -> CanString<AppCodec> (automatically unlocks CanPgString<AppCodec>)
-impl CanString<AppCodec> for Url {}
-
-// 2. Custom Numeric Capability: Decimal -> CanMath<AppCodec> + Compatible with i64/i32
-impl CanMath<AppCodec> for Decimal {}
-impl Compatible<Static<Decimal>, AppCodec> for Static<i64> {}
-impl Compatible<Static<Option<Decimal>>, AppCodec> for Static<i64> {}
-
-impl<'a> Encode<'a, AppCodec> for Decimal {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Int8(self.0))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Decimal {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for Decimal {
+    fn encode(&self) -> Result<Value<'_>> {
         Ok(Value::Int8(self.0))
     }
 }
@@ -153,19 +107,9 @@ impl Decode<AppCodec> for Decimal {
         }
     }
 }
-decode_column!(AppCodec, Decimal);
 
-// 3. Custom JSONB Capability: AuditPayload -> CanPgJsonb<AppCodec>
-impl CanPgJsonb<AppCodec> for AuditPayload {}
-
-impl<'a> Encode<'a, AppCodec> for AuditPayload {
-    fn encode(self) -> Result<Value<'a>> {
-        let s = serde_json::to_string(&self).map_err(|e| Error::ConversionError(e.to_string()))?;
-        Ok(Value::Text(Cow::Owned(s)))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b AuditPayload {
-    fn encode(self) -> Result<Value<'a>> {
+impl Encode<AppCodec> for AuditPayload {
+    fn encode(&self) -> Result<Value<'_>> {
         let s = serde_json::to_string(self).map_err(|e| Error::ConversionError(e.to_string()))?;
         Ok(Value::Text(Cow::Owned(s)))
     }
@@ -178,21 +122,14 @@ impl Decode<AppCodec> for AuditPayload {
         }
     }
 }
-decode_column!(AppCodec, AuditPayload);
 
-// 4. Custom Array Capability: TagList -> CanPgArray<AppCodec> + slice compatibility
-impl CanPgArray<AppCodec> for TagList {}
-impl<'a> Compatible<Static<TagList>, AppCodec> for Static<&'a [&'a str]> {}
-impl<'a> Compatible<Static<Option<TagList>>, AppCodec> for Static<&'a [&'a str]> {}
-
-impl<'a> Encode<'a, AppCodec> for TagList {
-    fn encode(self) -> Result<Value<'a>> {
-        Encode::<'a, AppCodec>::encode(self.0)
+impl Encode<AppCodec> for TagList {
+    fn encode(&self) -> Result<Value<'_>> {
+        Encode::<AppCodec>::encode(&self.0)
     }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b TagList {
-    fn encode(self) -> Result<Value<'a>> {
-        Encode::<'a, AppCodec>::encode(&self.0)
+
+    fn encode_owned<'a>(self) -> Result<Value<'a>> {
+        Encode::<AppCodec>::encode_owned(self.0)
     }
 }
 impl Decode<AppCodec> for TagList {
@@ -200,4 +137,30 @@ impl Decode<AppCodec> for TagList {
         <Vec<String> as Decode<AppCodec>>::decode(value).map(TagList)
     }
 }
-decode_column!(AppCodec, TagList);
+
+// Custom domain capabilities under AppCodec
+impl CanString<AppCodec> for Url {}
+impl CanMath<AppCodec> for Decimal {}
+impl CanPgJsonb<AppCodec> for AuditPayload {}
+impl CanPgArray<AppCodec> for TagList {}
+
+codec!(
+    AppCodec,
+    Uuid,
+    Url,
+    DateTime<Utc>,
+    Timestamp,
+    HashMap<String, String>,
+    Decimal,
+    AuditPayload,
+    TagList,
+);
+
+compatible!(
+    AppCodec,
+    str => Url;
+    String => Url;
+    i64 => Decimal;
+);
+impl<'a> Compatible<Static<TagList>, AppCodec> for Static<&'a [&'a str]> {}
+impl<'a> Compatible<Static<Option<TagList>>, AppCodec> for Static<&'a [&'a str]> {}

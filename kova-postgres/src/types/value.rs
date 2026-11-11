@@ -83,6 +83,33 @@ impl<'a> Value<'a> {
             Value::BlobArray(_) => Type::BYTEA_ARRAY,
         }
     }
+
+    #[inline(always)]
+    pub fn into_owned<'b>(self) -> Value<'b> {
+        match self {
+            Value::Null => Value::Null,
+            Value::Bool(b) => Value::Bool(b),
+            Value::Int2(i) => Value::Int2(i),
+            Value::Int4(i) => Value::Int4(i),
+            Value::Int8(i) => Value::Int8(i),
+            Value::Float4(f) => Value::Float4(f),
+            Value::Float8(f) => Value::Float8(f),
+            Value::Text(cow) => Value::Text(Cow::Owned(cow.into_owned())),
+            Value::Blob(cow) => Value::Blob(Cow::Owned(cow.into_owned())),
+
+            Value::BoolArray(cow) => Value::BoolArray(Cow::Owned(cow.into_owned())),
+            Value::Int2Array(cow) => Value::Int2Array(Cow::Owned(cow.into_owned())),
+            Value::Int4Array(cow) => Value::Int4Array(Cow::Owned(cow.into_owned())),
+            Value::Int8Array(cow) => Value::Int8Array(Cow::Owned(cow.into_owned())),
+            Value::Float4Array(cow) => Value::Float4Array(Cow::Owned(cow.into_owned())),
+            Value::Float8Array(cow) => Value::Float8Array(Cow::Owned(cow.into_owned())),
+            Value::TextArray(cow) => Value::TextArray(Cow::Owned(cow.into_owned())),
+            Value::StrArray(cow) => {
+                Value::TextArray(Cow::Owned(cow.iter().map(|&s| s.to_owned()).collect()))
+            }
+            Value::BlobArray(cow) => Value::BlobArray(Cow::Owned(cow.into_owned())),
+        }
+    }
 }
 
 impl<'a> FromSql<'a> for Value<'a> {

@@ -21,8 +21,9 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -50,8 +51,9 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -76,8 +78,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -102,8 +105,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -128,8 +132,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -157,8 +162,9 @@ help: the trait `kova_kernel::dsl::can::CanConflict` is implemented for `kova_ke
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -187,8 +193,9 @@ error[E0277]: `Table<models::type_check::user::User>` cannot be used as an `ON C
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -216,8 +223,9 @@ error[E0277]: `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::ds
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
@@ -245,8 +253,9 @@ error[E0277]: `kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>` cannot
 note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
   --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
    |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
 57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
-   |            ----------- required by a bound in this associated function
 58 |         where
 59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`

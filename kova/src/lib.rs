@@ -40,7 +40,7 @@ pub mod types {
 }
 
 pub mod codec {
-    pub use crate::decode_column;
+    pub use crate::{codec, compatible};
     pub use kova_kernel::dsl::{
         CanMath, CanString, Compatible, JsonType, JsonbType, Static,
     };
@@ -49,13 +49,13 @@ pub mod codec {
     #[cfg(feature = "postgres")]
     pub use kova_postgres::{
         dsl::{CanPgArray, CanPgJsonb},
-        types::{Decode, Encode, Value},
+        types::{Decode, Encode, EncodeParam, Value},
     };
 
     #[cfg(feature = "sqlite")]
     pub use kova_sqlite::{
         dsl::CanSqliteJson,
-        types::{Decode, Encode, Value},
+        types::{Decode, Encode, EncodeParam, Value},
     };
 }
 
@@ -110,3 +110,6 @@ compile_error!("Features 'rustls' and 'native-tls' are mutually exclusive.");
 
 #[cfg(all(feature = "sqlite", any(feature = "rustls", feature = "native-tls")))]
 compile_error!("SQLite does not support network TLS features.");
+
+#[cfg(all(feature = "bundled", not(feature = "sqlite")))]
+compile_error!("Feature 'bundled' can only be used with the 'sqlite' feature.");

@@ -7,7 +7,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
    |                                                     required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<i64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<i64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -15,15 +15,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -37,7 +38,7 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<i1
    |                                                    required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i16>, _>` is not implemented for `Static<i32>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i16>, _> for Static<i32>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<i32>` implements trait `Compatible<Target, X>`:
              Compatible<Static<JsonType>, X>
              Compatible<Static<JsonbType>, X>
@@ -49,8 +50,9 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<i1
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -64,7 +66,7 @@ error[E0277]: SQL type mismatch: `Static<i16>` is not compatible with `Static<i8
    |                                                   required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i8>, _>` is not implemented for `Static<i16>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i8>, _> for Static<i16>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<i16>` implements trait `Compatible<Target, X>`:
              Compatible<Static<Option<f32>>, X>
              Compatible<Static<Option<f64>>, X>
@@ -80,8 +82,9 @@ error[E0277]: SQL type mismatch: `Static<i16>` is not compatible with `Static<i8
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -95,7 +98,7 @@ error[E0277]: SQL type mismatch: `Static<Option<i64>>` is not compatible with `S
    |                                                        required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<Option<i32>>, _>` is not implemented for `Static<Option<i64>>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<Option<i32>>, _> for Static<Option<i64>>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -103,15 +106,16 @@ error[E0277]: SQL type mismatch: `Static<Option<i64>>` is not compatible with `S
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `Option<i64>` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<Option<i32>>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -125,7 +129,7 @@ error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<f3
    |                                                    required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<f32>, _>` is not implemented for `Static<f64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<f32>, _> for Static<f64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -133,15 +137,16 @@ error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<f3
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `f64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<f32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -155,7 +160,7 @@ error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<i3
    |                                                     required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<f64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<f64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -163,15 +168,16 @@ error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<i3
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `f64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -185,7 +191,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<f6
    |                                                           required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<f64>, _>` is not implemented for `Static<i64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<f64>, _> for Static<i64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -193,15 +199,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<f6
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<f64>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -215,7 +222,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<Op
    |                                                             required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<Option<f64>>, _>` is not implemented for `Static<i64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<Option<f64>>, _> for Static<i64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -223,15 +230,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<Op
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<Option<f64>>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -245,7 +253,7 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<f3
    |                                                    required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<f32>, _>` is not implemented for `Static<i32>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<f32>, _> for Static<i32>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<i32>` implements trait `Compatible<Target, X>`:
              Compatible<Static<JsonType>, X>
              Compatible<Static<JsonbType>, X>
@@ -257,8 +265,9 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<f3
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -272,7 +281,7 @@ error[E0277]: SQL type mismatch: `Static<u8>` is not compatible with `Static<i8>
    |                                                   required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i8>, _>` is not implemented for `Static<u8>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i8>, _> for Static<u8>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<u8>` implements trait `Compatible<Target, X>`:
              Compatible<Static<Option<f32>>, X>
              Compatible<Static<Option<f64>>, X>
@@ -298,8 +307,9 @@ error[E0277]: SQL type mismatch: `Static<u8>` is not compatible with `Static<i8>
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -313,7 +323,7 @@ error[E0277]: SQL type mismatch: `Static<u16>` is not compatible with `Static<i1
    |                                                    required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i16>, _>` is not implemented for `Static<u16>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i16>, _> for Static<u16>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<u16>` implements trait `Compatible<Target, X>`:
              Compatible<Static<Option<f32>>, X>
              Compatible<Static<Option<f64>>, X>
@@ -333,8 +343,9 @@ error[E0277]: SQL type mismatch: `Static<u16>` is not compatible with `Static<i1
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -348,7 +359,7 @@ error[E0277]: SQL type mismatch: `Static<u32>` is not compatible with `Static<i3
    |                                                     required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<u32>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<u32>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: `Static<u32>` implements trait `Compatible<Target, X>`:
              Compatible<Static<Option<f64>>, X>
              Compatible<Static<Option<i64>>, X>
@@ -362,8 +373,9 @@ error[E0277]: SQL type mismatch: `Static<u32>` is not compatible with `Static<i3
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -377,7 +389,7 @@ error[E0277]: SQL type mismatch: `Static<u64>` is not compatible with `Static<i6
    |                                                    required by a bound introduced by this call
    |
    = help: the trait `Compatible<Static<i64>, _>` is not implemented for `Static<u64>`
-   = note: if this is a custom cross-type comparison, implement `Compatible<Static<i64>, _> for Static<u64>`.
+   = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
    = help: the following other types implement trait `Compatible<Target, X>`:
              `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
              `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -385,15 +397,16 @@ error[E0277]: SQL type mismatch: `Static<u64>` is not compatible with `Static<i6
              `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
              `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-             `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-             `Static<&&str>` implements `Compatible<Static<String>, X>`
+             `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+             `Static<&&f32>` implements `Compatible<Static<f64>, X>`
            and $N others
    = note: required for `u64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i64>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -406,25 +419,26 @@ error[E0277]: cannot use `u64` as an operand where `Static<i64>` is expected (un
    |                                                    |
    |                                                    required by a bound introduced by this call
    |
-   = help: the trait `Encode<'_, _>` is not implemented for `u64`
-   = note: ensure the operand type is compatible with `Static<i64>` and implements `Encode` under codec `_`.
-   = help: the following other types implement trait `Encode<'a, X>`:
-             &f32
-             &f64
-             &i16
-             &i32
-             &i64
-             &i8
-             &u16
-             &u32
+   = help: the trait `EncodeParam<'_, _>` is not implemented for `u64`
+   = note: ensure the operand type is compatible with `Static<i64>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
+   = help: the following other types implement trait `EncodeParam<'a, X>`:
+             &&f32
+             &&f64
+             &&i16
+             &&i32
+             &&i64
+             &&i8
+             &&u16
+             &&u32
            and $N others
    = note: required for `Engine` to implement `kova_kernel::types::codec::Encode<'_, u64, _>`
    = note: required for `u64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i64>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::eq`
   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
    |
+82 | impl<'a, T> Node<T>
+...
 86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-   |            -- required by a bound in this associated function
 ...
 89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -438,7 +452,7 @@ error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<f64>>` as an ope
     |                                                     required by a bound introduced by this call
     |
     = help: the trait `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, _, _>` is not implemented for `Node<kova_kernel::dsl::column::Column<f64>>`
-    = note: ensure the operand type is compatible with `Static<i32>` and implements `Encode` under codec `_`.
+    = note: ensure the operand type is compatible with `Static<i32>` (see `kova::compatible!`) and encodable under codec `_` (implement `Encode<_>` and register `kova::codec!`).
 help: the trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, Engine, kova_kernel::dsl::operand::Close, X>` is implemented for `kova::query::Select<'a, T, kova_sqlite::query::select::InnerQuery, S, X>`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:255:1
     |
@@ -448,8 +462,9 @@ help: the trait `kova_kernel::dsl::operand::IntoOperand<'a, Target, Engine, kova
 note: required by a bound in `Node::<T>::eq`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:89:16
     |
+ 82 | impl<'a, T> Node<T>
+...
  86 |     pub fn eq<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
-    |            -- required by a bound in this associated function
 ...
  89 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
@@ -463,7 +478,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
     |                                                      required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<i64>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<i64>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -471,15 +486,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
+              `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+              `Static<&&f32>` implements `Compatible<Static<f64>, X>`
             and $N others
     = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::add`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:225:16
     |
+220 | impl<'a, T: TypedNode> Node<T> {
+221 |     #[inline(always)]
 222 |     pub fn add<V, K, X>(self, v: V) -> Node<Math<'a, Sqlite, T::Output, X>>
-    |            --- required by a bound in this associated function
 ...
 225 |             V: IntoOperand<'a, T::Output, Sqlite, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::add`
@@ -493,7 +509,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
     |                                                     required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<i64>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<i64>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -501,15 +517,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
+              `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+              `Static<&&f32>` implements `Compatible<Static<f64>, X>`
             and $N others
     = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::between`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:151:16
     |
+ 82 | impl<'a, T> Node<T>
+...
 148 |     pub fn between<L, U, KL, KU, X>(self, lower: L, upper: U) -> Condition<'a, Sqlite, X>
-    |            ------- required by a bound in this associated function
 ...
 151 |             L: IntoOperand<'a, T::Output, Sqlite, KL, X>,
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::between`
@@ -523,7 +540,7 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
     |                                                     required by a bound introduced by this call
     |
     = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<i64>`
-    = note: if this is a custom cross-type comparison, implement `Compatible<Static<i32>, _> for Static<i64>`.
+    = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
     = help: the following other types implement trait `Compatible<Target, X>`:
               `Static<&&T>` implements `Compatible<Static<Option<T>>, X>`
               `Static<&&T>` implements `Compatible<Static<T>, X>`
@@ -531,15 +548,16 @@ error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i3
               `Static<&&[&str]>` implements `Compatible<Static<Vec<String>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Option<Vec<T>>>, X>`
               `Static<&&[T]>` implements `Compatible<Static<Vec<T>>, X>`
-              `Static<&&str>` implements `Compatible<Static<Option<String>>, X>`
-              `Static<&&str>` implements `Compatible<Static<String>, X>`
+              `Static<&&f32>` implements `Compatible<Static<Option<f64>>, X>`
+              `Static<&&f32>` implements `Compatible<Static<f64>, X>`
             and $N others
     = note: required for `i64` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::between`
    --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:152:16
     |
+ 82 | impl<'a, T> Node<T>
+...
 148 |     pub fn between<L, U, KL, KU, X>(self, lower: L, upper: U) -> Condition<'a, Sqlite, X>
-    |            ------- required by a bound in this associated function
 ...
 152 |             U: IntoOperand<'a, T::Output, Sqlite, KU, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::between`
