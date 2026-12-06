@@ -11,11 +11,10 @@ pub(crate) mod operator;
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, Avg, Count, Length, Lower, Max, Min, Sum, Upper,
-
-        All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg, JsonbArrayElements,
-        JsonbBuildObject, JsonbEach, JsonbEachText, JsonbObject, JsonbObjectSingle, Lag, Lead,
-        Math, Ntile, PercentRank, Rank, RowNumber, RowToJson, Unnest,
+        Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
+        Upper, All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg,
+        JsonbArrayElements, JsonbBuildObject, JsonbEach, JsonbEachText, JsonbObject,
+        JsonbObjectSingle, Lag, Lead, Math, Ntile, PercentRank, Rank, RowNumber, RowToJson, Unnest,
     };
 
     pub(crate) use crate::dsl::function::{IntoSrfFunction, ExtFunction, ExtSrfFunction};

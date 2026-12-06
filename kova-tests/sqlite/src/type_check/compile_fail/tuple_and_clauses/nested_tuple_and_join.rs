@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{Count, Lower, Window};
+use kova::dsl::func::{Concat, Count, Lower, Window};
 use models::type_check::order::Order;
 use models::type_check::user::User;
 
@@ -38,6 +38,8 @@ fn main() {
     let _ = client.select::<User>().columns(123_i32);
     let _ = client.select::<User>().columns(User::id.eq(1));
     let _ = client.select::<User>().group_by(User::id.eq(1));
+    let _ = client.select::<User>().columns(Concat(((User::name, "a"), "b")));
+    let _ = client.select::<User>().columns(Concat(()));
 
     // 3. IntoJoinConstraint forbids tuple of Conditions, mixed (Condition, Column), and non-column AST
     let _ = client.select::<Order>().inner_join::<User>((

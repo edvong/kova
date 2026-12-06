@@ -104,10 +104,10 @@ help: the trait `Model<Engine, _>` is not implemented for `OnlyCte`
               models::type_check::order::Order
             and $N others
 note: required by a bound in `kova::query::Select::<'a, (), kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::Normal, X>::from`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:236:20
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:252:20
     |
-235 | impl<'a, X> Select<'a, (), InnerQuery, Normal, X> {
-236 |     pub fn from<M: Model<Sqlite, X>>() -> Select<'a, M, InnerQuery, JustAddFrom, X> {
+251 | impl<'a, X> Select<'a, (), InnerQuery, Normal, X> {
+252 |     pub fn from<M: Model<Sqlite, X>>() -> Select<'a, M, InnerQuery, JustAddFrom, X> {
     |                    ^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, (), InnerQuery, Normal, X>::from`
 
 error[E0277]: `OnlyRelation` is not a valid `Model` under codec `()`

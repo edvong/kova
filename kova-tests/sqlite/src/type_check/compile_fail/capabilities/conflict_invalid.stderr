@@ -14,6 +14,7 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -44,6 +45,7 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -216,6 +218,7 @@ error[E0277]: `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::ds
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -246,6 +249,7 @@ error[E0277]: `kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>` cannot
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`

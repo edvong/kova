@@ -22,18 +22,42 @@ error[E0599]: no method named `load_in` found for struct `kova::query::Select<'_
    |
    = note: the method was found for `kova::query::Select<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>`
 
-error[E0599]: no method named `alias` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>` in the current scope
-  --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:22:37
+error[E0599]: no method named `one` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>` in the current scope
+  --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:20:36
    |
-22 |     let _ = client.select::<User>().alias(User::id);
+20 |     let _ = Select::from::<User>().one();
+   |                                    ^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>`
+   |
+   = note: the method was found for `kova::query::Select<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>`
+
+error[E0599]: no method named `one_as` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>` in the current scope
+  --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:21:36
+   |
+21 |     let _ = Select::from::<User>().one_as::<User>();
+   |                                    ^^^^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>`
+   |
+   = note: the method was found for `kova::query::Select<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>`
+
+error[E0599]: no method named `one_in` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>` in the current scope
+  --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:22:36
+   |
+22 |     let _ = Select::from::<User>().one_in::<i32>();
+   |                                    ^^^^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::InnerQuery, kova_sqlite::query::select::JustAddFrom, _>`
+   |
+   = note: the method was found for `kova::query::Select<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>`
+
+error[E0599]: no method named `alias` found for struct `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>` in the current scope
+  --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:26:37
+   |
+26 |     let _ = client.select::<User>().alias(User::id);
    |                                     ^^^^^ method not found in `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
    |
    = note: the method was found for `kova::query::Select<'a, T, kova_sqlite::query::select::InnerQuery, S, X>`
 
 error[E0277]: cannot convert `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>` into SQL argument(s) of type `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:25:18
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:29:18
     |
- 25 |         .columns(client.select::<User>().columns(User::id));
+ 29 |         .columns(client.select::<User>().columns(User::id));
     |          ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
     |          |
     |          required by a bound introduced by this call
@@ -42,12 +66,12 @@ error[E0277]: cannot convert `kova::query::Select<'_, models::type_check::user::
             if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
 help: the trait `IntoArg<Projection<'_, Sqlite, ()>, _>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
       but trait `IntoArg<Projection<'_, Sqlite, ()>, kova_kernel::dsl::arg::ArgAst>` is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:270:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:286:1
     |
-270 | / impl<'a, T, S, X> IntoArg<Projection<'a, Sqlite, X>, ArgAst>
-271 | |     for Select<'a, T, InnerQuery, S, X>
-272 | |     where
-273 | |         T: Model<Sqlite, X> {
+286 | / impl<'a, T, S, X> IntoArg<Projection<'a, Sqlite, X>, ArgAst>
+287 | |     for Select<'a, T, InnerQuery, S, X>
+288 | |     where
+289 | |         T: Model<Sqlite, X> {
     | |___________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
@@ -61,19 +85,19 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:28:36
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:32:36
     |
- 28 |         .filter(User::id.in_select(client.select::<User>().columns(User::id)));
+ 32 |         .filter(User::id.in_select(client.select::<User>().columns(User::id)));
     |                          --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |                          |
     |                          required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::Normal, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, _>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:280:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
     |
-280 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
-281 | |     for Select<'a, T, InnerQuery, S, X> {
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `Node::<T>::in_select`
@@ -87,19 +111,19 @@ note: required by a bound in `Node::<T>::in_select`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_select`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:29:43
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:33:43
     |
- 29 |     let _ = client.select::<User>().union(client.select::<User>());
+ 33 |     let _ = client.select::<User>().union(client.select::<User>());
     |                                     ----- ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |                                     |
     |                                     required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:280:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
     |
-280 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
-281 | |     for Select<'a, T, InnerQuery, S, X> {
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::union`
@@ -112,19 +136,19 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::union`
     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::union`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:30:47
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:34:47
     |
- 30 |     let _ = client.select::<User>().intersect(client.select::<User>());
+ 34 |     let _ = client.select::<User>().intersect(client.select::<User>());
     |                                     --------- ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |                                     |
     |                                     required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:280:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
     |
-280 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
-281 | |     for Select<'a, T, InnerQuery, S, X> {
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::intersect`
@@ -137,19 +161,19 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::intersect`
     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::intersect`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:31:44
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:35:44
     |
- 31 |     let _ = client.select::<User>().except(client.select::<User>());
+ 35 |     let _ = client.select::<User>().except(client.select::<User>());
     |                                     ------ ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |                                     |
     |                                     required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:280:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
     |
-280 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
-281 | |     for Select<'a, T, InnerQuery, S, X> {
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::except`
@@ -162,19 +186,19 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::except`
     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::except`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:34:27
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:38:27
     |
- 34 |         .with::<DummyCte>(client.select::<User>());
+ 38 |         .with::<DummyCte>(client.select::<User>());
     |          ----             ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |          |
     |          required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:280:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
     |
-280 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
-281 | |     for Select<'a, T, InnerQuery, S, X> {
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::with`
@@ -187,20 +211,20 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::with`
     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::with`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_sqlite::dsl::function::srf::IntoSrfFunction<'_, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:37:14
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:41:14
     |
- 37 |         .srf(JsonEach(client.select::<User>()));
+ 41 |         .srf(JsonEach(client.select::<User>()));
     |          --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |          |
     |          required by a bound introduced by this call
     |
 help: the trait `kova_sqlite::dsl::function::srf::IntoSrfFunction<'_, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:298:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:314:1
     |
-298 | / impl<'a, M, S, X> IntoSrfFunction<'a, X> for Select<'a, M, InnerQuery, S, X>
-299 | |     where
-300 | |         M: Model<Sqlite, X> {
+314 | / impl<'a, M, S, X> IntoSrfFunction<'a, X> for Select<'a, M, InnerQuery, S, X>
+315 | |     where
+316 | |         M: Model<Sqlite, X> {
     | |___________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
     = note: required for `kova_sqlite::dsl::function::srf::json_each::JsonEachMarker` to implement `kova_sqlite::dsl::function::srf::srf_node::SrfBuildMarker<'_, kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>, ()>`
@@ -216,21 +240,21 @@ note: required by a bound in `kova::query::Select::<'a, T, D, kova_sqlite::query
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, JustAddFrom, X>::srf`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::clause::insert::IntoInsertSource<'_, Engine, models::type_check::user::User, ()>` is not satisfied
-   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:38:35
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:42:35
     |
- 38 |     let _ = client.insert::<User>(client.select::<User>());
+ 42 |     let _ = client.insert::<User>(client.select::<User>());
     |                    ------         ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
     |                    |
     |                    required by a bound introduced by this call
     |
 help: the trait `kova_kernel::dsl::clause::insert::IntoInsertSource<'_, Engine, models::type_check::user::User, ()>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
       but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, ()>`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:288:1
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:304:1
     |
-288 | / impl<'a, T, M, S, X> IntoInsertSource<'a, Sqlite, T, X> for Select<'a, M, InnerQuery, S, X>
-289 | |     where
-290 | |         T: Model<Sqlite, X>,
-291 | |         M: Model<Sqlite, X> {
+304 | / impl<'a, T, M, S, X> IntoInsertSource<'a, Sqlite, T, X> for Select<'a, M, InnerQuery, S, X>
+305 | |     where
+306 | |         T: Model<Sqlite, X>,
+307 | |         M: Model<Sqlite, X> {
     | |___________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `kova_kernel::database::operations::Operations::<DB, E, X>::insert`
@@ -240,3 +264,51 @@ note: required by a bound in `kova_kernel::database::operations::Operations::<DB
 ...
  38 |     pub fn insert<'a, T>(&'c self, data: impl IntoInsertSource<'a, DB, T, X>)
     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Operations::<DB, E, X>::insert`
+
+error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:43:51
+    |
+ 43 |     let _ = client.select::<User>().filter(Exists(client.select::<User>()));
+    |                                            ------ ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |                                            |
+    |                                            required by a bound introduced by this call
+    |
+help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
+      but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, _>`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
+    |
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
+    | |_______________________________________^
+    = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
+note: required by a bound in `Exists`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:80:12
+    |
+ 78 | pub fn Exists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
+ 79 |     where
+ 80 |         V: IntoSelectStatement<'a, Sqlite, X> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Exists`
+
+error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
+   --> src/type_check/compile_fail/typestate/inner_outer_isolation.rs:44:54
+    |
+ 44 |     let _ = client.select::<User>().filter(NotExists(client.select::<User>()));
+    |                                            --------- ^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |                                            |
+    |                                            required by a bound introduced by this call
+    |
+help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not implemented for `Select<'_, User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>`
+      but it is implemented for `Select<'_, User, kova_sqlite::query::select::InnerQuery, _, _>`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:296:1
+    |
+296 | / impl<'a, T: Model<Sqlite, X>, S, X> IntoSelectStatement<'a, Sqlite, X>
+297 | |     for Select<'a, T, InnerQuery, S, X> {
+    | |_______________________________________^
+    = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
+note: required by a bound in `NotExists`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:87:12
+    |
+ 85 | pub fn NotExists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
+ 86 |     where
+ 87 |         V: IntoSelectStatement<'a, Sqlite, X> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `NotExists`

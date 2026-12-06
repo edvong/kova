@@ -243,6 +243,14 @@ impl<'a, T: TypedNode> Node<T> {
             V: IntoOperand<'a, T::Output, Postgres, K, X> {
         Node(Math::new(MathOperator::Div, self.0.into_ast_operand(), v.into_operand()))
     }
+
+    #[inline(always)]
+    pub fn rem<V, K, X>(self, v: V) -> Node<Math<'a, Postgres, T::Output, X>>
+        where
+            T: CanMath<X> + AstNode<'a, Postgres, X>,
+            V: IntoOperand<'a, T::Output, Postgres, K, X> {
+        Node(Math::new(MathOperator::Rem, self.0.into_ast_operand(), v.into_operand()))
+    }
 }
 
 impl<'a, T> Node<T>

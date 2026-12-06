@@ -74,7 +74,8 @@ pub mod dsl {
         #[cfg(feature = "postgres")]
         pub use kova_postgres::dsl::func::{
             // Standard
-            Abs, Avg, Count, Length, Lower, Max, Min, Sum, Upper,
+            Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
+            Upper,
 
             // Extension
             All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg, JsonbArrayElements,
@@ -85,7 +86,8 @@ pub mod dsl {
         #[cfg(feature = "sqlite")]
         pub use kova_sqlite::dsl::func::{
             // Standard
-            Abs, Avg, Count, Length, Lower, Max, Min, Sum, Upper,
+            Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
+            Upper,
 
             // Extension
             Bm25, GroupConcat, Highlight, Json, JsonEach, JsonExtract, JsonGroupArray, JsonObject,

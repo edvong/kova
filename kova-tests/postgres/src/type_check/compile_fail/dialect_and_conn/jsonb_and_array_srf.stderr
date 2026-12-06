@@ -20,13 +20,13 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<String>` to implement `CanPgJsonb<_>`
 note: required by a bound in `Node::<T>::json_path`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:459:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:467:16
     |
-455 | impl<'a, T: TypedNode> Node<T> {
-456 |     #[inline(always)]
-457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
-458 |         where
-459 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
+463 | impl<'a, T: TypedNode> Node<T> {
+464 |     #[inline(always)]
+465 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
+466 |         where
+467 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
 
 error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<AppCodec>`) is not satisfied for `String`
@@ -110,13 +110,13 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
               `Node<T>` implements `CanPgJsonb<X>`
             and $N others
 note: required by a bound in `Node::<T>::json_path`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:459:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:467:16
     |
-455 | impl<'a, T: TypedNode> Node<T> {
-456 |     #[inline(always)]
-457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
-458 |         where
-459 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
+463 | impl<'a, T: TypedNode> Node<T> {
+464 |     #[inline(always)]
+465 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
+466 |         where
+467 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
 
 error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfied for `kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, _>`
@@ -138,13 +138,13 @@ error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<_>`) is not satisfie
               `Node<T>` implements `CanPgJsonb<X>`
             and $N others
 note: required by a bound in `Node::<T>::json_contains`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:518:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:526:16
     |
-455 | impl<'a, T: TypedNode> Node<T> {
+463 | impl<'a, T: TypedNode> Node<T> {
 ...
-516 |     pub fn json_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
-517 |         where
-518 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
+524 |     pub fn json_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
+525 |         where
+526 |             T: CanPgJsonb<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_contains`
 
 error[E0277]: PostgreSQL JSON/JSONB capability (`CanPgJsonb<AppCodec>`) is not satisfied for `kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, AppCodec>`
@@ -197,13 +197,13 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
               Compatible<Static<i64>, X>
     = note: required for `i32` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::json_path`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:460:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:468:16
     |
-455 | impl<'a, T: TypedNode> Node<T> {
-456 |     #[inline(always)]
-457 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
+463 | impl<'a, T: TypedNode> Node<T> {
+464 |     #[inline(always)]
+465 |     pub fn json_path<V, K, X>(self, key: V) -> JsonbChain<'a, T, X>
 ...
-460 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
+468 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_path`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<String>` (under codec `_`)
@@ -225,13 +225,13 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
               Compatible<Static<i64>, X>
     = note: required for `i32` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::json_has_key`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:541:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:549:16
     |
-455 | impl<'a, T: TypedNode> Node<T> {
+463 | impl<'a, T: TypedNode> Node<T> {
 ...
-538 |     pub fn json_has_key<V, K, X>(self, key: V) -> Condition<'a, Postgres, X>
+546 |     pub fn json_has_key<V, K, X>(self, key: V) -> Condition<'a, Postgres, X>
 ...
-541 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
+549 |             V: IntoOperand<'a, Static<String>, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_has_key`
 
 error[E0277]: PostgreSQL array capability (`CanPgArray<_>`) is not satisfied for `String`
@@ -256,13 +256,13 @@ error[E0277]: PostgreSQL array capability (`CanPgArray<_>`) is not satisfied for
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<String>` to implement `CanPgArray<_>`
 note: required by a bound in `Node::<T>::array_contains`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:424:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:432:16
     |
-420 | impl<'a, T: TypedNode> Node<T> {
-421 |     #[inline(always)]
-422 |     pub fn array_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
-423 |         where
-424 |             T: CanPgArray<X> + AstNode<'a, Postgres, X>,
+428 | impl<'a, T: TypedNode> Node<T> {
+429 |     #[inline(always)]
+430 |     pub fn array_contains<V, K, X>(self, val: V) -> Condition<'a, Postgres, X>
+431 |         where
+432 |             T: CanPgArray<X> + AstNode<'a, Postgres, X>,
     |                ^^^^^^^^^^^^^ required by this bound in `Node::<T>::array_contains`
 
 error[E0277]: PostgreSQL array capability (`CanPgArray<AppCodec>`) is not satisfied for `i32`

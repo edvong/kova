@@ -3,8 +3,10 @@ use crate::type_check::codec::AppCodec;
 use chrono::{DateTime, Utc};
 use jiff::Timestamp;
 use kova::Options;
-use kova::dsl::func::{Abs, Avg, Json, JsonEach, JsonTree, Length, Lower, Sum, Upper};
-use kova::dsl::func::{Count, Wildcard};
+use kova::dsl::func::{
+    Abs, Avg, Coalesce, Concat, Count, Json, JsonEach, JsonTree, Length, Lower, Sum, Trim, Upper,
+    Wildcard,
+};
 use models::type_check::event_log::{AuditPayload, Decimal, EventLog};
 use std::collections::HashMap;
 use url::Url;
@@ -114,6 +116,7 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
         .select::<EventLog>()
         .columns((
             EventLog::cost.add(&base_fee).sub(10_i64).mul(2_i64).div(Decimal(5)),
+            EventLog::cost.add(Coalesce(EventLog::opt_cost, 0_i64)).rem(10_i64),
             EventLog::opt_cost.add(50_i64).sub(&base_fee),
             Sum(EventLog::cost),
             Avg(EventLog::opt_cost),
@@ -143,9 +146,11 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
             Lower(EventLog::website),
             Upper(EventLog::opt_website),
             Length(EventLog::website),
+            Trim(Coalesce(EventLog::opt_website, "https://sqlite.org")),
             EventLog::website.bm25().weights([1.0, 0.5]),
             EventLog::website.highlight(0, "<b>", "</b>"),
             EventLog::opt_website.snippet(0, "[", "]", "...", 16),
+            Concat((EventLog::website, "/path/", EventLog::opt_website)),
         ))
         .filter(
             EventLog::website.like("https://%")
@@ -170,6 +175,7 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
             Json(EventLog::opt_payload),
             EventLog::payload.json_extract("$.actor"),
             EventLog::opt_payload.jsonb_extract("$.level"),
+            Coalesce(EventLog::opt_payload, &_audit).json_extract("$.actor"),
         ))
         .filter(
             EventLog::payload.json_extract("$.actor").eq("admin")

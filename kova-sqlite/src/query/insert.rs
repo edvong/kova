@@ -1,4 +1,4 @@
-use crate::query::exec::{execute_affected, fetch_rows};
+use crate::query::exec::{execute_affected, fetch_one, fetch_rows};
 use crate::types::{Sqlite, SqliteExecutor};
 use kova_kernel::Result;
 use kova_kernel::database::Executor;
@@ -110,5 +110,17 @@ impl<'c, 'a, T, E, C: CanExecute, X> Insert<'c, 'a, T, E, Returning, C, X>
         where
             U: DecodeColumn<Sqlite, X> {
         fetch_rows(self.executor, self.statement.build()?, |row| U::extract(&row))
+    }
+
+    pub fn one_as<U>(self) -> Result<Option<U>>
+        where
+            U: FromRow<Sqlite, X> {
+        fetch_one(self.executor, self.statement.build()?, |row| U::from_row(&row))
+    }
+
+    pub fn one_in<U>(self) -> Result<Option<U>>
+        where
+            U: DecodeColumn<Sqlite, X> {
+        fetch_one(self.executor, self.statement.build()?, |row| U::extract(&row))
     }
 }

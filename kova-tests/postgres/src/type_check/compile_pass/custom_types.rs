@@ -5,10 +5,9 @@ use jiff::Timestamp;
 use kova::Options;
 use kova::dsl::LockMode;
 use kova::dsl::func::{
-    Abs, Avg, JsonbArrayElements, JsonbEach, JsonbEachText, JsonbObject, Length, Lower, Sum,
-    Unnest, Upper,
+    Abs, Avg, Coalesce, Concat, Count, JsonbArrayElements, JsonbEach, JsonbEachText, JsonbObject,
+    Length, Lower, Sum, Trim, Unnest, Upper, Wildcard,
 };
-use kova::dsl::func::{Count, Wildcard};
 use models::type_check::event_log::{AuditPayload, Decimal, EventLog, TagList};
 use models::type_check::post::Post;
 use std::collections::HashMap;
@@ -41,7 +40,10 @@ async fn compile_check_custom_types() -> Result<()> {
     let _upsert_id = client
         .insert(&dummy_log)
         .on_conflict(EventLog::id)
-        .update((EventLog::updated_at.set(Timestamp::now()), EventLog::metadata.excluded()))
+        .update((
+            EventLog::updated_at.set(Timestamp::now()),
+            EventLog::metadata.excluded(),
+        ))
         .returning(EventLog::id)
         .execute_in::<Uuid>()
         .await?;
@@ -95,18 +97,29 @@ async fn compile_check_custom_types() -> Result<()> {
             EventLog::updated_at,
             Count(Wildcard),
         ))
-        .group_by((EventLog::id, EventLog::website, EventLog::created_at, EventLog::updated_at))
+        .group_by((
+            EventLog::id,
+            EventLog::website,
+            EventLog::created_at,
+            EventLog::updated_at,
+        ))
         .order_by(EventLog::created_at.desc())
         .lock_all(LockMode::Update, None)
         .load_in::<(Uuid, Url, DateTime<Utc>, Timestamp, i64)>()
         .await?;
 
     // 6. Option<CustomType> and Box<CustomType> extraction (handled generically by kova-kernel)
-    let _optional_urls =
-        client.select::<EventLog>().columns(EventLog::website).load_in::<Option<Url>>().await?;
+    let _optional_urls = client
+        .select::<EventLog>()
+        .columns(EventLog::website)
+        .load_in::<Option<Url>>()
+        .await?;
 
-    let _boxed_uuids =
-        client.select::<EventLog>().columns(EventLog::id).load_in::<Box<Uuid>>().await?;
+    let _boxed_uuids = client
+        .select::<EventLog>()
+        .columns(EventLog::id)
+        .load_in::<Box<Uuid>>()
+        .await?;
 
     let _extracted_maps = client
         .select::<EventLog>()
@@ -122,7 +135,10 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
     let client = Options::from("").build()?.codec::<AppCodec>();
 
     let base_fee = Decimal(100);
-    let audit = AuditPayload { actor: "system".into(), level: 3 };
+    let audit = AuditPayload {
+        actor: "system".into(),
+        level: 3,
+    };
     let tags = TagList(vec!["core".into(), "db".into()]);
     let raw_tag_slice: &[&str] = &["rust", "postgres"];
 
@@ -130,15 +146,27 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
     let _math_rows = client
         .select::<EventLog>()
         .columns((
-            EventLog::cost.add(&base_fee).sub(10_i64).mul(2_i64).div(Decimal(5)),
+            EventLog::cost
+                .add(&base_fee)
+                .sub(10_i64)
+                .mul(2_i64)
+                .div(Decimal(5)),
+            EventLog::cost
+                .add(Coalesce(EventLog::opt_cost, 0_i64))
+                .rem(10_i64),
             EventLog::opt_cost.add(50_i64).sub(&base_fee),
             Sum(EventLog::cost),
             Avg(EventLog::opt_cost),
             Abs(EventLog::cost.sub(1000_i64)),
+            Trim(Coalesce(EventLog::opt_website, "https://rust-lang.org")),
         ))
         .filter(
             EventLog::cost.add(100_i64).gt(Decimal(500))
-                & EventLog::opt_cost.mul(2_i64).le(1000_i64),
+                & EventLog::opt_cost.mul(2_i64).le(1000_i64)
+                & Coalesce(EventLog::opt_payload, &audit)
+                    .json_path_text("actor")
+                    .eq("admin")
+                & Coalesce(EventLog::opt_labels, raw_tag_slice).array_contains(raw_tag_slice),
         )
         .group_by((EventLog::cost, EventLog::opt_cost))
         .having(Sum(EventLog::cost).gt(0_i64) & Avg(EventLog::opt_cost).le(&base_fee))
@@ -162,6 +190,7 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
             Lower(EventLog::website),
             Upper(EventLog::opt_website),
             Length(EventLog::website),
+            Concat((EventLog::website, "/path/", EventLog::opt_website)),
         ))
         .filter(
             EventLog::website.like("https://%")
@@ -198,10 +227,7 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
         .select::<EventLog>()
         .srf(Unnest(EventLog::labels))
         .inner_join::<Post>(Post::id.eq(1))
-        .columns((
-            Unnest::unnest,
-            JsonbObject(EventLog::labels, Post::tags),
-        ))
+        .columns((Unnest::unnest, JsonbObject(EventLog::labels, Post::tags)))
         .filter(
             EventLog::labels.array_contains(&tags)
                 & EventLog::labels.array_overlap(raw_tag_slice)

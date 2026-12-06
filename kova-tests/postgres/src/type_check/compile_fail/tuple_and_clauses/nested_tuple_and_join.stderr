@@ -398,10 +398,66 @@ note: required by a bound in `Statement::<'c, 'a, E, X>::bind`
 27 |             A: IntoArg<Bind<'a, Postgres, X>, M> {
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Statement::<'c, 'a, E, X>::bind`
 
-error[E0277]: cannot convert `i32` into SQL argument(s) of type `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:38:45
+error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<String>>, &str), &str)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:37:52
     |
- 38 |     let _ = client.select::<User>().columns(123_i32);
+ 37 |     let _ = client.select::<User>().columns(Concat(((User::name, "a"), "b")));
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+    |
+    = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgEncode)>, kova_kernel::dsl::arg::ArgEncode)>>` is not implemented for `((Node<kova_kernel::dsl::column::Column<String>>, &str), &str)`
+    = note: expected a valid SQL construct or encodable value.
+            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+    = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+              `&'b kova_postgres::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+            and $N others
+note: required by a bound in `Concat`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:100:12
+    |
+ 98 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+ 99 |     where
+100 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+
+error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:38:52
+    |
+ 38 |     let _ = client.select::<User>().columns(Concat(()));
+    |                                             ------ ^^ invalid SQL argument(s)
+    |                                             |
+    |                                             required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `()`
+    = note: expected a valid SQL construct or encodable value.
+            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+    = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+              `&'b kova_postgres::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+            and $N others
+note: required by a bound in `Concat`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:100:12
+    |
+ 98 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+ 99 |     where
+100 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+
+error[E0277]: cannot convert `i32` into SQL argument(s) of type `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:41:45
+    |
+ 41 |     let _ = client.select::<User>().columns(123_i32);
     |                                     ------- ^^^^^^^ invalid SQL argument(s)
     |                                     |
     |                                     required by a bound introduced by this call
@@ -430,9 +486,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: cannot convert `Condition<'_, Engine, _>` into SQL argument(s) of type `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:39:45
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:42:45
     |
- 39 |     let _ = client.select::<User>().columns(User::id.eq(1));
+ 42 |     let _ = client.select::<User>().columns(User::id.eq(1));
     |                                     ------- ^^^^^^^^^^^^^^ invalid SQL argument(s)
     |                                     |
     |                                     required by a bound introduced by this call
@@ -441,9 +497,9 @@ error[E0277]: cannot convert `Condition<'_, Engine, _>` into SQL argument(s) of 
             if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
 help: the trait `IntoArg<kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>, _>` is not implemented for `Condition<'_, Engine, _>`
       but trait `IntoArg<kova_kernel::dsl::clause::order::Ordering<'_, Engine, _>, kova_kernel::dsl::arg::ArgAst>` is implemented for it
-   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/condition.rs:85:1
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/condition.rs:107:1
     |
- 85 | impl<'a, DB: Database, X> IntoArg<Ordering<'a, DB, X>, ArgAst> for Condition<'a, DB, X> {
+107 | impl<'a, DB: Database, X> IntoArg<Ordering<'a, DB, X>, ArgAst> for Condition<'a, DB, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `kova_kernel::dsl::clause::order::Ordering<'_, Engine, _>`, found `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
@@ -457,14 +513,14 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 help: consider removing this method call, as the receiver has type `Node<kova_kernel::dsl::column::Column<i32>>` and `Node<kova_kernel::dsl::column::Column<i32>>: kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>, _>` trivially holds
     |
- 39 -     let _ = client.select::<User>().columns(User::id.eq(1));
- 39 +     let _ = client.select::<User>().columns(User::id);
+ 42 -     let _ = client.select::<User>().columns(User::id.eq(1));
+ 42 +     let _ = client.select::<User>().columns(User::id);
     |
 
 error[E0277]: cannot convert `Condition<'_, Engine, _>` into SQL argument(s) of type `kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>`
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:40:46
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:43:46
     |
- 40 |     let _ = client.select::<User>().group_by(User::id.eq(1));
+ 43 |     let _ = client.select::<User>().group_by(User::id.eq(1));
     |                                     -------- ^^^^^^^^^^^^^^ invalid SQL argument(s)
     |                                     |
     |                                     required by a bound introduced by this call
@@ -473,9 +529,9 @@ error[E0277]: cannot convert `Condition<'_, Engine, _>` into SQL argument(s) of 
             if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
 help: the trait `IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, _>` is not implemented for `Condition<'_, Engine, _>`
       but trait `IntoArg<kova_kernel::dsl::clause::order::Ordering<'_, Engine, _>, kova_kernel::dsl::arg::ArgAst>` is implemented for it
-   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/condition.rs:85:1
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/condition.rs:107:1
     |
- 85 | impl<'a, DB: Database, X> IntoArg<Ordering<'a, DB, X>, ArgAst> for Condition<'a, DB, X> {
+107 | impl<'a, DB: Database, X> IntoArg<Ordering<'a, DB, X>, ArgAst> for Condition<'a, DB, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `kova_kernel::dsl::clause::order::Ordering<'_, Engine, _>`, found `kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
@@ -489,20 +545,20 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::group_by`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::group_by`
 help: consider removing this method call, as the receiver has type `Node<kova_kernel::dsl::column::Column<i32>>` and `Node<kova_kernel::dsl::column::Column<i32>>: kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, _>` trivially holds
     |
- 40 -     let _ = client.select::<User>().group_by(User::id.eq(1));
- 40 +     let _ = client.select::<User>().group_by(User::id);
+ 43 -     let _ = client.select::<User>().group_by(User::id.eq(1));
+ 43 +     let _ = client.select::<User>().group_by(User::id);
     |
 
 error[E0277]: `(Condition<'_, Engine, _>, Condition<'_, Engine, _>)` is not a valid JOIN constraint
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:43:57
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:46:57
     |
- 43 |       let _ = client.select::<Order>().inner_join::<User>((
+ 46 |       let _ = client.select::<Order>().inner_join::<User>((
     |  ______________________________________----------_________^
     | |                                      |
     | |                                      required by a bound introduced by this call
- 44 | |         Order::user_id.eq(User::id),
- 45 | |         User::is_active.eq(true),
- 46 | |     ));
+ 47 | |         Order::user_id.eq(User::id),
+ 48 | |         User::is_active.eq(true),
+ 49 | |     ));
     | |_____^ invalid JOIN constraint
     |
     = help: the trait `kova_kernel::dsl::clause::join::IntoJoinConstraint<'_, Engine, ()>` is not implemented for `(Condition<'_, Engine, _>, Condition<'_, Engine, _>)`
@@ -523,9 +579,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
 error[E0277]: `(Condition<'_, Engine, _>, Node<kova_kernel::dsl::column::Column<i32>>)` is not a valid JOIN constraint
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:49:29
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:52:29
     |
- 49 |         .inner_join::<User>((Order::user_id.eq(User::id), User::id));
+ 52 |         .inner_join::<User>((Order::user_id.eq(User::id), User::id));
     |          ----------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid JOIN constraint
     |          |
     |          required by a bound introduced by this call
@@ -548,9 +604,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
 error[E0277]: `Node<kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>>` is not a valid JOIN constraint
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:52:29
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:55:29
     |
- 52 |         .inner_join::<User>(Lower(User::name));
+ 55 |         .inner_join::<User>(Lower(User::name));
     |          ----------         ^^^^^^^^^^^^^^^^^ invalid JOIN constraint
     |          |
     |          required by a bound introduced by this call
@@ -576,9 +632,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::inner_join`
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::inner_join`
 
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:55:53
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:58:53
     |
- 55 |     let _ = client.select::<User>().filter(User::id.in_list(["a", "b"]));
+ 58 |     let _ = client.select::<User>().filter(User::id.in_list(["a", "b"]));
     |                                                     ^^^^^^^ incompatible SQL type
     |
     = help: the trait `Compatible<Static<i32>, _>` is not implemented for `Static<&str>`
@@ -605,18 +661,18 @@ note: required by a bound in `Node::<T>::in_list`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_list`
 
 error[E0277]: the trait bound `Vec<i32>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
-   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:56:63
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:59:63
     |
- 56 |     let _ = client.select::<User>().filter(User::id.in_select(vec![1_i32, 2_i32]));
+ 59 |     let _ = client.select::<User>().filter(User::id.in_select(vec![1_i32, 2_i32]));
     |                                                     --------- ^^^^^^^^^^^^^^^^^^ the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not implemented for `Vec<i32>`
     |                                                     |
     |                                                     required by a bound introduced by this call
     |
 help: the following other types implement trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'a, DB, X>`
-   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:299:1
+   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:315:1
     |
-299 | / impl<'a, T: Model<Postgres, X>, S, X> IntoSelectStatement<'a, Postgres, X>
-300 | |     for Select<'a, T, InnerQuery, S, X> {
+315 | / impl<'a, T: Model<Postgres, X>, S, X> IntoSelectStatement<'a, Postgres, X>
+316 | |     for Select<'a, T, InnerQuery, S, X> {
     | |_______________________________________^ `kova::query::Select<'a, T, kova_postgres::query::select::InnerQuery, S, X>` implements `kova_kernel::dsl::statement::select::IntoSelectStatement<'a, Engine, X>`
     |
    ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/statement/select.rs:33:1

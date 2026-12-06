@@ -7,7 +7,7 @@ publish = false
 
 [dependencies]
 kova = { path = "../../kova", default-features = false, features = ["sqlite"] }
-models = { path = "../models", default-features = false, features = ["sqlite"] }
+models = { path = "../models", default-features = false }
 
 uuid = { version = "1.24.0", features = ["v4"] }
 chrono = "0.4.45"

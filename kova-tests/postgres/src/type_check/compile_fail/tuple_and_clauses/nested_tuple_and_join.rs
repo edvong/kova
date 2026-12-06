@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{Count, Lower, Window};
+use kova::dsl::func::{Concat, Count, Lower, Window};
 use models::type_check::order::Order;
 use models::type_check::user::User;
 
@@ -33,6 +33,9 @@ fn main() {
     );
     let _ = client.statement("SELECT $1, $2, $3").bind(((1_i32, 2_i32), 3_i32));
     let _ = client.statement("SELECT 1").bind(());
+
+    let _ = client.select::<User>().columns(Concat(((User::name, "a"), "b")));
+    let _ = client.select::<User>().columns(Concat(()));
 
     // 2. Raw literals and boolean Conditions cannot be used as projections or GROUP BY items
     let _ = client.select::<User>().columns(123_i32);

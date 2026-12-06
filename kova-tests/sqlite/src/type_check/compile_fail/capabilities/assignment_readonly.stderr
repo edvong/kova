@@ -88,9 +88,9 @@ error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::functio
 26 |     let _ = client.update::<User>().set(Lower(User::name).set("alice"));
    |                                                           ^^^ method cannot be called due to unsatisfied trait bounds
    |
-  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:15:1
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:16:1
    |
-15 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
+16 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
    | ----------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:

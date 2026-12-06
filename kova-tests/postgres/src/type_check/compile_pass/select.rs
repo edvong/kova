@@ -1,11 +1,13 @@
 use crate::Result;
-use models::type_check::order::Order;
-use models::type_check::user::User;
 use kova::Options;
 use kova::dsl::func::{
-    Abs, ArrayAgg, Avg, Count, Length, Lower, Max, Min, Sum, Upper, Wildcard,
+    Abs, ArrayAgg, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum,
+    Trim, Upper, Wildcard,
 };
 use kova::dsl::{LockMode, WaitPolicy};
+use kova::query::Select;
+use models::type_check::order::Order;
+use models::type_check::user::User;
 
 /// Stress Test 1: Select Clauses, Nested Functions, and Aggregate Modifiers
 fn compile_check_select() {
@@ -18,7 +20,11 @@ fn compile_check_select() {
         .columns(Count(Wildcard))
         .columns(User::name)
         .columns(Sum(Order::amount))
-        .columns((User::id, Sum(Order::amount), Count(User::id).alias(User::id)))
+        .columns((
+            User::id,
+            Sum(Order::amount),
+            Count(User::id).alias(User::id),
+        ))
         .columns(ArrayAgg(Order::amount))
         .columns((
             User::id,
@@ -45,6 +51,8 @@ fn compile_check_select() {
                 .order_by(Order::id.desc().nulls_first())
                 .filter(Order::is_active.eq(true) & Order::amount.gt(100.0))
                 .alias(User::name),
+            Concat((User::name, " - ", User::bio, "!", Lower(User::name))).alias(User::name),
+            Length(Concat((User::name, " ", Trim(User::bio)))),
         ))
         // 2. JOIN boundaries: Column-to-Column and Column-to-Value
         .inner_join::<Order>(Order::user_id.eq(User::id))
@@ -59,7 +67,9 @@ fn compile_check_select() {
                 | Order::id.not_in_list([4, 5, 6])
                 | Order::amount.ge(0.0_f64)
                 | Order::amount.le(1000.0_f64)
-                | Order::raw_data.is_not_null()),
+                | Order::raw_data.is_not_null())
+                | Exists(Select::from::<Order>().filter(Order::user_id.eq(User::id)))
+                | NotExists(Select::from::<Order>().filter(Order::is_active.eq(false))),
         )
         // 4. Group By: columns, scalar functions, and math expressions
         .group_by(User::id)
@@ -96,14 +106,28 @@ async fn compile_check_math_and_compatible() -> Result<()> {
         .select::<User>()
         .inner_join::<Order>(Order::user_id.eq(User::id))
         .columns((
-            // Chained arithmetic (add/sub/mul/div) preserving output type Static<f64>
-            User::balance.add(Order::amount).sub(10.0).mul(float_32).div(2_i16).alias(User::balance),
-            // Integer arithmetic with implicit widening (i8 / i16 -> i32)
-            User::id.add(small_i8).mul(2).alias(User::id),
+            // Chained arithmetic (add/sub/mul/div/rem) preserving output type Static<f64>
+            User::balance
+                .add(Order::amount)
+                .sub(10.0)
+                .mul(float_32)
+                .div(2_i16)
+                .rem(5_i16)
+                .alias(User::balance),
+            // Integer arithmetic with implicit widening (i8 -> i32) and modulo
+            User::id.add(small_i8).mul(2).rem(3_i8).alias(User::id),
+            // Coalesce unwraps Static<Option<f64>> -> Static<f64>, allowing direct math with non-null Order::amount
+            Order::amount.sub(Coalesce(Order::discount, 0.0_f64)),
+            // Coalesce unwraps Static<Option<String>> -> Static<String>, feeding into Trim -> Length
+            Length(Trim(Coalesce(User::bio, "N/A"))),
         ))
         .filter(
+            // Non-nullable User::name accepts unwrapped Coalesce(User::bio, "default")
+            User::name.eq(Coalesce(User::bio, "default"))
+                & Order::amount.gt(Coalesce(Order::discount, 0_i16))
+                & Trim(User::name).like("alice%")
             // 1. Numeric widening: i8, &i8, u16, f32 into i32 / f64 columns
-            User::id.gt(small_i8)
+                & User::id.gt(small_i8)
                 & User::id.le(&small_i8)
                 & User::balance.ge(small_u16)
                 & User::balance.lt(&float_32)
@@ -147,6 +171,12 @@ async fn compile_check_load_endpoints() -> Result<()> {
         .select::<User>()
         .load_in::<(i32, String, Option<f64>, bool, Vec<u8>, [u8; 8])>()
         .await?;
+    let _one_user: Option<User> = client.select::<User>().one().await?;
+    let _one_joined: Option<(User, Order)> =
+        client.select::<User>().one_as::<(User, Order)>().await?;
+    let _one_scalar: Option<i32> = client.select::<User>().one_in::<i32>().await?;
+    let _one_tuple: Option<(i32, String)> =
+        client.select::<User>().one_in::<(i32, String)>().await?;
 
     Ok(())
 }
@@ -166,7 +196,10 @@ fn compile_check_nullable_capabilities_and_deep_refs() {
         .inner_join::<Order>(Order::user_id.eq(User::id))
         .columns((
             // 1. Nullable numeric column (`Column<Option<f64>>`) math & aggregate penetration
-            Order::discount.add(0.1_f64).mul(Order::amount).sub(Order::discount),
+            Order::discount
+                .add(0.1_f64)
+                .mul(Order::amount)
+                .sub(Order::discount),
             Sum(Order::discount),
             Avg(Order::discount),
             Abs(Order::discount),

@@ -206,3 +206,123 @@ async fn pg_srf_unnest_generate_series_and_jsonb_each_execution() {
         ]
     );
 }
+
+#[tokio::test]
+async fn pg_one_extraction_and_exists_not_exists_execution() {
+    use kova::dsl::func::{Exists, NotExists};
+    let client = runtime_client().await;
+
+    // 1. Empty table returns Ok(None)
+    assert_eq!(client.select::<User>().one().await.unwrap(), None);
+
+    // 2. Insert RETURNING .one_in() and .one_as()
+    let u1_id = client
+        .insert(User { id: 0, name: "Alice".into(), bio: None, balance: 100.0, is_active: true })
+        .returning(User::id)
+        .one_in::<i32>()
+        .await
+        .unwrap()
+        .unwrap();
+    let u2 = client
+        .insert(User { id: 0, name: "Bob".into(), bio: None, balance: 200.0, is_active: true })
+        .returning((User::id, User::name, User::bio, User::balance, User::is_active))
+        .one_as::<User>()
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(u1_id, 1);
+    assert_eq!(u2.id, 2);
+
+    // 3. Multiple rows: .one() returns the first row without error
+    let first = client
+        .select::<User>()
+        .order_by(User::id.asc())
+        .one()
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(first.name, "Alice");
+
+    // 4. Exists & NotExists filtering
+    client
+        .insert(Order {
+            id: 0,
+            user_id: u1_id,
+            amount: 50.0,
+            discount: None,
+            is_active: true,
+            raw_data: vec![1],
+        })
+        .execute()
+        .await
+        .unwrap();
+
+    let with_orders = client
+        .select::<User>()
+        .columns(User::name)
+        .filter(Exists(
+            Select::from::<Order>().filter(Order::user_id.eq(User::id)),
+        ))
+        .one_in::<String>()
+        .await
+        .unwrap();
+    assert_eq!(with_orders, Some("Alice".to_string()));
+
+    let without_orders = client
+        .select::<User>()
+        .columns(User::name)
+        .filter(NotExists(
+            Select::from::<Order>().filter(Order::user_id.eq(User::id)),
+        ))
+        .one_in::<String>()
+        .await
+        .unwrap();
+    assert_eq!(without_orders, Some("Bob".to_string()));
+}
+
+#[tokio::test]
+async fn pg_rem_trim_and_coalesce_runtime_execution() {
+    use kova::dsl::func::{Coalesce, Trim};
+    let client = runtime_client().await;
+
+    client
+        .insert(vec![
+            User {
+                id: 0,
+                name: "  Alice  ".into(),
+                bio: None,
+                balance: 17.0,
+                is_active: true,
+            },
+            User {
+                id: 0,
+                name: "  Bob  ".into(),
+                bio: Some("  Builder  ".into()),
+                balance: 25.0,
+                is_active: true,
+            },
+        ])
+        .execute()
+        .await
+        .unwrap();
+
+    let rows = client
+        .select::<User>()
+        .columns((
+            Trim(User::name),
+            Trim(Coalesce(User::bio, "  NoBio  ")),
+            User::id.add(10).rem(3),
+        ))
+        .order_by(User::id.asc())
+        .load_in::<(String, String, i32)>()
+        .await
+        .unwrap();
+
+    assert_eq!(
+        rows,
+        vec![
+            ("Alice".to_string(), "NoBio".to_string(), 2),
+            ("Bob".to_string(), "Builder".to_string(), 0),
+        ]
+    );
+}

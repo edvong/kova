@@ -20,13 +20,13 @@ error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<_>`) is not satisfied
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<i32>` to implement `CanSqliteJson<_>`
 note: required by a bound in `Node::<T>::json_extract`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:362:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:370:16
     |
-358 | impl<'a, T: TypedNode> Node<T> {
-359 |     #[inline(always)]
-360 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
-361 |         where
-362 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
+366 | impl<'a, T: TypedNode> Node<T> {
+367 |     #[inline(always)]
+368 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
+369 |         where
+370 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_extract`
 
 error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<_>`) is not satisfied for `f64`
@@ -51,13 +51,13 @@ error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<_>`) is not satisfied
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<f64>` to implement `CanSqliteJson<_>`
 note: required by a bound in `Node::<T>::jsonb_extract`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:374:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:382:16
     |
-358 | impl<'a, T: TypedNode> Node<T> {
+366 | impl<'a, T: TypedNode> Node<T> {
 ...
-372 |     pub fn jsonb_extract<V, K, X>(self, path: V) -> JsonbExtract<'a, X>
-373 |         where
-374 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
+380 |     pub fn jsonb_extract<V, K, X>(self, path: V) -> JsonbExtract<'a, X>
+381 |         where
+382 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::jsonb_extract`
 
 error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<_>`) is not satisfied for `uuid::Uuid`
@@ -82,13 +82,13 @@ error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<_>`) is not satisfied
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<uuid::Uuid>` to implement `CanSqliteJson<_>`
 note: required by a bound in `Node::<T>::json_extract`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:362:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:370:16
     |
-358 | impl<'a, T: TypedNode> Node<T> {
-359 |     #[inline(always)]
-360 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
-361 |         where
-362 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
+366 | impl<'a, T: TypedNode> Node<T> {
+367 |     #[inline(always)]
+368 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
+369 |         where
+370 |             T: CanSqliteJson<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_extract`
 
 error[E0277]: SQLite JSON/JSONB capability (`CanSqliteJson<AppCodec>`) is not satisfied for `i32`
@@ -202,13 +202,13 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
               Compatible<Static<i64>, X>
     = note: required for `i32` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::json_extract`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:363:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:371:16
     |
-358 | impl<'a, T: TypedNode> Node<T> {
-359 |     #[inline(always)]
-360 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
+366 | impl<'a, T: TypedNode> Node<T> {
+367 |     #[inline(always)]
+368 |     pub fn json_extract<V, K, X>(self, path: V) -> JsonExtract<'a, X>
 ...
-363 |             V: IntoOperand<'a, Static<String>, Sqlite, K, X> {
+371 |             V: IntoOperand<'a, Static<String>, Sqlite, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::json_extract`
 
 error[E0277]: SQL type mismatch: `Static<bool>` is not compatible with `Static<String>` (under codec `_`)
@@ -222,22 +222,22 @@ error[E0277]: SQL type mismatch: `Static<bool>` is not compatible with `Static<S
     = help: the trait `Compatible<Static<String>, _>` is not implemented for `Static<bool>`
     = note: if this is a custom cross-type operation, declare `kova::compatible!(_, SourceType => TargetType)`.
 help: `Static<bool>` implements trait `Compatible<Target, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/operand.rs:223:1
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/operand.rs:224:1
     |
-223 | impl<X> Compatible<Static<JsonbType>, X> for Static<bool> {}
+224 | impl<X> Compatible<Static<JsonbType>, X> for Static<bool> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Compatible<Static<JsonbType>, X>`
 ...
-229 | impl<X> Compatible<Static<JsonType>, X> for Static<bool> {}
+230 | impl<X> Compatible<Static<JsonType>, X> for Static<bool> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Compatible<Static<JsonType>, X>`
     = note: required for `bool` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::jsonb_extract`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:375:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:383:16
     |
-358 | impl<'a, T: TypedNode> Node<T> {
+366 | impl<'a, T: TypedNode> Node<T> {
 ...
-372 |     pub fn jsonb_extract<V, K, X>(self, path: V) -> JsonbExtract<'a, X>
+380 |     pub fn jsonb_extract<V, K, X>(self, path: V) -> JsonbExtract<'a, X>
 ...
-375 |             V: IntoOperand<'a, Static<String>, Sqlite, K, X> {
+383 |             V: IntoOperand<'a, Static<String>, Sqlite, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::jsonb_extract`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<String>` (under codec `AppCodec`)
@@ -281,12 +281,12 @@ error[E0277]: SQL type mismatch: `Static<bool>` is not compatible with `Static<S
     = help: the trait `Compatible<Static<String>, AppCodec>` is not implemented for `Static<bool>`
     = note: if this is a custom cross-type operation, declare `kova::compatible!(AppCodec, SourceType => TargetType)`.
 help: `Static<bool>` implements trait `Compatible<Target, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/operand.rs:223:1
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/operand.rs:224:1
     |
-223 | impl<X> Compatible<Static<JsonbType>, X> for Static<bool> {}
+224 | impl<X> Compatible<Static<JsonbType>, X> for Static<bool> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Compatible<Static<JsonbType>, X>`
 ...
-229 | impl<X> Compatible<Static<JsonType>, X> for Static<bool> {}
+230 | impl<X> Compatible<Static<JsonType>, X> for Static<bool> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Compatible<Static<JsonType>, X>`
     = note: required for `(Node<kova_kernel::dsl::column::Column<HashMap<String, String>>>, bool)` to implement `kova_sqlite::dsl::function::srf::IntoSrfFunction<'_, AppCodec>`
     = note: required for `kova_sqlite::dsl::function::srf::json_tree::JsonTreeMarker` to implement `kova_sqlite::dsl::function::srf::srf_node::SrfBuildMarker<'_, (Node<kova_kernel::dsl::column::Column<HashMap<String, String>>>, bool), AppCodec>`
@@ -390,13 +390,13 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
     = note: required for `Static<i32>` to implement `CanString<_>`
     = note: required for `kova_kernel::dsl::column::Column<i32>` to implement `kova_sqlite::dsl::can::CanSqliteFts<_>`
 note: required by a bound in `Node::<T>::matches`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:401:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:409:16
     |
-397 | impl<'a, T> Node<T> {
-398 |     #[inline(always)]
-399 |     pub fn matches<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-400 |         where
-401 |             T: CanSqliteFts<X> + AstNode<'a, Sqlite, X>,
+405 | impl<'a, T> Node<T> {
+406 |     #[inline(always)]
+407 |     pub fn matches<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
+408 |         where
+409 |             T: CanSqliteFts<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::matches`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uuid`
@@ -420,13 +420,13 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uu
     = note: required for `Static<uuid::Uuid>` to implement `CanString<_>`
     = note: required for `kova_kernel::dsl::column::Column<uuid::Uuid>` to implement `kova_sqlite::dsl::can::CanSqliteFts<_>`
 note: required by a bound in `Node::<T>::matches`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:401:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:409:16
     |
-397 | impl<'a, T> Node<T> {
-398 |     #[inline(always)]
-399 |     pub fn matches<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-400 |         where
-401 |             T: CanSqliteFts<X> + AstNode<'a, Sqlite, X>,
+405 | impl<'a, T> Node<T> {
+406 |     #[inline(always)]
+407 |     pub fn matches<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
+408 |         where
+409 |             T: CanSqliteFts<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::matches`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
@@ -450,13 +450,13 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
     = note: required for `Static<i32>` to implement `CanString<_>`
     = note: required for `kova_kernel::dsl::column::Column<i32>` to implement `kova_sqlite::dsl::can::CanSqliteFts<_>`
 note: required by a bound in `Node::<T>::bm25`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:412:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:420:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-410 |     pub fn bm25<X>(self) -> Bm25<'a, X>
-411 |         where
-412 |             T: CanSqliteFts<X> {
+418 |     pub fn bm25<X>(self) -> Bm25<'a, X>
+419 |         where
+420 |             T: CanSqliteFts<X> {
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::bm25`
 
 error[E0277]: SQLite FTS5 capability (`CanSqliteFts<_>`) is not satisfied for `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>`
@@ -477,13 +477,13 @@ help: the following other types implement trait `kova_sqlite::dsl::can::CanSqlit
  60 | impl<T, Mode: CanString<X>, X> CanSqliteFts<X> for Column<T, ColumnMeta, Mode> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_kernel::dsl::column::Column<T, ColumnMeta, Mode>`
 note: required by a bound in `Node::<T>::bm25`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:412:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:420:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-410 |     pub fn bm25<X>(self) -> Bm25<'a, X>
-411 |         where
-412 |             T: CanSqliteFts<X> {
+418 |     pub fn bm25<X>(self) -> Bm25<'a, X>
+419 |         where
+420 |             T: CanSqliteFts<X> {
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::bm25`
 
 error[E0277]: SQLite FTS5 capability (`CanSqliteFts<_>`) is not satisfied for `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>`
@@ -504,13 +504,13 @@ help: the following other types implement trait `kova_sqlite::dsl::can::CanSqlit
  60 | impl<T, Mode: CanString<X>, X> CanSqliteFts<X> for Column<T, ColumnMeta, Mode> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_kernel::dsl::column::Column<T, ColumnMeta, Mode>`
 note: required by a bound in `Node::<T>::highlight`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:419:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:427:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-417 |     pub fn highlight<L, R, KL, KR, X>(self, col_index: i32, left: L, right: R) -> Highlight<'a, X>
-418 |         where
-419 |             T: CanSqliteFts<X>,
+425 |     pub fn highlight<L, R, KL, KR, X>(self, col_index: i32, left: L, right: R) -> Highlight<'a, X>
+426 |         where
+427 |             T: CanSqliteFts<X>,
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::highlight`
 
 error[E0277]: SQLite FTS5 capability (`CanSqliteFts<_>`) is not satisfied for `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>`
@@ -531,13 +531,13 @@ help: the following other types implement trait `kova_sqlite::dsl::can::CanSqlit
  60 | impl<T, Mode: CanString<X>, X> CanSqliteFts<X> for Column<T, ColumnMeta, Mode> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_kernel::dsl::column::Column<T, ColumnMeta, Mode>`
 note: required by a bound in `Node::<T>::snippet`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:436:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:444:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-432 |     pub fn snippet<L, R, E, KL, KR, KE, X>(
+440 |     pub fn snippet<L, R, E, KL, KR, KE, X>(
 ...
-436 |             T: CanSqliteFts<X>,
+444 |             T: CanSqliteFts<X>,
     |                ^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::snippet`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<String>` (under codec `_`)
@@ -559,13 +559,13 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
               Compatible<Static<i64>, X>
     = note: required for `i32` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::highlight`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:420:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:428:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-417 |     pub fn highlight<L, R, KL, KR, X>(self, col_index: i32, left: L, right: R) -> Highlight<'a, X>
+425 |     pub fn highlight<L, R, KL, KR, X>(self, col_index: i32, left: L, right: R) -> Highlight<'a, X>
 ...
-420 |             L: IntoOperand<'a, Static<String>, Sqlite, KL, X>,
+428 |             L: IntoOperand<'a, Static<String>, Sqlite, KL, X>,
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::highlight`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<String>` (under codec `_`)
@@ -587,11 +587,11 @@ error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<St
               Compatible<Static<i64>, X>
     = note: required for `i32` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<String>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::snippet`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:439:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:447:16
     |
-397 | impl<'a, T> Node<T> {
+405 | impl<'a, T> Node<T> {
 ...
-432 |     pub fn snippet<L, R, E, KL, KR, KE, X>(
+440 |     pub fn snippet<L, R, E, KL, KR, KE, X>(
 ...
-439 |             E: IntoOperand<'a, Static<String>, Sqlite, KE, X> {
+447 |             E: IntoOperand<'a, Static<String>, Sqlite, KE, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::snippet`

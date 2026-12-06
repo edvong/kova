@@ -55,6 +55,9 @@ pub enum StandardOperator<'a, DB: Database> {
     InSelect(Operand<'a, DB>, Operand<'a, DB>),
     NotInSelect(Operand<'a, DB>, Operand<'a, DB>),
 
+    Exists(Operand<'a, DB>),
+    NotExists(Operand<'a, DB>),
+
     Like(Operand<'a, DB>, Operand<'a, DB>),
     NotLike(Operand<'a, DB>, Operand<'a, DB>),
 }

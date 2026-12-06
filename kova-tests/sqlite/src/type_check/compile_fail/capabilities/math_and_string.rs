@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{Abs, Avg, Count, JsonbObject, Length, Lower, Sum, Upper};
+use kova::dsl::func::{Abs, Avg, Concat, Count, JsonbObject, Length, Lower, Sum, Upper};
 use models::type_check::event_log::EventLog;
 use models::type_check::order::Order;
 use models::type_check::user::User;
@@ -15,6 +15,9 @@ fn main() {
     let _ = client.update::<User>().set(User::name.increment("a"));
     let _ = client.update::<User>().set(User::bio.increment("a"));
     let _ = client.update::<User>().set(User::is_active.decrement(true));
+    let _ = client.select::<User>().columns(Concat((User::name, User::id)));
+    let _ = client.select::<User>().columns(Concat((User::name, 123_i32)));
+    let _ = client.select::<EventLog>().columns(Concat((EventLog::description, EventLog::id)));
 
     // 2. Non-numeric columns cannot be passed to Sum, Avg, or Abs
     let _ = client.select::<User>().columns(Sum(User::name));

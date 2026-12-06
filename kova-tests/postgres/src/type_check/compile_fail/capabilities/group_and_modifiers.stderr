@@ -12,10 +12,10 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::CountMarker` cannot be use
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, ()>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -44,10 +44,10 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -76,10 +76,10 @@ error[E0277]: `kova_postgres::dsl::function::aggregate::ArrayAggMarker` cannot b
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_postgres::dsl::function::aggregate::ArrayAggMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_postgres::dsl::function::aggregate::ArrayAggMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -108,10 +108,10 @@ error[E0277]: `kova_postgres::dsl::function::aggregate::JsonbAggMarker` cannot b
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_postgres::dsl::function::aggregate::JsonbAggMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_postgres::dsl::function::aggregate::JsonbAggMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -140,10 +140,10 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
     = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
@@ -171,10 +171,10 @@ error[E0277]: `kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `Node<kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'_, kova_postgres::dsl::function::window::lag_lead::LagMarker, Node<kova_kernel::dsl::column::Column<f64>>, i32, Node<kova_kernel::dsl::column::Column<f64>>, kova_kernel::dsl::operand::Open, kova_kernel::dsl::operand::Close, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
     = note: required for `Node<kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'_, kova_postgres::dsl::function::window::lag_lead::LagMarker, Node<kova_kernel::dsl::column::Column<f64>>, i32, Node<kova_kernel::dsl::column::Column<f64>>, kova_kernel::dsl::operand::Open, kova_kernel::dsl::operand::Close, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
@@ -202,10 +202,10 @@ error[E0277]: `kova_postgres::dsl::function::window::ntile::InnerNtile<'_, {inte
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `Node<kova_postgres::dsl::function::window::ntile::InnerNtile<'_, {integer}, kova_kernel::dsl::operand::Open, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
     = note: required for `Node<kova_postgres::dsl::function::window::ntile::InnerNtile<'_, {integer}, kova_kernel::dsl::operand::Open, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
@@ -233,10 +233,10 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, ()>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: 2 redundant requirements hidden
@@ -267,10 +267,10 @@ error[E0277]: `kova_postgres::dsl::function::json::jsonb_build_object::InnerJson
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, ()>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
     = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
@@ -298,10 +298,10 @@ error[E0277]: `kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker`
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -330,10 +330,10 @@ error[E0277]: `Table<models::type_check::user::User>` cannot be used in a `GROUP
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, ()>`
@@ -361,11 +361,11 @@ error[E0277]: the trait bound `kova_postgres::dsl::function::json::jsonb_build_o
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
               kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
-              kova_kernel::dsl::math::Math<'a, DB, Output, X>
             and $N others
     = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, ()>>` to implement `kova_kernel::dsl::clause::order::IntoOrdering<'_, Engine, ()>`
     = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
@@ -391,11 +391,11 @@ error[E0277]: the trait bound `kova_postgres::dsl::function::json::row_to_json::
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
               kova_kernel::dsl::function::scalar::AbsMarker
+              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
               kova_kernel::dsl::function::scalar::Scalar<M, E>
-              kova_kernel::dsl::function::scalar::UpperMarker
-              kova_kernel::dsl::math::Math<'a, DB, Output, X>
             and $N others
     = note: required for `kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>` to implement `kova_kernel::dsl::can::CanOrder`
     = note: required for `Node<kova_kernel::dsl::function::scalar::Scalar<kova_postgres::dsl::function::json::row_to_json::RowToJsonMarker, Table<models::type_check::user::User>>>` to implement `kova_kernel::dsl::clause::order::IntoOrdering<'_, Engine, ()>`
@@ -424,10 +424,10 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
              kova_kernel::dsl::column::Column<T, M, Mode>
              kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
              kova_kernel::dsl::function::scalar::AbsMarker
+             kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+             kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
-             kova_kernel::dsl::function::scalar::Scalar<M, E>
-             kova_kernel::dsl::function::scalar::UpperMarker
            and $N others
    = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, _>` to implement `kova_kernel::dsl::can::CanGroup`
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, _>>` to implement `kova_kernel::dsl::function::window::IntoPartitionBy<'_, Engine, _>`
@@ -455,10 +455,10 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
              kova_kernel::dsl::column::Column<T, M, Mode>
              kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
              kova_kernel::dsl::function::scalar::AbsMarker
+             kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
+             kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
-             kova_kernel::dsl::function::scalar::Scalar<M, E>
-             kova_kernel::dsl::function::scalar::UpperMarker
            and $N others
    = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>>` to implement `kova_kernel::dsl::function::window::IntoPartitionBy<'_, Engine, _>`
    = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'_, Engine, _>, kova_kernel::dsl::arg::ArgAst>`
@@ -499,13 +499,13 @@ help: the following other types implement trait `kova_kernel::dsl::can::CanWindo
  99 | impl<'a, M, X> CanWindow for InnerWindowFunction<'a, M, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'a, M, X>`
 note: required by a bound in `Node::<T>::over`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:340:16
     |
-328 | impl<'a, T> Node<T> {
-329 |     #[inline(always)]
-330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-331 |         where
-332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
+336 | impl<'a, T> Node<T> {
+337 |     #[inline(always)]
+338 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
+339 |         where
+340 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::over`
 
 error[E0277]: the trait bound `kova_kernel::dsl::column::Column<i32>: kova_kernel::dsl::function::SetWindow<'_, Engine, _>` is not satisfied
@@ -538,13 +538,13 @@ help: the following other types implement trait `kova_kernel::dsl::function::Set
 101 |   impl<'a, M, X> SetWindow<'a, Postgres, X> for InnerWindowFunction<'a, M, X> {
     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'a, M, X>` implements `kova_kernel::dsl::function::SetWindow<'a, Engine, X>`
 note: required by a bound in `Node::<T>::over`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:28
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:340:28
     |
-328 | impl<'a, T> Node<T> {
-329 |     #[inline(always)]
-330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-331 |         where
-332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
+336 | impl<'a, T> Node<T> {
+337 |     #[inline(always)]
+338 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
+339 |         where
+340 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::over`
 
 error[E0277]: window clause `.over(...)` is not available on `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>`
@@ -575,13 +575,13 @@ help: the following other types implement trait `kova_kernel::dsl::can::CanWindo
  99 | impl<'a, M, X> CanWindow for InnerWindowFunction<'a, M, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'a, M, X>`
 note: required by a bound in `Node::<T>::over`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:340:16
     |
-328 | impl<'a, T> Node<T> {
-329 |     #[inline(always)]
-330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-331 |         where
-332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
+336 | impl<'a, T> Node<T> {
+337 |     #[inline(always)]
+338 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
+339 |         where
+340 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::over`
 
 error[E0277]: the trait bound `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>: kova_kernel::dsl::function::SetWindow<'_, Engine, _>` is not satisfied
@@ -615,13 +615,13 @@ help: the following other types implement trait `kova_kernel::dsl::function::Set
 101 |   impl<'a, M, X> SetWindow<'a, Postgres, X> for InnerWindowFunction<'a, M, X> {
     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'a, M, X>` implements `kova_kernel::dsl::function::SetWindow<'a, Engine, X>`
 note: required by a bound in `Node::<T>::over`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:332:28
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:340:28
     |
-328 | impl<'a, T> Node<T> {
-329 |     #[inline(always)]
-330 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
-331 |         where
-332 |             T: CanWindow + SetWindow<'a, Postgres, X> {
+336 | impl<'a, T> Node<T> {
+337 |     #[inline(always)]
+338 |     pub fn over<X>(self, window: Window<'a, Postgres, X>) -> Self
+339 |         where
+340 |             T: CanWindow + SetWindow<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::over`
 
 error[E0599]: the method `distinct` exists for struct `Node<kova_kernel::dsl::column::Column<i32>>`, but its trait bounds were not satisfied
@@ -652,13 +652,13 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 111 | impl<'a, DB: Database, M, E, X> CanFilter for Aggregate<'a, DB, M, E, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:16
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
 
 error[E0277]: the trait bound `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::LowerMarker, Node<kova_kernel::dsl::column::Column<String>>>: kova_kernel::dsl::function::SetFilter<'_, Engine, _>` is not satisfied
@@ -676,13 +676,13 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
  92 | impl<'a, DB: Database, M, E, X> SetFilter<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:28
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`
 
 error[E0277]: the trait bound `kova_kernel::dsl::column::Column<i32>: kova_kernel::dsl::can::CanOrderBy` is not satisfied
@@ -697,13 +697,13 @@ help: the trait `kova_kernel::dsl::can::CanOrderBy` is implemented for `kova_ker
 113 | impl<'a, DB: Database, M, E, X> CanOrderBy for Aggregate<'a, DB, M, E, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::order_by`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:354:16
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-345 |         where
-346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
+352 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
+353 |         where
+354 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
 
 error[E0277]: the trait bound `kova_kernel::dsl::column::Column<i32>: kova_kernel::dsl::function::SetOrderBy<'_, Engine, _>` is not satisfied
@@ -718,13 +718,13 @@ help: the trait `kova_kernel::dsl::function::SetOrderBy<'a, DB, X>` is implement
  84 | impl<'a, DB: Database, M, E, X> SetOrderBy<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::order_by`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:29
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:354:29
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-345 |         where
-346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
+352 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
+353 |         where
+354 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
 
 error[E0599]: the method `distinct` exists for struct `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>>`, but its trait bounds were not satisfied
@@ -755,13 +755,13 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 111 | impl<'a, DB: Database, M, E, X> CanFilter for Aggregate<'a, DB, M, E, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:16
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
 
 error[E0277]: the trait bound `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>: kova_kernel::dsl::function::SetFilter<'_, Engine, _>` is not satisfied
@@ -779,13 +779,13 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
  92 | impl<'a, DB: Database, M, E, X> SetFilter<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:28
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`
 
 error[E0277]: the trait bound `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>: kova_kernel::dsl::can::CanOrderBy` is not satisfied
@@ -801,13 +801,13 @@ help: the trait `kova_kernel::dsl::can::CanOrderBy` is implemented for `kova_ker
 113 | impl<'a, DB: Database, M, E, X> CanOrderBy for Aggregate<'a, DB, M, E, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::order_by`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:354:16
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-345 |         where
-346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
+352 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
+353 |         where
+354 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
 
 error[E0277]: the trait bound `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>: kova_kernel::dsl::function::SetOrderBy<'_, Engine, _>` is not satisfied
@@ -823,13 +823,13 @@ help: the trait `kova_kernel::dsl::function::SetOrderBy<'a, DB, X>` is implement
  84 | impl<'a, DB: Database, M, E, X> SetOrderBy<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::order_by`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:346:29
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:354:29
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-344 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
-345 |         where
-346 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
+352 |     pub fn order_by<A, M, X>(self, ordering: A) -> Self
+353 |         where
+354 |             T: CanOrderBy + SetOrderBy<'a, Postgres, X>,
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
 
 error[E0599]: the method `distinct` exists for struct `Node<kova_postgres::dsl::function::window::lag_lead::InnerOffsetFunc<'_, kova_postgres::dsl::function::window::lag_lead::LagMarker, Node<kova_kernel::dsl::column::Column<f64>>, i32, Node<kova_kernel::dsl::column::Column<f64>>, kova_kernel::dsl::operand::Open, kova_kernel::dsl::operand::Close, _>>`, but its trait bounds were not satisfied
@@ -860,13 +860,13 @@ help: the trait `kova_kernel::dsl::can::CanFilter` is implemented for `kova_kern
 111 | impl<'a, DB: Database, M, E, X> CanFilter for Aggregate<'a, DB, M, E, X> {}
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:16
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                ^^^^^^^^^ required by this bound in `Node::<T>::filter`
 
 error[E0277]: the trait bound `kova_postgres::dsl::function::window::ntile::InnerNtile<'_, {integer}, _, _>: kova_kernel::dsl::function::SetFilter<'_, Engine, _>` is not satisfied
@@ -884,11 +884,11 @@ help: the trait `kova_kernel::dsl::function::SetFilter<'a, DB, X>` is implemente
  92 | impl<'a, DB: Database, M, E, X> SetFilter<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 note: required by a bound in `Node::<T>::filter`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:339:28
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:347:28
     |
-328 | impl<'a, T> Node<T> {
+336 | impl<'a, T> Node<T> {
 ...
-337 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
-338 |         where
-339 |             T: CanFilter + SetFilter<'a, Postgres, X> {
+345 |     pub fn filter<X>(self, cond: Condition<'a, Postgres, X>) -> Self
+346 |         where
+347 |             T: CanFilter + SetFilter<'a, Postgres, X> {
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::filter`

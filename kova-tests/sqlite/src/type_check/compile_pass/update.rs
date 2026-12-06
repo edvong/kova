@@ -34,5 +34,11 @@ fn compile_check_sqlite_update() -> crate::Result<()> {
         .returning((Order::id, Order::amount))
         .execute_in::<(i64, f64)>()?;
 
+    let _one_upd: Option<(i64, f64)> = client
+        .update::<Order>()
+        .set(Order::is_active.set(false))
+        .returning((Order::id, Order::amount))
+        .one_in::<(i64, f64)>()?;
+
     Ok(())
 }

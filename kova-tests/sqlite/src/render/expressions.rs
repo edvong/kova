@@ -1,6 +1,7 @@
 use crate::render::{capture_one, render_client};
 use kova::dsl::func::{
-    Abs, Avg, Count, FrameBound, GroupConcat, Length, Lower, Max, Sum, Upper, Window,
+    Abs, Avg, Coalesce, Count, Exists, FrameBound, GroupConcat, Length, Lower, Max, NotExists, Sum,
+    Trim, Upper, Window
 };
 use kova::query::Select;
 use models::runtime::order::Order;
@@ -46,7 +47,9 @@ fn empty_in_list_and_render_bare_subselect() {
             .filter(
                 User::id.in_list(Vec::<i32>::new())
                     | User::id.not_in_list(Vec::<i32>::new())
-                    | User::id.in_select(Select::from::<Order>().columns(Order::user_id)),
+                    | User::id.in_select(Select::from::<Order>().columns(Order::user_id))
+                    | Exists(Select::from::<Order>().columns(Order::id).filter(Order::user_id.eq(User::id)))
+                    | NotExists(Select::from::<Order>().columns(Order::id).filter(Order::is_active.eq(false))),
             )
             .load()
     });
@@ -55,9 +58,9 @@ fn empty_in_list_and_render_bare_subselect() {
     // `in_select` uses `render_bare` to avoid double parentheses `in ((select ...))`.
     assert_eq!(
         cap.sql,
-        r#"select * from "user" where false or true or "user"."id" in (select "order"."user_id" from "order")"#
+        r#"select * from "user" where false or true or "user"."id" in (select "order"."user_id" from "order") or exists (select "order"."id" from "order" where "order"."user_id" = "user"."id") or not exists (select "order"."id" from "order" where "order"."is_active" = ?)"#
     );
-    assert_eq!(cap.params, "[]");
+    assert_eq!(cap.params, "[Int8(0)]");
 }
 
 #[test]
@@ -71,7 +74,7 @@ fn math_nesting_and_agg_modifiers_isolation() {
             .select::<User>()
             .inner_join::<Order>(Order::user_id.eq(User::id))
             .columns((
-                User::balance.add(10.0).sub(2.0).mul(3.0).div(4.0).alias(User::balance),
+                User::balance.add(10.0).sub(2.0).mul(3.0).div(4.0).rem(5.0).alias(User::balance),
                 Count(Lower(Upper(User::name)))
                     .distinct()
                     .order_by(User::id.desc().nulls_first())
@@ -96,7 +99,7 @@ fn math_nesting_and_agg_modifiers_isolation() {
                         .partition_by(Order::user_id)
                         .groups(FrameBound::CurrentRow, None),
                 ),
-                Length(User::name),
+                Length(Trim(Coalesce(User::bio, "N/A"))),
             ))
             .group_by((User::id, Order::id))
             .load_in::<(f64, i64, Option<String>, Option<f64>, Option<f64>, Option<f64>, i64)>()
@@ -104,10 +107,10 @@ fn math_nesting_and_agg_modifiers_isolation() {
 
     assert_eq!(
         cap.sql,
-        r#"select (((("user"."balance" + ?) - ?) * ?) / ?) as "balance", count(distinct lower(upper("user"."name")) order by "user"."id" desc nulls first) filter (where "user"."is_active" = ?), group_concat("user"."name", ' | ' order by "user"."name" asc) filter (where "order"."amount" > ?), max(abs("order"."amount")) over (partition by "order"."user_id", "order"."is_active" order by "order"."id" asc, "order"."is_active" = ? asc rows between unbounded preceding and current row), avg("order"."amount") over (order by "order"."id" asc range between 2 preceding and 3 following), sum("order"."amount") over (partition by "order"."user_id" groups current row), length("user"."name") from "user" inner join "order" on "order"."user_id" = "user"."id" group by "user"."id", "order"."id""#
+        r#"select ((((("user"."balance" + ?) - ?) * ?) / ?) % ?) as "balance", count(distinct lower(upper("user"."name")) order by "user"."id" desc nulls first) filter (where "user"."is_active" = ?), group_concat("user"."name", ' | ' order by "user"."name" asc) filter (where "order"."amount" > ?), max(abs("order"."amount")) over (partition by "order"."user_id", "order"."is_active" order by "order"."id" asc, "order"."is_active" = ? asc rows between unbounded preceding and current row), avg("order"."amount") over (order by "order"."id" asc range between 2 preceding and 3 following), sum("order"."amount") over (partition by "order"."user_id" groups current row), length(trim(coalesce("user"."bio", ?))) from "user" inner join "order" on "order"."user_id" = "user"."id" group by "user"."id", "order"."id""#
     );
     assert_eq!(
         cap.params,
-        "[Float8(10.0), Float8(2.0), Float8(3.0), Float8(4.0), Int8(1), Float8(0.0), Int8(1)]"
+        "[Float8(10.0), Float8(2.0), Float8(3.0), Float8(4.0), Float8(5.0), Int8(1), Float8(0.0), Int8(1), Text(\"N/A\")]"
     );
 }

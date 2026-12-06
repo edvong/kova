@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{Abs, Avg, Count, Length, Lower, Sum, Upper};
+use kova::dsl::func::{Abs, Avg, Concat, Count, Length, Lower, Sum, Trim, Upper};
 use models::type_check::event_log::EventLog;
 use models::type_check::order::Order;
 use models::type_check::user::User;
@@ -11,10 +11,14 @@ fn main() {
     // 1. Non-numeric columns (including Option<String> and custom Uuid) cannot perform math or increment/decrement
     let _ = client.select::<User>().columns(User::name.add("suffix"));
     let _ = client.select::<User>().columns(User::bio.sub("bio"));
+    let _ = client.select::<User>().columns(User::name.rem(2_i32));
     let _ = client.select::<EventLog>().columns(EventLog::id.add(EventLog::id));
     let _ = client.update::<User>().set(User::name.increment("a"));
     let _ = client.update::<User>().set(User::bio.increment("a"));
     let _ = client.update::<User>().set(User::is_active.decrement(true));
+    let _ = client.select::<User>().columns(Concat((User::name, User::id)));
+    let _ = client.select::<User>().columns(Concat((User::name, 123_i32)));
+    let _ = client.select::<EventLog>().columns(Concat((EventLog::description, EventLog::id)));
 
     // 2. Non-numeric columns cannot be passed to Sum, Avg, or Abs
     let _ = client.select::<User>().columns(Sum(User::name));
@@ -33,6 +37,8 @@ fn main() {
     let _ = client.select::<Order>().columns(Lower(Order::discount));
     let _ = client.select::<User>().columns(Upper(User::is_active));
     let _ = client.select::<User>().columns(Length(Order::amount));
+    let _ = client.select::<User>().columns(Trim(User::id));
+    let _ = client.select::<User>().columns(Trim(User::is_active));
 
     // 4. Output type transition: Length/Count -> Static<i64> (loses CanString); Lower -> Static<String> (no CanMath)
     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));

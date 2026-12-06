@@ -21,6 +21,9 @@ fn compile_check_sqlite_insert() -> crate::Result<()> {
     let _rows =
         client.insert(&users).returning((User::id, User::name)).execute_in::<(i32, String)>()?;
 
+    let _one_id: Option<i32> = client.insert(&user).returning(User::id).one_in::<i32>()?;
+    let _one_model: Option<User> = client.insert(&user).returning((User::id, User::name)).one_as::<User>()?;
+
     let _models = client.insert(&users).returning((User::id, User::name)).execute_as::<User>()?;
 
     // 3. On Conflict Do Nothing (With multiple tuple targets)

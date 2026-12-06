@@ -68,6 +68,7 @@ impl<'a: 's, 's, DB: Renderable<'a, 's>> Render<'a, 's, DB> for Operand<'a, DB> 
                     MathOperator::Sub => ctx.sql.push_str(" - "),
                     MathOperator::Mul => ctx.sql.push_str(" * "),
                     MathOperator::Div => ctx.sql.push_str(" / "),
+                    MathOperator::Rem => ctx.sql.push_str(" % "),
                 }
                 right.render(ctx)?;
                 ctx.sql.push(')');
@@ -133,9 +134,34 @@ impl<'a: 's, 's, DB: Renderable<'a, 's>> Render<'a, 's, DB> for StandardFunction
                 ctx.sql.push(')');
                 Ok(())
             }
+            StandardFunction::Trim(op) => {
+                ctx.sql.push_str("trim(");
+                op.render(ctx)?;
+                ctx.sql.push(')');
+                Ok(())
+            }
             StandardFunction::Abs(op) => {
                 ctx.sql.push_str("abs(");
                 op.render(ctx)?;
+                ctx.sql.push(')');
+                Ok(())
+            }
+            StandardFunction::Coalesce(expr, fallback) => {
+                ctx.sql.push_str("coalesce(");
+                expr.render(ctx)?;
+                ctx.sql.push_str(", ");
+                fallback.render(ctx)?;
+                ctx.sql.push(')');
+                Ok(())
+            }
+            StandardFunction::Concat(items) => {
+                ctx.sql.push_str("concat(");
+                for (i, item) in items.iter().enumerate() {
+                    if i > 0 {
+                        ctx.sql.push_str(", ");
+                    }
+                    item.render(ctx)?;
+                }
                 ctx.sql.push(')');
                 Ok(())
             }

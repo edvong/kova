@@ -1,4 +1,4 @@
-use crate::query::exec::{execute_affected, fetch_rows};
+use crate::query::exec::{execute_affected, fetch_one, fetch_rows};
 use crate::types::{PgExecutor, Postgres};
 use kova_kernel::Result;
 use kova_kernel::database::Executor;
@@ -89,5 +89,17 @@ impl<'c, 'a, T, E, X> Update<'c, 'a, T, E, Returning, Assigned, X>
         where
             U: DecodeColumn<Postgres, X> {
         fetch_rows(self.executor, once(self.statement.build()?), |row| U::extract(&row)).await
+    }
+
+    pub async fn one_as<U>(self) -> Result<Option<U>>
+        where
+            U: FromRow<Postgres, X> {
+        fetch_one(self.executor, once(self.statement.build()?), |row| U::from_row(&row)).await
+    }
+
+    pub async fn one_in<U>(self) -> Result<Option<U>>
+        where
+            U: DecodeColumn<Postgres, X> {
+        fetch_one(self.executor, once(self.statement.build()?), |row| U::extract(&row)).await
     }
 }

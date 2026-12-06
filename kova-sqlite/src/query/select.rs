@@ -1,5 +1,5 @@
 use crate::dsl::func::{IntoSrfFunction, JsonSrfArgs};
-use crate::query::exec::fetch_rows;
+use crate::query::exec::{fetch_one, fetch_rows};
 use crate::types::{Sqlite, SqliteExecutor};
 use kova_kernel::Result;
 use kova_kernel::database::Executor;
@@ -227,6 +227,22 @@ impl<'c, 'a, T, E, S, X> Select<'a, T, OuterQuery<'c, E>, S, X>
         where
             U: DecodeColumn<Sqlite, X> {
         fetch_rows(self.executor, once(self.statement.build()?), |row| U::extract(&row))
+    }
+
+    pub fn one(self) -> Result<Option<T>> {
+        self.one_as::<T>()
+    }
+
+    pub fn one_as<U>(self) -> Result<Option<U>>
+        where
+            U: FromRow<Sqlite, X> {
+        fetch_one(self.executor, once(self.statement.build()?), |row| U::from_row(&row))
+    }
+
+    pub fn one_in<U>(self) -> Result<Option<U>>
+        where
+            U: DecodeColumn<Sqlite, X> {
+        fetch_one(self.executor, once(self.statement.build()?), |row| U::extract(&row))
     }
 }
 

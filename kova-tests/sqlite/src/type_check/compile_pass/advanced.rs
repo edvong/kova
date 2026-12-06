@@ -105,6 +105,11 @@ fn compile_check_insert_select_and_raw_statement() -> Result<()> {
         .bind((100_i32, "alice", bytes, fixed, Some(true)))
         .load_in::<(i32, String)>()?;
 
+    let _one_raw: Option<(i32, String)> = client
+        .statement("SELECT id, name FROM user WHERE id = ?")
+        .bind(100_i32)
+        .one_in::<(i32, String)>()?;
+
     Ok(())
 }
 

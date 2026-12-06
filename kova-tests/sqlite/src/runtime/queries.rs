@@ -185,3 +185,117 @@ fn sqlite_srf_json_each_json_tree_and_fts5_execution() {
     assert!(hits[0].1.contains("<b>SQL</b>"));
     assert!(hits[0].2.contains("[Rust]"));
 }
+
+#[test]
+fn one_extraction_and_exists_not_exists_execution() {
+    use kova::dsl::func::{Exists, NotExists};
+    let client = runtime_client();
+
+    // 1. Empty table: .one(), .one_as(), .one_in() return Ok(None) without error
+    assert_eq!(client.select::<User>().one().unwrap(), None);
+    assert_eq!(client.select::<User>().columns(User::id).one_in::<i32>().unwrap(), None);
+
+    // 2. Insert with RETURNING .one_in() and .one_as()
+    let u1_id = client
+        .insert(User { id: 0, name: "Alice".into(), bio: None, balance: 100.0, is_active: true })
+        .returning(User::id)
+        .one_in::<i32>()
+        .unwrap()
+        .unwrap();
+    let u2 = client
+        .insert(User { id: 0, name: "Bob".into(), bio: None, balance: 200.0, is_active: true })
+        .returning((User::id, User::name, User::bio, User::balance, User::is_active))
+        .one_as::<User>()
+        .unwrap()
+        .unwrap();
+    assert_eq!(u1_id, 1);
+    assert_eq!(u2.id, 2);
+
+    // 3. Multiple matching rows: .one() returns the first row cleanly without error
+    let first_user = client
+        .select::<User>()
+        .order_by(User::id.asc())
+        .one()
+        .unwrap()
+        .unwrap();
+    assert_eq!(first_user.name, "Alice");
+
+    // 4. Exists & NotExists runtime filtering (only Alice has an Order)
+    client
+        .insert(Order {
+            id: 0,
+            user_id: u1_id,
+            amount: 50.0,
+            discount: None,
+            is_active: true,
+            raw_data: vec![1],
+        })
+        .execute()
+        .unwrap();
+
+    let with_orders = client
+        .select::<User>()
+        .columns(User::name)
+        .filter(Exists(
+            Select::from::<Order>().filter(Order::user_id.eq(User::id)),
+        ))
+        .load_in::<String>()
+        .unwrap();
+    assert_eq!(with_orders, vec!["Alice".to_string()]);
+
+    let without_orders = client
+        .select::<User>()
+        .columns(User::name)
+        .filter(NotExists(
+            Select::from::<Order>().filter(Order::user_id.eq(User::id)),
+        ))
+        .one_in::<String>()
+        .unwrap();
+    assert_eq!(without_orders, Some("Bob".to_string()));
+}
+
+#[test]
+fn rem_trim_and_coalesce_runtime_execution() {
+    use kova::dsl::func::{Coalesce, Concat, Trim};
+    let client = runtime_client();
+
+    client
+        .insert(vec![
+            User {
+                id: 0,
+                name: "  Alice  ".into(),
+                bio: None,
+                balance: 17.0,
+                is_active: true,
+            },
+            User {
+                id: 0,
+                name: "  Bob  ".into(),
+                bio: Some("  Builder  ".into()),
+                balance: 25.0,
+                is_active: true,
+            },
+        ])
+        .execute()
+        .unwrap();
+
+    let rows = client
+        .select::<User>()
+        .columns((
+            Trim(User::name),
+            Concat((Trim(User::name), " - ", Trim(Coalesce(User::bio, "NoBio")))),
+            User::id.add(10).rem(3),
+
+        ))
+        .order_by(User::id.asc())
+        .load_in::<(String, String, i32)>()
+        .unwrap();
+
+    assert_eq!(
+        rows,
+        vec![
+            ("Alice".to_string(), "Alice - NoBio".to_string(), 2),  // (1 + 10) % 3 = 2
+            ("Bob".to_string(), "Bob - Builder".to_string(), 0),    // (2 + 10) % 3 = 0
+        ]
+    );
+}

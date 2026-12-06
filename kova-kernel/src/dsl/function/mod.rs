@@ -7,8 +7,8 @@ pub use self::aggregate::{
     Min, MinMarker, Sum, SumMarker, Wildcard,
 };
 pub use self::scalar::{
-    Abs, AbsMarker, Length, LengthMarker, Lower, LowerMarker, Scalar, ScalarBuild, ScalarMarker,
-    Upper, UpperMarker,
+    Abs, AbsMarker, Coalesce, CoalesceOutput, Concat, ConcatItem, Length, LengthMarker, Lower,
+    LowerMarker, Scalar, ScalarBuild, ScalarMarker, Trim, TrimMarker, Upper, UpperMarker,
 };
 use crate::dsl::component::{Ext, Std};
 pub use self::window::{FrameBound, FrameType, Window, PartitionBy, IntoPartitionBy};
@@ -79,7 +79,10 @@ pub enum StandardFunction<'a, DB: Database> {
     Length(Box<Operand<'a, DB>>),
     Lower(Box<Operand<'a, DB>>),
     Upper(Box<Operand<'a, DB>>),
+    Trim(Box<Operand<'a, DB>>),
     Abs(Box<Operand<'a, DB>>),
+    Coalesce(Box<Operand<'a, DB>>, Box<Operand<'a, DB>>),
+    Concat(Vec<Operand<'a, DB>>),
 }
 
 #[derive(Clone, Copy)]

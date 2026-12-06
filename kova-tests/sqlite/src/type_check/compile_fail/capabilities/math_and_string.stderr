@@ -113,13 +113,13 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<String>` to implement `CanMath<_>`
 note: required by a bound in `Node::<T>::increment`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:305:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:313:16
     |
-284 | impl<'a, T> Node<T>
+292 | impl<'a, T> Node<T>
 ...
-303 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-304 |         where
-305 |             T: CanMath<X> + IntoIdentifier<U>,
+311 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
+312 |         where
+313 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
 
 error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
@@ -144,13 +144,13 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
     = note: 2 redundant requirements hidden
     = note: required for `kova_kernel::dsl::column::Column<Option<String>>` to implement `CanMath<_>`
 note: required by a bound in `Node::<T>::increment`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:305:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:313:16
     |
-284 | impl<'a, T> Node<T>
+292 | impl<'a, T> Node<T>
 ...
-303 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-304 |         where
-305 |             T: CanMath<X> + IntoIdentifier<U>,
+311 |     pub fn increment<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
+312 |         where
+313 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::increment`
 
 error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `bool`
@@ -175,19 +175,106 @@ error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `bool`
     = note: 1 redundant requirement hidden
     = note: required for `kova_kernel::dsl::column::Column<bool>` to implement `CanMath<_>`
 note: required by a bound in `Node::<T>::decrement`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:316:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:324:16
     |
-284 | impl<'a, T> Node<T>
+292 | impl<'a, T> Node<T>
 ...
-314 |     pub fn decrement<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
-315 |         where
-316 |             T: CanMath<X> + IntoIdentifier<U>,
+322 |     pub fn decrement<V, K, U, X>(self, v: V) -> Assignment<'a, Sqlite, X>
+323 |         where
+324 |             T: CanMath<X> + IntoIdentifier<U>,
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::decrement`
 
+error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<i32>>)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
+  --> src/type_check/compile_fail/capabilities/math_and_string.rs:18:52
+   |
+18 |     let _ = client.select::<User>().columns(Concat((User::name, User::id)));
+   |                                             ------ ^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+   |                                             |
+   |                                             required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<i32>>)`
+   = note: expected a valid SQL construct or encodable value.
+           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+           and $N others
+note: required by a bound in `Concat`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
+   |
+92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+93 |     where
+94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+
+error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, i32)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
+  --> src/type_check/compile_fail/capabilities/math_and_string.rs:19:52
+   |
+19 |     let _ = client.select::<User>().columns(Concat((User::name, 123_i32)));
+   |                                             ------ ^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+   |                                             |
+   |                                             required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, i32)`
+   = note: expected a valid SQL construct or encodable value.
+           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+           and $N others
+note: required by a bound in `Concat`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
+   |
+92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+93 |     where
+94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+
+error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<uuid::Uuid>>)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
+  --> src/type_check/compile_fail/capabilities/math_and_string.rs:20:56
+   |
+20 |     let _ = client.select::<EventLog>().columns(Concat((EventLog::description, EventLog::id)));
+   |                                                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+   |                                                 |
+   |                                                 required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<uuid::Uuid>>)`
+   = note: expected a valid SQL construct or encodable value.
+           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+           and $N others
+note: required by a bound in `Concat`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
+   |
+92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+93 |     where
+94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `String`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:20:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:23:45
     |
- 20 |     let _ = client.select::<User>().columns(Sum(User::name));
+ 23 |     let _ = client.select::<User>().columns(Sum(User::name));
     |                                     ------- ^^^^^^^^^^^^^^^ expected a numeric column or numeric expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -215,9 +302,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `String`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:21:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:24:45
     |
- 21 |     let _ = client.select::<User>().columns(Sum(User::bio));
+ 24 |     let _ = client.select::<User>().columns(Sum(User::bio));
     |                                     ------- ^^^^^^^^^^^^^^ expected a numeric column or numeric expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -247,9 +334,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `bool`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:22:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:25:45
     |
- 22 |     let _ = client.select::<User>().columns(Avg(User::is_active));
+ 25 |     let _ = client.select::<User>().columns(Avg(User::is_active));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^ expected a numeric column or numeric expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -277,9 +364,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `String`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:23:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:26:45
     |
- 23 |     let _ = client.select::<User>().columns(Abs(User::name));
+ 26 |     let _ = client.select::<User>().columns(Abs(User::name));
     |                                     ------- ^^^^^^^^^^^^^^^ expected a numeric column or numeric expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -307,9 +394,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `uuid::Uuid`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:24:49
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:27:49
     |
- 24 |     let _ = client.select::<EventLog>().columns(Sum(EventLog::id));
+ 27 |     let _ = client.select::<EventLog>().columns(Sum(EventLog::id));
     |                                         ------- ^^^^^^^^^^^^^^^^^ expected a numeric column or numeric expression
     |                                         |
     |                                         required by a bound introduced by this call
@@ -337,9 +424,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:27:53
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:30:53
     |
- 27 |     let _ = client.select::<User>().filter(User::id.like("%1%"));
+ 30 |     let _ = client.select::<User>().filter(User::id.like("%1%"));
     |                                                     ^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `i32`
@@ -368,9 +455,9 @@ note: required by a bound in `Node::<T>::like`
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:28:61
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:31:61
     |
- 28 |     let _ = client.select::<Order>().filter(Order::discount.like("%1%"));
+ 31 |     let _ = client.select::<Order>().filter(Order::discount.like("%1%"));
     |                                                             ^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `f64`
@@ -399,9 +486,9 @@ note: required by a bound in `Node::<T>::like`
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:29:58
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:32:58
     |
- 29 |     let _ = client.select::<User>().filter(Order::amount.regexp("^[0-9]+"));
+ 32 |     let _ = client.select::<User>().filter(Order::amount.regexp("^[0-9]+"));
     |                                                          ^^^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `f64`
@@ -421,19 +508,19 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `f64`
     = note: required for `kova_kernel::dsl::column::Column<f64>` to implement `CanString<_>`
     = note: required for `kova_kernel::dsl::column::Column<f64>` to implement `kova_sqlite::dsl::can::CanSqliteString<_>`
 note: required by a bound in `Node::<T>::regexp`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:388:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:396:16
     |
-384 | impl<'a, T: TypedNode> Node<T> {
-385 |     #[inline(always)]
-386 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-387 |         where
-388 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
+392 | impl<'a, T: TypedNode> Node<T> {
+393 |     #[inline(always)]
+394 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
+395 |         where
+396 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::regexp`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uuid`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:30:61
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:33:61
     |
- 30 |     let _ = client.select::<EventLog>().filter(EventLog::id.regexp(".*"));
+ 33 |     let _ = client.select::<EventLog>().filter(EventLog::id.regexp(".*"));
     |                                                             ^^^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `uuid::Uuid`
@@ -453,19 +540,19 @@ error[E0277]: textual capability (`CanString<_>`) is not satisfied for `uuid::Uu
     = note: required for `kova_kernel::dsl::column::Column<uuid::Uuid>` to implement `CanString<_>`
     = note: required for `kova_kernel::dsl::column::Column<uuid::Uuid>` to implement `kova_sqlite::dsl::can::CanSqliteString<_>`
 note: required by a bound in `Node::<T>::regexp`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:388:16
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:396:16
     |
-384 | impl<'a, T: TypedNode> Node<T> {
-385 |     #[inline(always)]
-386 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
-387 |         where
-388 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
+392 | impl<'a, T: TypedNode> Node<T> {
+393 |     #[inline(always)]
+394 |     pub fn regexp<V, K, X>(self, pattern: V) -> Condition<'a, Sqlite, X>
+395 |         where
+396 |             T: CanSqliteString<X> + AstNode<'a, Sqlite, X>,
     |                ^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::regexp`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonbObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, _>`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:33:53
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:36:53
     |
- 33 |         .filter(JsonbObject((User::id, User::name)).like("%a%"));
+ 36 |         .filter(JsonbObject((User::id, User::name)).like("%a%"));
     |                                                     ^^^^ expected a textual column or string expression
     |
     = note: if `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonbObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, _>` is a custom textual type, implement `CanString<_>` for it.
@@ -487,9 +574,9 @@ note: required by a bound in `Node::<T>::like`
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `i32`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:34:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:37:45
     |
- 34 |     let _ = client.select::<User>().columns(Lower(User::id));
+ 37 |     let _ = client.select::<User>().columns(Lower(User::id));
     |                                     ------- ^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -517,9 +604,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `f64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:35:46
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:38:46
     |
- 35 |     let _ = client.select::<Order>().columns(Lower(Order::discount));
+ 38 |     let _ = client.select::<Order>().columns(Lower(Order::discount));
     |                                      ------- ^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                      |
     |                                      required by a bound introduced by this call
@@ -549,9 +636,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `bool`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:36:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:39:45
     |
- 36 |     let _ = client.select::<User>().columns(Upper(User::is_active));
+ 39 |     let _ = client.select::<User>().columns(Upper(User::is_active));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -579,9 +666,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `f64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:37:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:40:45
     |
- 37 |     let _ = client.select::<User>().columns(Length(Order::amount));
+ 40 |     let _ = client.select::<User>().columns(Length(Order::amount));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -609,9 +696,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:40:63
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:43:63
     |
- 40 |     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));
+ 43 |     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));
     |                                                               ^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `i64`
@@ -640,9 +727,9 @@ note: required by a bound in `Node::<T>::like`
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:41:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:44:45
     |
- 41 |     let _ = client.select::<User>().columns(Lower(Length(User::name)));
+ 44 |     let _ = client.select::<User>().columns(Lower(Length(User::name)));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -670,9 +757,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:42:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:45:45
     |
- 42 |     let _ = client.select::<User>().columns(Lower(Count(User::name)));
+ 45 |     let _ = client.select::<User>().columns(Lower(Count(User::name)));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -700,9 +787,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:43:63
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:46:63
     |
- 43 |     let _ = client.select::<User>().columns(Lower(User::name).add("x"));
+ 46 |     let _ = client.select::<User>().columns(Lower(User::name).add("x"));
     |                                                               ^^^ expected a numeric column or numeric expression
     |
     = help: the trait `CanMath<_>` is not implemented for `String`

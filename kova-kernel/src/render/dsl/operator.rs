@@ -113,6 +113,18 @@ impl<'a: 's, 's, DB: Renderable<'a, 's>> Render<'a, 's, DB> for StandardOperator
                 ctx.sql.push(')');
                 Ok(())
             }
+            StandardOperator::Exists(sub) => {
+                ctx.sql.push_str("exists (");
+                sub.render_bare(ctx)?;
+                ctx.sql.push(')');
+                Ok(())
+            }
+            StandardOperator::NotExists(sub) => {
+                ctx.sql.push_str("not exists (");
+                sub.render_bare(ctx)?;
+                ctx.sql.push(')');
+                Ok(())
+            }
             StandardOperator::Like(l, r) => {
                 l.render(ctx)?;
                 ctx.sql.push_str(" like ");

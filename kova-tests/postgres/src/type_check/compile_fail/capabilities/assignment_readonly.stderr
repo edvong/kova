@@ -74,9 +74,9 @@ error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::functio
 25 |     let _ = client.update::<User>().set(Lower(User::name).set("alice"));
    |                                                           ^^^ method cannot be called due to unsatisfied trait bounds
    |
-  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:15:1
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:16:1
    |
-15 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
+16 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
    | ----------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
@@ -124,10 +124,38 @@ error[E0599]: the method `set` exists for struct `Node<kova_postgres::dsl::funct
    = note: the following trait bounds were not satisfied:
            `kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, _>: kova_kernel::dsl::can::CanAssignment`
 
-error[E0599]: the method `set` exists for struct `Node<kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel::dsl::column::Column<HashMap<String, String>>, _>>`, but its trait bounds were not satisfied
-  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:33:48
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::TrimMarker, Node<kova_kernel::dsl::column::Column<String>>>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:29:58
    |
-33 |         .set(EventLog::metadata.json_path("k").set("v"));
+29 |     let _ = client.update::<User>().set(Trim(User::name).set("alice"));
+   |                                                          ^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:16:1
+   |
+16 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
+   | ----------------------- doesn't satisfy `_: CanAssignment`
+   |
+   = note: the following trait bounds were not satisfied:
+           `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::TrimMarker, Node<kova_kernel::dsl::column::Column<String>>>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, _>>`, but its trait bounds were not satisfied
+   --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:30:72
+    |
+ 30 |     let _ = client.update::<User>().set(Coalesce(User::bio, "default").set("alice"));
+    |                                                                        ^^^ method cannot be called due to unsatisfied trait bounds
+    |
+   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:126:1
+    |
+126 | pub struct Coalesce<'a, DB: Database, Output, X> {
+    | ------------------------------------------------ doesn't satisfy `_: CanAssignment`
+    |
+    = note: the following trait bounds were not satisfied:
+            `kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, _>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel::dsl::column::Column<HashMap<String, String>>, _>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:35:48
+   |
+35 |         .set(EventLog::metadata.json_path("k").set("v"));
    |                                                ^^^ method cannot be called due to unsatisfied trait bounds
    |
   ::: /Users/me/Workspace/kova/kova-postgres/src/dsl/jsonb_chain.rs:22:1
@@ -139,9 +167,9 @@ error[E0599]: the method `set` exists for struct `Node<kova_postgres::dsl::jsonb
            `kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel::dsl::column::Column<HashMap<String, String>>, _>: kova_kernel::dsl::can::CanAssignment`
 
 error[E0599]: the method `set` exists for struct `Node<kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, _>>`, but its trait bounds were not satisfied
-  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:36:53
+  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:38:53
    |
-36 |         .set(EventLog::metadata.json_path_text("k").set("v"));
+38 |         .set(EventLog::metadata.json_path_text("k").set("v"));
    |                                                     ^^^ method cannot be called due to unsatisfied trait bounds
    |
   ::: /Users/me/Workspace/kova/kova-postgres/src/dsl/jsonb_text.rs:19:1

@@ -234,15 +234,15 @@ For multi-step workflows like balance deductions and order creation, run a closu
 async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
     let (new_order_id, remaining_balance) = client
         .transaction(async |tx| {
-            // 1. Upsert buyer and retrieve (user_id, current_balance)
-            let mut user_rows = tx
+            // 1. Upsert buyer and retrieve the first row as (user_id, current_balance)
+            let (uid, current_balance) = tx
                 .insert(buyer)
                 .on_conflict(User::id)
                 .update((User::name.excluded(), User::balance.increment(500.0)))
                 .returning((User::id, User::balance))
-                .execute_in::<(i32, f64)>()
-                .await?;
-            let (uid, current_balance) = user_rows.pop().unwrap();
+                .one_in::<(i32, f64)>()
+                .await?
+                .unwrap();
 
             // 2. Create order and retrieve generated order_id
             let new_order = Order {
@@ -251,15 +251,15 @@ async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
                 amount: order_amount,
                 is_active: true,
             };
-            let mut order_ids = tx
+            let order_id = tx
                 .insert(&new_order)
                 .returning(Order::id)
-                .execute_in::<i32>()
-                .await?;
-            let order_id = order_ids.pop().unwrap();
+                .one_in::<i32>()
+                .await?
+                .unwrap();
 
             // 3. Deduct balance and retrieve updated balance
-            let mut balances = tx
+            let final_balance = tx
                 .update::<User>()
                 .set((
                     User::balance.decrement(order_amount),
@@ -267,9 +267,9 @@ async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
                 ))
                 .filter(User::id.eq(uid) & User::balance.ge(order_amount))
                 .returning(User::balance)
-                .execute_in::<f64>()
-                .await?;
-            let final_balance = balances.pop().unwrap_or(current_balance);
+                .one_in::<f64>()
+                .await?
+                .unwrap_or(current_balance);
 
             Ok((order_id, final_balance))
         })
@@ -486,11 +486,11 @@ impl UserRepo {
         Self { client }
     }
 
-    pub async fn find_active_by_id(&self, uid: i32) -> kova::Result<Vec<User>> {
+    pub async fn find_active_by_id(&self, uid: i32) -> kova::Result<Option<User>> {
         self.client
             .select::<User>()
             .filter(User::id.eq(uid) & User::is_active.eq(true))
-            .load()
+            .one()
             .await
     }
 }
@@ -528,7 +528,7 @@ pub struct User {
 
 `#[derive(Model)]` generates three things at compile time:
 
-1. **Table and column name mapping**: The struct identifier is converted to `snake_case` for the table name (`User` → `"user"`), and field names map directly to column names. If a field name is a Rust keyword like `pub r#type: String`, the macro strips the `r#` prefix and maps it to `"type"`.
+1. **Table and column name mapping**: The struct identifier is converted to `snake_case` for the table name (`User` -> `"user"`), and field names map directly to column names. If a field name is a Rust keyword like `pub r#type: String`, the macro strips the `r#` prefix and maps it to `"type"`.
 
 2. **Zero-cost static column and table constants**: Generates associated column constants of the same name (`User::id` of type `Column<i32, ColumnMeta>`) along with a static table constant `pub const User: Table<User>` for whole-table references like `RowToJson(User)`. These constants hold only compile-time string slices and phantom markers, occupying zero runtime memory.
 
@@ -716,14 +716,14 @@ client
 
 * By default, builders are in `NoReturn` and expose only `.execute()`, returning the affected row count `Result<u64>`.
 
-* Calling `.returning(...)` transitions the builder to `Returning`. `.execute()` disappears and is replaced by two row-extraction methods:
+* Calling `.returning(...)` transitions the builder to `Returning`. `.execute()` disappears and is replaced by row-extraction methods:
 
-    1. `.execute_in::<U>()`: Extracts columns positionally into a scalar (`i32`) or a tuple (`(i32, String)`).
+    1. `.execute_in::<U>()` and `.one_in::<U>()`: Extract columns positionally into a scalar (`i32`) or a tuple (`(i32, String)`), returning all rows as `Result<Vec<U>>` or the first row as `Result<Option<U>>`.
 
-    2. `.execute_as::<M>()`: Maps columns by field name into a struct implementing `FromRow` (including `Model`).
+    2. `.execute_as::<M>()` and `.one_as::<M>()`: Map columns by field name into a struct implementing `FromRow` (including `Model`), returning `Result<Vec<M>>` or `Result<Option<M>>`.
 
 ```rust
-// 1. Delete and positionally extract deleted IDs
+// 1. Delete and positionally extract all deleted IDs
 let deleted_ids = client
     .delete::<User>()
     .filter(User::is_active.eq(false))
@@ -731,30 +731,32 @@ let deleted_ids = client
     .execute_in::<i32>()
     .await?;
 
-// 2. Update and map the modified rows back into `User` structs
-let updated_users = client
+// 2. Update a single row and map it back into `Option<User>`
+let updated_user = client
     .update::<User>()
     .set(User::balance.set(0.0))
-    .filter(User::balance.lt(0.0))
+    .filter(User::id.eq(1))
     .returning((User::id, User::name, User::bio, User::balance, User::is_active))
-    .execute_as::<User>()
+    .one_as::<User>()
     .await?;
 ```
 
 ### 4.5 Querying Data (`SELECT`) & Clause Mutation Semantics
 
-`client.select::<T>()` provides three terminal extraction methods:
+`client.select::<T>()` provides two families of terminal extraction methods:
 
-* `.load()`: Maps rows directly into the primary table model `Vec<T>` without type annotations.
+* **Multi-row extraction (`Result<Vec<...>>`)**:
+    * `.load()`: Maps rows directly into the primary table model `Vec<T>`.
+    * `.load_as::<U>()`: Maps rows into any `FromRow` view struct, or into a tuple of joined models such as `(User, Option<Order>)`.
+    * `.load_in::<U>()`: Extracts projected columns positionally into a scalar or a tuple of up to 32 elements (e.g., `(i32, String, Option<f64>)`).
 
-* `.load_as::<U>()`: Maps rows into any `FromRow` view struct, or into a tuple of joined models such as `(User, Option<Order>)`.
+* **Single-row extraction (`Result<Option<...>>`)**:
+    * `.one()`, `.one_as::<U>()`, and `.one_in::<U>()`: Counterparts to the `load*` methods that decode only the first row from the result cursor without allocating a `Vec`. They return `Ok(None)` when zero rows match and `Ok(Some(...))` when one or more rows match.
 
-* `.load_in::<U>()`: When projecting specific columns or aggregates, extracts values positionally into a scalar or a tuple of up to 32 elements (e.g., `(i32, String, Option<f64>)`).
-
-For `.load_in`, `.load_as`, `.execute_in`, and `.execute_as`, Rust's bidirectional type inference lets you specify the target type either via turbofish `::<U>` on the method call or via variable annotation `let rows: Vec<U> = ...`:
+For `load_in`, `load_as`, `one_in`, `one_as`, `execute_in`, and `execute_as`, Rust's bidirectional type inference lets you specify the target type either via turbofish `::<U>` on the method call or via variable annotation:
 
 ```rust
-// 1. load(): Returns Vec<User> directly
+// 1. load(): Returns Vec<User>
 let users = client
     .select::<User>()
     .filter(User::is_active.eq(true))
@@ -769,7 +771,14 @@ let users = client
     .load()
     .await?;
 
-// 2. load_in(): Extract a single scalar column (annotating `Vec<String>` is identical to `.load_in::<String>()`)
+// 2. one(): Returns Option<User> for a primary key lookup
+let user = client
+    .select::<User>()
+    .filter(User::id.eq(42))
+    .one()
+    .await?;
+
+// 3. load_in() / one_in(): Positional scalar or tuple extraction
 let distinct_names: Vec<String> = client
     .select::<User>()
     .distinct()
@@ -784,7 +793,7 @@ Because builders are plain structs with flat types, you can pass them across fun
 
 ### 5.1 Comparison Methods & the Boolean Algebra Tree (`&`, `|`, `!`)
 
-Every column and expression node (wrapped in `Node<T>`) exposes SQL comparison methods directly: standard comparisons (`.eq`, `.ne`, `.gt`, `.ge`, `.lt`, `.le`), null checks (`.is_null`, `.is_not_null`), range and set predicates (`.between`, `.not_between`, `.in_list`, `.not_in_list`, `.in_select`, `.not_in_select`), and pattern matching (`.like`, `.not_like`).
+Every column and expression node (wrapped in `Node<T>`) exposes SQL comparison methods directly: standard comparisons (`.eq`, `.ne`, `.gt`, `.ge`, `.lt`, `.le`), null checks (`.is_null`, `.is_not_null`), range and set predicates (`.between`, `.not_between`, `.in_list`, `.not_in_list`, `.in_select`, `.not_in_select`), and pattern matching (`.like`, `.not_like`). For subquery existence checks, `kova::dsl::func` provides `Exists(subquery)` and `NotExists(subquery)`.
 
 The right-hand operand is dispatched through Kova's internal `Open` (any encodable Rust value) and `Close` (AST node) dual-track mechanism: pass a literal or variable (`Order::amount.gt(100.0)`) or another column or function expression (`Order::amount.between(0.0, User::balance)`).
 
@@ -801,17 +810,17 @@ let cond = User::is_active.eq(true)
 
 2. **Safe fallback for empty `in_list`**: If the iterator passed to `User::id.in_list(ids)` is empty at runtime, emitting `IN ()` would trigger a SQL syntax error. Kova renders an empty `InList` as `false` and an empty `NotInList` as `true`.
 
-### 5.2 Chained Arithmetic (`.add` / `.sub` / `.mul` / `.div`)
+### 5.2 Chained Arithmetic (`.add` / `.sub` / `.mul` / .div` / `.rem`)
 
-Any column or expression whose output satisfies `CanMath<X>` can call `.add(v)`, `.sub(v)`, `.mul(v)`, and `.div(v)`. The resulting `Math` node preserves the left-hand operand's output type `T::Output`, allowing arbitrary chaining followed by comparisons, ordering, grouping, or `.alias(...)`:
+Any column or expression whose output satisfies `CanMath<X>` can call `.add(v)`, `.sub(v)`, `.mul(v)`, `.div(v)`, and `.rem(v)`. The resulting `Math` node preserves the left-hand operand's output type `T::Output`, allowing arbitrary chaining followed by comparisons, ordering, grouping, or `.alias(...)`:
 
 ```rust
 let rows = client
     .select::<User>()
     .inner_join::<Order>(Order::user_id.eq(User::id))
     .columns((
-        User::id,
-        // Renders: ((("user"."balance" - "order"."amount") + $1) * $2) as "balance"
+        User::id.rem(10),
+        // Renders: ((("user"."balance" - "order"."amount") + $2) * $3) as "balance"
         User::balance.sub(Order::amount).add(10.0).mul(0.95).alias(User::balance),
     ))
     .filter(User::balance.sub(Order::amount).ge(0.0))
@@ -829,16 +838,16 @@ Nullable columns participate in arithmetic, aggregation, and string operations i
 **2. One-way null boundary and reference borrowing**
 A nullable `Column<Option<T>>` accepts `Option<T>`, `&Option<T>`, `Option<&T>`, and unwrapped values `T`, `&T`, `&&T`, or `Box<T>`, so `User::bio.eq("developer")` requires no `Some(String::from(...))` wrapper.
 
-A non-nullable `Column<T>` accepts references (`&T`, `&&T`), `Box<T>`, and borrowed slices (`&str` and `char` for `String`; `&[u8]` and `&[u8; N]` for `Vec<u8>`; `&[&str]` for `Vec<String>`) via `Cow::Borrowed` without heap allocation. Passing an `Option<T>` or a nullable column to a non-nullable column (such as `User::name.eq(Some("alice"))` or `Order::amount.add(Order::discount)`) is rejected at compile time.
+A non-nullable `Column<T>` accepts references (`&T`, `&&T`), `Box<T>`, and borrowed slices (`&str` and `char` for `String`; `&[u8]` and `&[u8; N]` for `Vec<u8>`; `&[&str]` for `Vec<String>`) via `Cow::Borrowed` without heap allocation. Passing an `Option<T>` or a nullable column to a non-nullable column (such as `User::name.eq(Some("alice"))` or `Order::amount.add(Order::discount)`) is rejected at compile time; wrap the nullable expression in `Coalesce(Order::discount, 0.0)` to unwrap `Option<T>` to `T` first.
 
 **3. Lossless numeric widening**
 Smaller integers widen into larger integers or higher-precision floats: `i8`, `i16`, `u8`, and `u16` can be passed to `Column<i32>`, `Column<i64>`, or `Column<f64>`; `i32` and `u32` can be passed to `Column<i64>` or `Column<f64>`; and `f32` can be passed to `Column<f64>`.
 
 Conversions that can truncate or overflow are rejected at compile time:
 
-* **Narrowing**: `i64` → `Column<i32>` and `f64` → `Column<f32>` are rejected;
-* **Same-width unsigned-to-signed**: `u32` → `Column<i32>` and `u64` → `Column<i64>` are rejected to prevent sign-bit overflow;
-* **Lossy integer-to-float**: `i64` → `Column<f64>` and `i32` → `Column<f32>` are rejected because IEEE 754 `f64` has 53 bits of significand precision (`f32` has 24) and cannot represent all 64-bit or 32-bit integers exactly.
+* **Narrowing**: `i64` -> `Column<i32>` and `f64` -> `Column<f32>` are rejected;
+* **Same-width unsigned-to-signed**: `u32` -> `Column<i32>` and `u64` -> `Column<i64>` are rejected to prevent sign-bit overflow;
+* **Lossy integer-to-float**: `i64` -> `Column<f64>` and `i32` -> `Column<f32>` are rejected because IEEE 754 `f64` has 53 bits of significand precision (`f32` has 24) and cannot represent all 64-bit or 32-bit integers exactly.
 
 > **Opt-in narrow decoding (`narrow-cast` feature)**
 > PostgreSQL and SQLite transmit signed `i16`, `i32`, `i64`, and `f64` on the wire. By default, Kova provides lossless upward `Encode` for `i8`, `u8`, `i16`, `u16`, `u32`, and `f32`, without exposing `Decode` into those narrow types or `u64`/`usize`/`isize` (`i16` and `f32` are decode-enabled by default on PostgreSQL, and require `narrow-cast` on SQLite).
@@ -936,9 +945,10 @@ The `Select` builder uses a dispatch type parameter `D` to strictly separate top
 
 ```rust
 use kova::query::Select;
-use kova::dsl::func::{Count, Wildcard};
+use kova::dsl::func::{Count, Exists, NotExists, Wildcard};
 
-// 1. WHERE IN / NOT IN subquery (uses `render_bare` internally to avoid redundant double parentheses)
+// 1. WHERE IN / NOT IN and EXISTS / NOT EXISTS subqueries
+// Subquery operators use `render_bare` internally to avoid redundant double parentheses.
 let active_buyers = client
     .select::<User>()
     .filter(
@@ -946,6 +956,12 @@ let active_buyers = client
             Select::from::<Order>()
                 .columns(Order::user_id)
                 .filter(Order::amount.gt(1000.0)),
+        ) & Exists(
+            Select::from::<Order>()
+                .filter(Order::user_id.eq(User::id) & Order::is_active.eq(true)),
+        ) & NotExists(
+            Select::from::<Comment>()
+                .filter(Comment::user_id.eq(User::id)),
         )
     )
     .load()
@@ -988,21 +1004,26 @@ Every SQL function constructor in `kova::dsl::func` is a typed algebraic node th
 
 ### 7.1 Standard Scalar Functions & Capability Transitions
 
-Scalar functions transform both values and capabilities as you nest them. `Lower(expr)` and `Upper(expr)` demand `CanString<X>` and yield `Static<String>`, keeping string operators active. `Abs(expr)` demands `CanMath<X>` and preserves the exact numeric type `expr::Output`.
+Scalar functions transform both values and capabilities as you nest them:
 
-`Length(expr)` goes a step further: it takes a `CanString<X>` expression and **transitions the output type to `Static<i64>`**. Wrap a string column in `Length(...)` and `.like()` vanishes from the node, while integer arithmetic like `.add(10_i64)` unlocks automatically:
+* `Lower(expr)`, `Upper(expr)`, and `Trim(expr)` require `CanString<X>` and output `Static<String>`, keeping string operators active.
+* `Abs(expr)` requires `CanMath<X>` and preserves the numeric type `expr::Output`.
+* `Length(expr)` takes a `CanString<X>` expression and transitions the output type to `Static<i64>`. Wrapping a string column in `Length(...)` removes `.like()` from the node and unlocks integer arithmetic like `.add(10_i64)`.
+* `Coalesce(expr, fallback)` takes a nullable expression (`Static<Option<T>>` or `Dynamic`) and a non-nullable fallback operand, transitioning the output type from `Static<Option<T>>` to `Static<T>`. The unwrapped node retains all domain capabilities of `T` (`CanMath`, `CanString`, `CanPgJsonb`, `CanPgArray`, `CanSqliteJson`) and can be passed directly into operations on non-nullable `Column<T>` columns. Passing an already non-nullable column as the first argument or a nullable expression as the fallback is rejected at compile time.
 
 ```rust
-use kova::dsl::func::{Abs, Length, Lower, Upper};
+use kova::dsl::func::{Abs, Coalesce, Length, Lower, Trim, Upper};
 
 let rows = client
     .select::<User>()
+    .inner_join::<Order>(Order::user_id.eq(User::id))
     .columns((
-        Lower(Upper(User::name)),       // Upper outputs String, feeding directly into Lower
-        Length(User::name).add(10_i64), // Length outputs i64, unlocking .add()
+        Lower(Trim(User::name)),                               // Trim -> Lower preserves String capabilities
+        Length(Trim(Coalesce(User::bio, "N/A"))).add(10_i64),  // Coalesce unwraps Option<String> -> String -> i64
+        Order::amount.sub(Coalesce(Order::discount, 0.0_f64)), // Coalesce unwraps Option<f64> -> f64 for non-null math
     ))
     .filter(Length(Lower(User::name)).gt(5_i64))
-    .load_in::<(String, i64)>()
+    .load_in::<(String, i64, f64)>()
     .await?;
 ```
 
@@ -1160,10 +1181,10 @@ PostgreSQL JSONB operations are guarded by the `CanPgJsonb<X>` trait; plain `Col
 **2. Path Navigation & Predicates (State Transitions and Operator Precedence)**
 On any node satisfying `CanPgJsonb<X>` (such as `Product::specs`), navigation methods are typed according to what they return:
 
-* **JSONB-preserving chains (`JsonbChain` → `Dynamic` with `CanPgJsonb`)**: `.json_path(key)` (`->`), `.json_path_array(keys)` (`#>`), `.json_concat(val)` (`||`), `.json_delete(key)` (`-`), and `.json_delete_path(keys)` (`#-`) all return a JSONB node that can be chained further.
+* **JSONB-preserving chains (`JsonbChain` -> `Dynamic` with `CanPgJsonb`)**: `.json_path(key)` (`->`), `.json_path_array(keys)` (`#>`), `.json_concat(val)` (`||`), `.json_delete(key)` (`-`), and `.json_delete_path(keys)` (`#-`) all return a JSONB node that can be chained further.
   *Precedence protection*: In PostgreSQL's grammar, deletion `-` binds tighter than path extraction `->`. Left unparenthesized, `specs -> 'hardware' - 'serial_no'` is parsed as `specs -> ('hardware' - 'serial_no')`. Kova's renderer inspects the left operand: a plain column renders as `"specs" - $1`, whereas a composite `->` base is automatically parenthesized as `("specs" -> $1) - $2`.
 
-* **Text-extracting terminators (`JsonbText` → `Static<String>`)**: `.json_path_text(key)` (`->>`) and `.json_path_text_array(keys)` (`#>>`) transition the node's output to `Static<String>`. String methods like `.like()`, `.ilike()`, and `.matches()` unlock immediately, while all JSONB methods are stripped, statically preventing invalid SQL like `specs ->> 'a' -> 'b'`.
+* **Text-extracting terminators (`JsonbText` -> `Static<String>`)**: `.json_path_text(key)` (`->>`) and `.json_path_text_array(keys)` (`#>>`) transition the node's output to `Static<String>`. String methods like `.like()`, `.ilike()`, and `.matches()` unlock immediately, while all JSONB methods are stripped, statically preventing invalid SQL like `specs ->> 'a' -> 'b'`.
 
 * **Boolean filter predicates**: Structural containment via `.json_contains(val)` (`@>`) and `.json_contained_by(val)` (`<@`); key existence via `.json_has_key(k)` (`?`), `.json_has_any_keys(ks)` (`?|`, rendering the RHS as `array[$1, $2]`), and `.json_has_all_keys(ks)` (`?&`); plus SQL/JSON Path predicates `.json_path_exists(path)` (`@?`) and `.json_path_predicate(path)` (`@@`).
 
@@ -1406,7 +1427,7 @@ let rows = client
 
 When executing DDL (`CREATE TABLE` / `CREATE INDEX`), administrative commands (`VACUUM` / `PRAGMA`), or custom native queries, call `client.statement(sql)` (or `tx.statement(sql)`).
 
-`Statement` plugs directly into Kova's `IntoArg<Bind<'a, DB, X>, M>` parameter binding pipeline and row decoder: bind a single value or a heterogeneous tuple of up to 32 elements via `.bind(...)` (with full support for `Codec<X>` custom types and zero-copy slices), and finish with `.execute()`, `.load_as::<M>()`, or `.load_in::<U>()`:
+`Statement` plugs directly into Kova's `IntoArg<Bind<'a, DB, X>, M>` parameter binding pipeline and row decoder: bind a single value or a heterogeneous tuple of up to 32 elements via `.bind(...)` (with full support for `Codec<X>` custom types and zero-copy slices), and finish with `.execute()`, `.load_as::<M>()`, `.load_in::<U>()`, `.one_as::<M>()`, or `.one_in::<U>()`:
 
 ```rust
 // 1. Execute DDL
@@ -1415,12 +1436,12 @@ client
     .execute()
     .await?;
 
-// 2. Bind a heterogeneous tuple and extract results positionally (checked against Encode and DecodeColumn at compile time)
+// 2. Bind a heterogeneous tuple and extract a single row positionally
 let raw_bytes: [u8; 4] = [0xCA, 0xFE, 0xBA, 0xBE];
-let rows = client
+let row = client
     .statement("SELECT $1::int2, $2::int4, $3::bytea")
     .bind((12_i8, 1000_u16, &raw_bytes))
-    .load_in::<(i16, i32, [u8; 4])>()
+    .one_in::<(i16, i32, [u8; 4])>()
     .await?;
 ```
 

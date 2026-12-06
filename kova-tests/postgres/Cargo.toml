@@ -6,7 +6,7 @@ publish = false
 
 [dependencies]
 kova = { path = "../../kova", default-features = false, features = ["postgres"] }
-models = { path = "../models", default-features = false, features = ["postgres"] }
+models = { path = "../models", default-features = false }
 
 uuid = { version = "1", features = ["v4"] }
 

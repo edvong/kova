@@ -19,11 +19,12 @@ pub(crate) mod table;
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, AbsMarker, Aggregate, AggregateBuild, AggregateMarker, Avg, AvgMarker, Count,
-        CountMarker, FrameBound, FrameType, Function, Length, LengthMarker, Lower, LowerMarker,
-        Max, MaxMarker, Min, MinMarker, Quantifier, Scalar, ScalarBuild, ScalarMarker, SetDistinct,
-        SetFilter, SetOrderBy, SetWindow, StandardFunction, Sum, SumMarker, Upper, UpperMarker,
-        Wildcard, Window, PartitionBy, IntoPartitionBy,
+        Abs, AbsMarker, Aggregate, AggregateBuild, AggregateMarker, Avg, AvgMarker, Coalesce,
+        CoalesceOutput, Concat, ConcatItem, Count, CountMarker, FrameBound, FrameType, Function,
+        IntoPartitionBy, Length, LengthMarker, Lower, LowerMarker, Max, MaxMarker, Min, MinMarker,
+        PartitionBy, Quantifier, Scalar, ScalarBuild, ScalarMarker, SetDistinct, SetFilter,
+        SetOrderBy, SetWindow, StandardFunction, Sum, SumMarker, Trim, TrimMarker, Upper,
+        UpperMarker, Wildcard, Window,
     };
 }
 

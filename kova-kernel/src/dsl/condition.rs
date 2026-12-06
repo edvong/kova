@@ -1,4 +1,8 @@
-use crate::dsl::{ArgAst, Direction, EraseX, IntoArg, IntoOrdering, Operator, Ordering};
+use crate::dsl::statement::IntoSelectStatement;
+use crate::dsl::{
+    ArgAst, Direction, EraseX, IntoArg, IntoOrdering, Operand, Operator, Ordering,
+    StandardOperator,
+};
 use crate::types::Database;
 use std::marker::PhantomData;
 use std::ops::{BitAnd, BitOr, Not};
@@ -28,6 +32,24 @@ impl<'a, DB: Database, X> Condition<'a, DB, X> {
     #[inline(always)]
     pub fn desc(self) -> Ordering<'a, DB, X> {
         self.into_ordering().direction(Direction::Desc)
+    }
+
+    #[inline(always)]
+    pub fn exists<V>(v: V) -> Self
+        where
+            V: IntoSelectStatement<'a, DB, X> {
+        Self::from(Operator::from(StandardOperator::Exists(
+            Operand::from_select(v.into_select_statement()),
+        )))
+    }
+
+    #[inline(always)]
+    pub fn not_exists<V>(v: V) -> Self
+        where
+            V: IntoSelectStatement<'a, DB, X> {
+        Self::from(Operator::from(StandardOperator::NotExists(
+            Operand::from_select(v.into_select_statement()),
+        )))
     }
 }
 

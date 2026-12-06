@@ -34,7 +34,7 @@ pub(crate) fn fetch_rows<'a, E, I, D, U, F>(executor: &Executor<E>, payload: I, 
         D: Into<StatementPayload<'a, Sqlite>>,
         F: FnMut(Row<'_>) -> Result<U> {
     executor.with_conn_sync(|native| {
-        let mut result = Vec::with_capacity(32);
+        let mut result = Vec::new();
 
         for data in payload {
             let raw_data = data.into();
@@ -54,5 +54,32 @@ pub(crate) fn fetch_rows<'a, E, I, D, U, F>(executor: &Executor<E>, payload: I, 
         }
 
         Ok(result)
+    })
+}
+
+pub(crate) fn fetch_one<'a, E, I, D, U, F>(executor: &Executor<E>, payload: I, mut f: F) -> Result<Option<U>>
+    where
+        E: SqliteExecutor,
+        I: IntoIterator<Item = D>,
+        D: Into<StatementPayload<'a, Sqlite>>,
+        F: FnMut(Row<'_>) -> Result<U> {
+    executor.with_conn_sync(|native| {
+        for data in payload {
+            let raw_data = data.into();
+            executor.inner().inspect(raw_data.sql.as_ref(), &raw_data.params);
+
+            let mut stmt = native
+                .prepare_cached(raw_data.sql.as_ref())
+                .map_err(Error::database)?;
+            let mut rows = stmt
+                .query(rusqlite::params_from_iter(raw_data.params))
+                .map_err(Error::database)?;
+
+            if let Some(raw_row) = rows.next().map_err(Error::database)? {
+                return Ok(Some(f(Row::new(raw_row))?));
+            }
+        }
+
+        Ok(None)
     })
 }

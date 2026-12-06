@@ -14,6 +14,7 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -44,6 +45,7 @@ error[E0277]: `kova_postgres::dsl::function::window::parameterless::InnerWindowF
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_postgres::dsl::function::window::parameterless::InnerWindowFunction<'_, kova_postgres::dsl::function::window::parameterless::RowNumberMarker, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -189,6 +191,7 @@ error[E0277]: `kova_postgres::dsl::function::json::jsonb_build_object::InnerJson
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_postgres::dsl::function::json::jsonb_build_object::InnerJsonbBuildObject<(Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -219,6 +222,7 @@ error[E0277]: `kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel:
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel::dsl::column::Column<HashMap<String, String>>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_postgres::dsl::jsonb_chain::InnerJsonbChain<'_, kova_kernel::dsl::column::Column<HashMap<String, String>>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -341,6 +345,7 @@ error[E0277]: `kova_kernel::dsl::math::Math<'_, Engine, Static<i32>, AppCodec>` 
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_kernel::dsl::math::Math<'_, Engine, Static<i32>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_kernel::dsl::math::Math<'_, Engine, Static<i32>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -376,6 +381,7 @@ error[E0277]: `kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, AppCodec>` can
              kova_kernel::dsl::function::scalar::LengthMarker
              kova_kernel::dsl::function::scalar::LowerMarker
              kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
              kova_kernel::dsl::function::scalar::UpperMarker
    = note: required for `Node<kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
    = note: required for `Node<kova_postgres::dsl::jsonb_text::InnerJsonbText<'_, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`

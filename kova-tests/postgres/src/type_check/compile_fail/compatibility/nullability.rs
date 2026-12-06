@@ -1,3 +1,4 @@
+use kova::dsl::func::Coalesce;
 use kova::Options;
 use models::type_check::order::Order;
 use models::type_check::user::User;
@@ -30,4 +31,16 @@ fn main() {
     let _ = client
         .update::<Order>()
         .set(Order::amount.set(Order::discount));
+
+    // 4. Coalesce boundaries:
+    // - First argument must be nullable (Option<T>) or Dynamic; non-nullable columns are rejected
+    let _ = client.select::<User>().columns(Coalesce(User::id, 0_i32));
+    let _ = client.select::<User>().columns(Coalesce(User::name, "fallback"));
+    let _ = client.select::<Order>().columns(Coalesce(Order::amount, 0.0_f64));
+
+    // - Fallback argument must be non-nullable; Option<T> or nullable columns are rejected
+    let _ = client.select::<User>().columns(Coalesce(User::bio, Some("fallback")));
+    let _ = client.select::<User>().columns(Coalesce(User::bio, None::<String>));
+    let _ = client.select::<User>().columns(Coalesce(User::bio, User::bio));
+    let _ = client.select::<Order>().columns(Coalesce(Order::discount, Order::discount));
 }

@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{All, Any, JsonbEach};
+use kova::dsl::func::{All, Any, Exists, JsonbEach, NotExists};
 use kova::query::Select;
 use kova::types::{Cte, Relation};
 use models::type_check::user::User;
@@ -17,6 +17,9 @@ async fn check() {
     let _ = Select::from::<User>().load().await;
     let _ = Select::from::<User>().load_as::<User>().await;
     let _ = Select::from::<User>().load_in::<i32>().await;
+    let _ = Select::from::<User>().one().await;
+    let _ = Select::from::<User>().one_as::<User>().await;
+    let _ = Select::from::<User>().one_in::<i32>().await;
 
     // 2. OuterQuery (client.select) cannot be used as a subquery or aliased projection
     let _ = client.select::<User>().alias(User::id);
@@ -42,6 +45,8 @@ async fn check() {
         .select::<User>()
         .srf(JsonbEach(client.select::<User>()));
     let _ = client.insert::<User>(client.select::<User>());
+    let _ = client.select::<User>().filter(Exists(client.select::<User>()));
+    let _ = client.select::<User>().filter(NotExists(client.select::<User>()));
 }
 
 fn main() {}

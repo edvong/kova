@@ -257,13 +257,13 @@ error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i
             and $N others
     = note: required for `&str` to implement `kova_kernel::dsl::operand::IntoOperand<'_, Static<i32>, Engine, kova_kernel::dsl::operand::Open, _>`
 note: required by a bound in `Node::<T>::set`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:285:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:293:16
     |
-278 | impl<'a, T> Node<T>
+286 | impl<'a, T> Node<T>
 ...
-282 |     pub fn set<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
+290 |     pub fn set<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
 ...
-285 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
+293 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::set`
 
 error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<String>>` as an operand where `Static<i32>` is expected (under codec `_`)
@@ -283,11 +283,11 @@ error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<String>>` as an 
               `kova::dsl::func::Any<kova::query::Select<'a, M, kova_postgres::query::select::InnerQuery, S, X>>` implements `kova_kernel::dsl::operand::IntoOperand<'a, Target, Engine, (kova_kernel::dsl::operand::Close, kova_kernel::dsl::operand::Close), X>`
               `kova::query::Select<'a, T, kova_postgres::query::select::InnerQuery, S, X>` implements `kova_kernel::dsl::operand::IntoOperand<'a, Target, Engine, kova_kernel::dsl::operand::Close, X>`
 note: required by a bound in `Node::<T>::set`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:285:16
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/node.rs:293:16
     |
-278 | impl<'a, T> Node<T>
+286 | impl<'a, T> Node<T>
 ...
-282 |     pub fn set<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
+290 |     pub fn set<V, K, U, X>(self, v: V) -> Assignment<'a, Postgres, X>
 ...
-285 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
+293 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::set`

@@ -24,5 +24,11 @@ fn compile_check_sqlite_delete() -> crate::Result<()> {
         .returning((User::id, User::name))
         .execute_as::<User>()?;
 
+    let _one_del: Option<User> = client
+        .delete::<User>()
+        .filter(User::id.eq(1))
+        .returning((User::id, User::name))
+        .one_as::<User>()?;
+
     Ok(())
 }

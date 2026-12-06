@@ -20,9 +20,9 @@ pub(crate) use {
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, Avg, Bm25, Count, GroupConcat, Highlight, Json, JsonEach, JsonExtract,
-        JsonGroupArray, JsonObject, JsonTree, JsonbExtract, JsonbGroupArray, JsonbObject, Length,
-        Lower, Math, Max, Min, Snippet, Sum, Upper,
+        Abs, Avg, Bm25, Coalesce, Concat, Count, Exists, GroupConcat, Highlight, Json, JsonEach,
+        JsonExtract, JsonGroupArray, JsonObject, JsonTree, JsonbExtract, JsonbGroupArray,
+        JsonbObject, Length, Lower, Math, Max, Min, NotExists, Snippet, Sum, Trim, Upper,
     };
 
     pub(crate) use crate::dsl::function::{IntoSrfFunction, JsonSrfArgs, ExtSrfFunction};

@@ -14,6 +14,7 @@ pub enum MathOperator {
     Sub,
     Mul,
     Div,
+    Rem,
 }
 
 pub(crate) enum OperandNode<'a, DB: Database> {

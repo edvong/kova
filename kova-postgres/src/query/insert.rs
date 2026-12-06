@@ -1,4 +1,4 @@
-use crate::query::exec::{execute_affected, fetch_rows};
+use crate::query::exec::{execute_affected, fetch_one, fetch_rows};
 use crate::types::{PgExecutor, Postgres};
 use kova_kernel::Result;
 use kova_kernel::database::Executor;
@@ -111,5 +111,17 @@ impl<'c, 'a, T, E, C: CanExecute, X> Insert<'c, 'a, T, E, Returning, C, X>
         where
             U: DecodeColumn<Postgres, X> {
         fetch_rows(self.executor, self.statement.build()?, |row| U::extract(&row)).await
+    }
+
+    pub async fn one_as<U>(self) -> Result<Option<U>>
+        where
+            U: FromRow<Postgres, X> {
+        fetch_one(self.executor, self.statement.build()?, |row| U::from_row(&row)).await
+    }
+
+    pub async fn one_in<U>(self) -> Result<Option<U>>
+        where
+            U: DecodeColumn<Postgres, X> {
+        fetch_one(self.executor, self.statement.build()?, |row| U::extract(&row)).await
     }
 }

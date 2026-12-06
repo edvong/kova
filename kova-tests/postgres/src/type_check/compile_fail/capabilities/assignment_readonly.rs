@@ -1,6 +1,6 @@
 use kova::Options;
 use kova::dsl::Column;
-use kova::dsl::func::{Count, Lower, RowNumber, Unnest, Wildcard};
+use kova::dsl::func::{Coalesce, Count, Lower, RowNumber, Trim, Unnest, Wildcard};
 use kova::types::IdentifierMeta;
 use models::type_check::event_log::EventLog;
 use models::type_check::post_view::PostView;
@@ -26,6 +26,8 @@ fn main() {
     let _ = client.update::<User>().set(User::id.add(1).set(10));
     let _ = client.update::<User>().set(Count(Wildcard).set(1_i64));
     let _ = client.update::<User>().set(RowNumber().set(1_i64));
+    let _ = client.update::<User>().set(Trim(User::name).set("alice"));
+    let _ = client.update::<User>().set(Coalesce(User::bio, "default").set("alice"));
 
     // 4. JSONB chain (->) and JSONB text (->>) expressions are read-only
     let _ = client

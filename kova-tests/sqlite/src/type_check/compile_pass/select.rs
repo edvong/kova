@@ -1,10 +1,12 @@
 use crate::Result;
-use models::type_check::order::Order;
-use models::type_check::user::User;
 use kova::Options;
 use kova::dsl::func::{
-    Abs, Avg, Count, GroupConcat, Length, Lower, Max, Min, Sum, Upper, Wildcard,
+    Abs, Avg, Coalesce, Concat, Count, Exists, GroupConcat, Length, Lower, Max, Min, NotExists, Sum,
+    Trim, Upper, Wildcard
 };
+use kova::query::Select;
+use models::type_check::order::Order;
+use models::type_check::user::User;
 
 /// Stress Test 1: Select Statements, Nested Functions & Aggregate Modifiers
 fn compile_check_sqlite_select() {
@@ -37,6 +39,8 @@ fn compile_check_sqlite_select() {
                 .order_by(User::id.desc())
                 .filter(User::is_active.eq(true))
                 .alias(User::name),
+            Concat((User::name, " - ", User::bio, "!", Lower(User::name))).alias(User::name),
+            Length(Concat((User::name, " ", Trim(User::bio)))),
         ))
         // 2. JOIN boundaries: Column-to-Column and Column-to-Value
         .inner_join::<Order>(Order::user_id.eq(User::id))
@@ -50,7 +54,9 @@ fn compile_check_sqlite_select() {
                     & Order::id.not_in_list([4, 5, 6]))
                 | (Order::amount.ge(0.0_f64)
                     | Order::amount.le(f64::MAX)
-                    | Order::raw_data.eq(&b"zero_copy_bytes"[..])),
+                    | Order::raw_data.eq(&b"zero_copy_bytes"[..]))
+                | Exists(Select::from::<Order>().filter(Order::user_id.eq(User::id)))
+                | NotExists(Select::from::<Order>().filter(Order::is_active.eq(false)))
         )
         // 4. Group By Boundaries: columns and scalar functions
         .group_by(User::id)
@@ -86,19 +92,28 @@ fn compile_check_sqlite_math_and_compatible() -> Result<()> {
         .select::<User>()
         .inner_join::<Order>(Order::user_id.eq(User::id))
         .columns((
-            // Chained arithmetic (add/sub/mul/div) preserving output type Static<f64>
+            // Chained arithmetic (add/sub/mul/div/rem) preserving output type Static<f64>
             User::balance
                 .add(Order::amount)
                 .sub(10.0)
                 .mul(float_32)
                 .div(2_i16)
+                .rem(5_i16)
                 .alias(User::balance),
-            // Integer arithmetic with implicit widening (i8 -> i32)
-            User::id.add(small_i8).mul(2).alias(User::id),
+            // Integer arithmetic with implicit widening (i8 -> i32) and modulo
+            User::id.add(small_i8).mul(2).rem(3_i8).alias(User::id),
+            // Coalesce unwraps Static<Option<f64>> -> Static<f64>, allowing direct math with non-null Order::amount
+            Order::amount.sub(Coalesce(Order::discount, 0.0_f64)),
+            // Coalesce unwraps Static<Option<String>> -> Static<String>, feeding into Trim -> Length
+            Length(Trim(Coalesce(User::bio, "N/A"))),
         ))
         .filter(
+            // Non-nullable User::name accepts unwrapped Coalesce(User::bio, "default")
+            User::name.eq(Coalesce(User::bio, "default"))
+                & Order::amount.gt(Coalesce(Order::discount, 0_i16))
+                & Trim(User::name).like("alice%")
             // 1. Numeric widening: i8, &i8, u16, f32 into i32 / f64 columns
-            User::id.gt(small_i8)
+                & User::id.gt(small_i8)
                 & User::id.le(&small_i8)
                 & User::balance.ge(small_u16)
                 & User::balance.lt(&float_32)
@@ -138,6 +153,11 @@ fn compile_check_sqlite_load_endpoints() -> Result<()> {
 
     let _complex_rows =
         client.select::<User>().load_in::<(i64, String, Option<f64>, bool, Vec<u8>, [u8; 8])>()?;
+
+    let _one_user: Option<User> = client.select::<User>().one()?;
+    let _one_joined: Option<(User, Order)> = client.select::<User>().one_as::<(User, Order)>()?;
+    let _one_scalar: Option<i32> = client.select::<User>().one_in::<i32>()?;
+    let _one_tuple: Option<(i64, String)> = client.select::<User>().one_in::<(i64, String)>()?;
 
     Ok(())
 }
