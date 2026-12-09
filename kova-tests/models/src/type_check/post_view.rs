@@ -1,7 +1,6 @@
 use kova::Error;
-use kova::codec::Decode;
 use kova::dsl::Column;
-use kova::types::{Database, Engine, FromRow, IdentifierMeta, Row};
+use kova::types::{Database, Decode, FromRow, IdentifierMeta, Row};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -19,7 +18,8 @@ pub struct CommentDto {
 
 #[allow(non_upper_case_globals)]
 impl CommentDto {
-    pub const commenter: Column<Author, IdentifierMeta> = Column::identifier("comment_dto", "commenter");
+    pub const commenter: Column<Author, IdentifierMeta> =
+        Column::identifier("comment_dto", "commenter");
 }
 
 pub struct PostView {
@@ -30,21 +30,22 @@ pub struct PostView {
     pub comments: Vec<CommentDto>,
 }
 
-impl<X> FromRow<Engine, X> for PostView
+impl<DB, X> FromRow<DB, X> for PostView
     where
-        i32: Decode<X>,
-        String: Decode<X>,
-        Author: Decode<X>,
-        Vec<CommentDto>: Decode<X> {
-    const COLUMN_COUNT: usize = 0;
+        DB: Database,
+        DB: Decode<i32, X>,
+        DB: Decode<String, X>,
+        DB: Decode<Author, X>,
+        DB: Decode<Vec<CommentDto>, X> {
+    const COLUMN_COUNT: usize = 5;
 
-    fn from_row_at(row: &<Engine as Database>::Row<'_>, idx: &mut usize) -> Result<Self, Error> {
+    fn from_row_at(row: &<DB as Database>::Row<'_>, idx: &mut usize) -> Result<Self, Error> {
         Ok(Self {
-            id: row.get_column::<_, X>(idx, "id")?,
-            title: row.get_column::<_, X>(idx, "title")?,
-            content: row.get_column::<_, X>(idx, "content")?,
-            author: row.get_column::<_, X>(idx, "author")?,
-            comments: row.get_column::<_, X>(idx, "comments")?,
+            id: Row::<'_, DB>::get_column::<i32, X>(row, idx, "id")?,
+            title: Row::<'_, DB>::get_column::<String, X>(row, idx, "title")?,
+            content: Row::<'_, DB>::get_column::<String, X>(row, idx, "content")?,
+            author: Row::<'_, DB>::get_column::<Author, X>(row, idx, "author")?,
+            comments: Row::<'_, DB>::get_column::<Vec<CommentDto>, X>(row, idx, "comments")?,
         })
     }
 }

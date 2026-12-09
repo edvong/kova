@@ -13,6 +13,7 @@ help: the trait `Encode<()>` is not implemented for `Uuid`
    | impl Encode<AppCodec> for Uuid {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `EncodeRef<Uuid, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
@@ -36,6 +37,7 @@ help: the trait `Encode<()>` is not implemented for `chrono::datetime::DateTime<
    | impl Encode<AppCodec> for DateTime<Utc> {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `EncodeRef<chrono::datetime::DateTime<chrono::offset::utc::Utc>, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
@@ -59,6 +61,7 @@ help: the trait `Encode<()>` is not implemented for `jiff::timestamp::Timestamp`
    | impl Encode<AppCodec> for Timestamp {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `EncodeRef<jiff::timestamp::Timestamp, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
@@ -82,6 +85,7 @@ help: the trait `Encode<()>` is not implemented for `url::Url`
    | impl Encode<AppCodec> for Url {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `EncodeRef<url::Url, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
@@ -105,6 +109,7 @@ help: the trait `Encode<()>` is not implemented for `HashMap<String, String>`
    | impl Encode<AppCodec> for HashMap<String, String> {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `EncodeRef<HashMap<String, String>, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
   --> /Users/me/Workspace/kova/kova-kernel/src/types/query.rs:7:24
@@ -128,6 +133,7 @@ help: the trait `Decode<()>` is not implemented for `Uuid`
    | impl Decode<AppCodec> for Uuid {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `kova::types::Decode<Uuid, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `FromRow<Engine, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
@@ -152,6 +158,7 @@ help: the trait `Decode<()>` is not implemented for `chrono::datetime::DateTime<
    | impl Decode<AppCodec> for DateTime<Utc> {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `kova::types::Decode<chrono::datetime::DateTime<chrono::offset::utc::Utc>, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `FromRow<Engine, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
@@ -176,6 +183,7 @@ help: the trait `Decode<()>` is not implemented for `jiff::timestamp::Timestamp`
    | impl Decode<AppCodec> for Timestamp {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `kova::types::Decode<jiff::timestamp::Timestamp, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `FromRow<Engine, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
@@ -200,6 +208,7 @@ help: the trait `Decode<()>` is not implemented for `url::Url`
    | impl Decode<AppCodec> for Url {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `kova::types::Decode<url::Url, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `FromRow<Engine, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
@@ -224,6 +233,7 @@ help: the trait `Decode<()>` is not implemented for `HashMap<String, String>`
    | impl Decode<AppCodec> for HashMap<String, String> {
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    = help: for that trait implementation, expected `AppCodec`, found `()`
+   = note: required for `Engine` to implement `kova::types::Decode<HashMap<String, String>, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `FromRow<Engine, ()>`
    = note: required for `models::type_check::event_log::EventLog` to implement `Model<Engine, ()>`
 note: required by a bound in `kova_kernel::types::query::Query::Select`
@@ -250,6 +260,7 @@ help: the trait `Decode<()>` is not implemented for `models::type_check::post_vi
     | impl Decode<ViewCodec> for Author {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `ViewCodec`, found `()`
+    = note: required for `Engine` to implement `kova::types::Decode<models::type_check::post_view::Author, ()>`
     = note: required for `models::type_check::post_view::PostView` to implement `FromRow<Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
@@ -278,6 +289,7 @@ help: the trait `Decode<()>` is not implemented for `Vec<models::type_check::pos
     | impl Decode<ViewCodec> for Vec<CommentDto> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `ViewCodec`, found `()`
+    = note: required for `Engine` to implement `kova::types::Decode<Vec<models::type_check::post_view::CommentDto>, ()>`
     = note: required for `models::type_check::post_view::PostView` to implement `FromRow<Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
@@ -306,6 +318,7 @@ help: the trait `Decode<AppCodec>` is not implemented for `models::type_check::p
     | impl Decode<ViewCodec> for Author {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `ViewCodec`, found `AppCodec`
+    = note: required for `Engine` to implement `kova::types::Decode<models::type_check::post_view::Author, AppCodec>`
     = note: required for `models::type_check::post_view::PostView` to implement `FromRow<Engine, AppCodec>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16
@@ -334,6 +347,7 @@ help: the trait `Decode<AppCodec>` is not implemented for `Vec<models::type_chec
     | impl Decode<ViewCodec> for Vec<CommentDto> {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     = help: for that trait implementation, expected `ViewCodec`, found `AppCodec`
+    = note: required for `Engine` to implement `kova::types::Decode<Vec<models::type_check::post_view::CommentDto>, AppCodec>`
     = note: required for `models::type_check::post_view::PostView` to implement `FromRow<Engine, AppCodec>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_sqlite::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-sqlite/src/query/select.rs:222:16

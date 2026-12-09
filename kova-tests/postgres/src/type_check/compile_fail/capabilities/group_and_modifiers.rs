@@ -1,7 +1,7 @@
 use kova::Options;
 use kova::dsl::func::{
-    Abs, ArrayAgg, Count, JsonbAgg, JsonbBuildObject, Lag, Lower, Ntile, RowNumber, RowToJson,
-    Sum, Wildcard, Window,
+    Abs, ArrayAgg, Case, Concat, Count, JsonbAgg, JsonbBuildObject, Lag, Lower, Ntile, RowNumber,
+    RowToJson, Sum, Wildcard, Window,
 };
 use models::type_check::order::Order;
 use models::type_check::user::User;
@@ -50,4 +50,8 @@ fn main() {
     let _ = client.select::<Order>().columns(RowNumber().order_by(Order::id.asc()));
     let _ = client.select::<Order>().columns(Lag(Order::amount).distinct());
     let _ = client.select::<Order>().columns(Ntile(4).filter(Order::is_active.eq(true)));
+    let _ = client.select::<User>().columns(Concat((User::name, "a")).over(Window()));
+    let _ = client.select::<User>().columns(
+        Case().when(User::id.eq(1)).then("a").else_("b").distinct(),
+    );
 }

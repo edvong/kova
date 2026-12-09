@@ -35,7 +35,7 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
 
         if !is_auto {
             insert_values.push(quote! {
-                out.push(::kova::codec::Encode::<X>::encode(&self.#field_ident)?);
+                out.push(<DB as ::kova::types::EncodeRef<#field_ty, X>>::encode_ref(&self.#field_ident)?);
             });
         }
     }
@@ -56,10 +56,11 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
 
         #from_row_impl
 
-        impl<X> ::kova::types::Model<::kova::types::Engine, X> for #struct_ident
+        impl<DB, X> ::kova::types::Model<DB, X> for #struct_ident
             where
-                Self: ::kova::types::FromRow<::kova::types::Engine, X>,
-                #( #encode_tys: ::kova::codec::Encode<X>, )* {
+                DB: ::kova::types::Database,
+                Self: ::kova::types::FromRow<DB, X>,
+                #( DB: ::kova::types::EncodeRef<#encode_tys, X>, )* {
             const COLUMNS_META: &'static [::kova::types::ColumnMeta] = &[
                 #(#meta_columns),*
             ];
@@ -67,9 +68,7 @@ pub(crate) fn expand(def: &StructDef) -> TokenStream {
             #[inline(always)]
             fn write_values<'a>(
                 &'a self,
-                out: &mut ::std::vec::Vec<
-                    <::kova::types::Engine as ::kova::types::Database>::Value<'a>,
-                >,
+                out: &mut ::std::vec::Vec<<DB as ::kova::types::Database>::Value<'a>>,
             ) -> ::kova::Result<()> {
                 #(#insert_values)*
                 ::kova::Result::Ok(())

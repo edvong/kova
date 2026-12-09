@@ -1,6 +1,6 @@
 use kova::Options;
 use kova::dsl::Column;
-use kova::dsl::func::{Count, GroupConcat, JsonEach, JsonObject, Lower, Wildcard};
+use kova::dsl::func::{Case, Coalesce, Concat, Count, GroupConcat, JsonEach, JsonObject, Lower, Wildcard};
 use kova::types::IdentifierMeta;
 use models::type_check::event_log::EventLog;
 use models::type_check::user::User;
@@ -32,4 +32,7 @@ fn main() {
     let _ = client
         .insert(&user)
         .on_conflict(EventLog::description.bm25());
+    let _ = client.insert(&user).on_conflict(Concat((User::name, "a")));
+    let _ = client.insert(&user).on_conflict(Coalesce(User::bio, "a"));
+    let _ = client.insert(&user).on_conflict(Case().when(User::bio.eq("a").then("b")));
 }

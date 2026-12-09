@@ -345,11 +345,11 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_postgres::query::select::InnerQuery`, found `kova_postgres::query::select::OuterQuery<'_, kova_postgres::types::conn::PgPool>`
 note: required by a bound in `Exists`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:86:12
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:91:12
     |
- 84 | pub fn Exists<'a, V, X>(v: V) -> Condition<'a, Postgres, X>
- 85 |     where
- 86 |         V: IntoSelectStatement<'a, Postgres, X> {
+ 89 | pub fn Exists<'a, V, X>(v: V) -> Condition<'a, Postgres, X>
+ 90 |     where
+ 91 |         V: IntoSelectStatement<'a, Postgres, X> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Exists`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_postgres::query::select::OuterQuery<'_, kova_postgres::types::conn::PgPool>, kova_postgres::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
@@ -369,9 +369,9 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_postgres::query::select::InnerQuery`, found `kova_postgres::query::select::OuterQuery<'_, kova_postgres::types::conn::PgPool>`
 note: required by a bound in `NotExists`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:93:12
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:98:12
     |
- 91 | pub fn NotExists<'a, V, X>(v: V) -> Condition<'a, Postgres, X>
- 92 |     where
- 93 |         V: IntoSelectStatement<'a, Postgres, X> {
+ 96 | pub fn NotExists<'a, V, X>(v: V) -> Condition<'a, Postgres, X>
+ 97 |     where
+ 98 |         V: IntoSelectStatement<'a, Postgres, X> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `NotExists`

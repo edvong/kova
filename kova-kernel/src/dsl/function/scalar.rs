@@ -187,9 +187,9 @@ impl<'a, DB: Database, X> EraseX for ConcatItem<'a, DB, X> {
 }
 
 impl<'a, DB: Database, T, X> IntoArg<ConcatItem<'a, DB, X>, ArgAst> for T
-where
-    T: AstNode<'a, DB, X>,
-    T::Output: CanString<X> {
+    where
+        T: AstNode<'a, DB, X>,
+        T::Output: CanString<X> {
     #[inline(always)]
     fn into_arg(self) -> ConcatItem<'a, DB, X> {
         ConcatItem::new(self.into_ast_operand())
@@ -197,9 +197,9 @@ where
 }
 
 impl<'a, DB: Database, T, X> IntoArg<ConcatItem<'a, DB, X>, ArgEncode> for T
-where
-    DB: Encode<'a, T, X>,
-    T: CanString<X> {
+    where
+        DB: Encode<'a, T, X>,
+        T: CanString<X> {
     #[inline(always)]
     fn into_arg(self) -> ConcatItem<'a, DB, X> {
         ConcatItem::new(Operand::from_result(DB::encode(self)))

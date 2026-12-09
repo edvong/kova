@@ -11,8 +11,8 @@ pub(crate) mod operator;
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
-        Upper, All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg,
+        Abs, Avg, Case, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum,
+        Trim, Upper, All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg,
         JsonbArrayElements, JsonbBuildObject, JsonbEach, JsonbEachText, JsonbObject,
         JsonbObjectSingle, Lag, Lead, Math, Ntile, PercentRank, Rank, RowNumber, RowToJson, Unnest,
     };

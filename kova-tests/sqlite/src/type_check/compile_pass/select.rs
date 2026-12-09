@@ -1,8 +1,8 @@
 use crate::Result;
 use kova::Options;
 use kova::dsl::func::{
-    Abs, Avg, Coalesce, Concat, Count, Exists, GroupConcat, Length, Lower, Max, Min, NotExists, Sum,
-    Trim, Upper, Wildcard
+    Abs, Avg, Coalesce, Case, Concat, Count, Exists, GroupConcat, Length, Lower, Max, Min,
+    NotExists, Sum, Trim, Upper, Wildcard
 };
 use kova::query::Select;
 use models::type_check::order::Order;
@@ -106,6 +106,25 @@ fn compile_check_sqlite_math_and_compatible() -> Result<()> {
             Order::amount.sub(Coalesce(Order::discount, 0.0_f64)),
             // Coalesce unwraps Static<Option<String>> -> Static<String>, feeding into Trim -> Length
             Length(Trim(Coalesce(User::bio, "N/A"))),
+            // Concat mixing columns, nullable columns, scalar functions, and string literals
+            Concat((User::name, " - ", User::bio, " (", Lower(User::name), ")")).alias(User::name),
+            // Case bidirectional numeric LUB widening: i8 -> i32 -> f64, unlocking .add()
+            Case()
+                .when(User::id.eq(1))
+                .then(small_i8)
+                .when(User::id.eq(2))
+                .then(User::id)
+                .else_(Order::amount)
+                .add(10.0),
+            // Case without .else_() (Then state) outputs Static<Option<String>>, unwrapped by Coalesce
+            Coalesce(
+                Case()
+                    .when(User::balance.ge(1000.0))
+                    .then("VIP")
+                    .when(User::balance.ge(100.0))
+                    .then(User::name),
+                "Guest",
+            ),
         ))
         .filter(
             // Non-nullable User::name accepts unwrapped Coalesce(User::bio, "default")
@@ -129,11 +148,26 @@ fn compile_check_sqlite_math_and_compatible() -> Result<()> {
                 // 4. Slice & fixed-array compatibility with Column<Vec<u8>>
                 & Order::raw_data.eq(raw_slice)
                 & Order::raw_data.eq(fixed_bytes)
-                & Order::raw_data.eq(&fixed_bytes),
+                & Order::raw_data.eq(&fixed_bytes)
+
+                // Case with .else_() (Else state) outputs non-nullable Static<String>, accepted by non-null User::name
+                & User::name.eq(
+                    Case()
+                        .when(User::is_active.eq(true))
+                        .then("Alice")
+                        .else_(User::name),
+                )
+                // Case where one branch is nullable (User::bio) propagates Option<String> to output, accepted by nullable User::bio
+                & User::bio.eq(
+                    Case()
+                        .when(User::is_active.eq(true))
+                        .then("Active")
+                        .else_(User::bio),
+                )
         )
         .group_by((User::id.add(1), User::balance.add(Order::amount)))
         .order_by(User::balance.sub(Order::amount).desc())
-        .load_in::<(f64, i32)>()?;
+        .load_in::<(f64, i32, f64, i64, String, f64, String)>()?;
 
     Ok(())
 }

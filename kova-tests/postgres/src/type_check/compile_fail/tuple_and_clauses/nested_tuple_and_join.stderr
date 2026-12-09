@@ -418,11 +418,11 @@ error[E0277]: cannot convert `((Node<kova_kernel::dsl::column::Column<String>>, 
               `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
             and $N others
 note: required by a bound in `Concat`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:100:12
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:105:12
     |
- 98 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
- 99 |     where
-100 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
+103 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+104 |     where
+105 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
 
 error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
@@ -447,11 +447,11 @@ error[E0277]: cannot convert `()` into SQL argument(s) of type `kova_kernel::dsl
               `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
             and $N others
 note: required by a bound in `Concat`
-   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:100:12
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:105:12
     |
- 98 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
- 99 |     where
-100 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
+103 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+104 |     where
+105 |         A: IntoArg<ConcatItem<'a, Postgres, X>, M> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
 
 error[E0277]: cannot convert `i32` into SQL argument(s) of type `kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>`
@@ -688,3 +688,166 @@ note: required by a bound in `Node::<T>::in_select`
 ...
 181 |             V: IntoSelectStatement<'a, Postgres, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::in_select`
+
+error[E0277]: incomplete `CASE` expression (currently in `Init` state)
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:63:45
+    |
+ 63 |     let _ = client.select::<User>().columns(Case());
+    |                                     ------- ^^^^^^ complete the `CASE` branch with `.when(...).then(...)` before using it as a SQL expression
+    |                                     |
+    |                                     required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::function::case::CaseComplete<Unset>` is not implemented for `Init`
+help: the following other types implement trait `kova_kernel::dsl::function::case::CaseComplete<Out>`
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:36:1
+    |
+ 36 | impl<Out: IntoNullableOutput> CaseComplete<Out> for Then {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Then`
+...
+ 40 | impl<Out> CaseComplete<Out> for Else {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Else`
+    = note: required for `kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>` to implement `kova_kernel::dsl::can::CanAlias`
+    = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>>` to implement `kova_kernel::dsl::clause::projection::IntoProjection<'_, Engine, ()>`
+    = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
+note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
+   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
+    |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
+110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
+111 |         where
+112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
+
+error[E0277]: incomplete `CASE` expression (currently in `When` state)
+   --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:66:18
+    |
+ 66 |         .columns(Case().when(User::is_active.eq(true)));
+    |          ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ complete the `CASE` branch with `.when(...).then(...)` before using it as a SQL expression
+    |          |
+    |          required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::function::case::CaseComplete<Unset>` is not implemented for `When`
+help: the following other types implement trait `kova_kernel::dsl::function::case::CaseComplete<Out>`
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:36:1
+    |
+ 36 | impl<Out: IntoNullableOutput> CaseComplete<Out> for Then {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Then`
+...
+ 40 | impl<Out> CaseComplete<Out> for Else {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Else`
+    = note: required for `kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, ()>` to implement `kova_kernel::dsl::can::CanAlias`
+    = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, ()>>` to implement `kova_kernel::dsl::clause::projection::IntoProjection<'_, Engine, ()>`
+    = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, ()>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'_, Engine, ()>, kova_kernel::dsl::arg::ArgAst>`
+note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
+   --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:112:16
+    |
+ 90 | impl<'a, T, D: Dispatch, S, X> Select<'a, T, D, S, X> where T: Model<Postgres, X> {
+...
+110 |     pub fn columns<A, M>(mut self, cols: A) -> Select<'a, T, D, Normal, X>
+111 |         where
+112 |             A: IntoArg<Projection<'a, Postgres, X>, M> {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
+
+error[E0599]: no method named `then` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:69:26
+   |
+69 |     let _ = Case::<()>().then("a");
+   |                          ^^^^
+   |
+help: there is a method `when` with a similar name
+   |
+69 -     let _ = Case::<()>().then("a");
+69 +     let _ = Case::<()>().when("a");
+   |
+
+error[E0599]: no method named `else_` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:70:26
+   |
+70 |     let _ = Case::<()>().else_("a");
+   |                          ^^^^^ method not found in `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, ()>>`
+   |
+   = note: the method was found for `Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>`
+
+error[E0599]: the method `when` exists for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, _>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:75:10
+   |
+73 |     let _ = Case()
+74 |         .when(User::is_active.eq(true))
+75 |         .when(User::id.eq(1));
+   |          ^^^^
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:18:1
+   |
+18 | pub struct When;
+   | --------------- doesn't satisfy `When: kova_kernel::dsl::function::case::CanWhen`
+   |
+   = note: the following trait bounds were not satisfied:
+           `When: kova_kernel::dsl::function::case::CanWhen`
+
+error[E0599]: no method named `else_` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, _>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:76:51
+   |
+76 |     let _ = Case().when(User::is_active.eq(true)).else_("a");
+   |                                                   ^^^^^ method not found in `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, _>>`
+   |
+   = note: the method was found for `Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>`
+
+error[E0599]: no method named `then` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Then, _>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:80:10
+   |
+77 |     let _ = Case()
+   |             ------ method `then` is available on `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, Init, _>>`
+78 |         .when(User::is_active.eq(true))
+   |          ------------------------------ method `then` is available on `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, _>>`
+79 |         .then("a")
+80 |         .then("b");
+   |          ^^^^
+   |
+help: there is a method `when` with a similar name
+   |
+80 -         .then("b");
+80 +         .when("b");
+   |
+
+error[E0599]: the method `when` exists for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:87:10
+   |
+83 |     let _ = Case()
+84 |         .when(User::is_active.eq(true))
+85 |         .then("a")
+86 |         .else_("b")
+87 |         .when(User::id.eq(1));
+   |          ^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:20:1
+   |
+20 | pub struct Else;
+   | --------------- doesn't satisfy `Else: kova_kernel::dsl::function::case::CanWhen`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Else: kova_kernel::dsl::function::case::CanWhen`
+
+error[E0599]: no method named `then` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:92:10
+   |
+88 |     let _ = Case()
+89 |         .when(User::is_active.eq(true))
+90 |         .then("a")
+91 |         .else_("b")
+92 |         .then("c");
+   |          ^^^^ method not found in `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>`
+   |
+   = note: the method was found for `Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, When, X>>`
+
+error[E0599]: no method named `else_` found for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>` in the current scope
+  --> src/type_check/compile_fail/tuple_and_clauses/nested_tuple_and_join.rs:97:10
+   |
+93 |     let _ = Case()
+94 |         .when(User::is_active.eq(true))
+95 |         .then("a")
+96 |         .else_("b")
+97 |         .else_("c");
+   |          ^^^^^ method not found in `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>`
+   |
+   = note: the method was found for `Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>`

@@ -1,3 +1,4 @@
+use kova::dsl::func::Case;
 use kova::Options;
 use models::type_check::order::Order;
 use models::type_check::post::Post;
@@ -21,4 +22,19 @@ fn main() {
     // 3. Literal and column type mismatch in UPDATE assignment
     let _ = client.update::<User>().set(User::id.set("wrong_value"));
     let _ = client.update::<User>().set(User::id.set(User::name));
+
+    // 4. Case branch type conflicts (UnifyBranch rejects incompatible branch types)
+    let _ = client.select::<User>().columns(
+        Case()
+            .when(User::is_active.eq(true))
+            .then("text")
+            .else_(123_i32),
+    );
+    let _ = client.select::<User>().columns(
+        Case()
+            .when(User::is_active.eq(true))
+            .then(User::id)
+            .when(User::id.eq(2))
+            .then(true),
+    );
 }

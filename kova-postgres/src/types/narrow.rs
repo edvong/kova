@@ -10,20 +10,21 @@ impl_platform_decode_only!(Postgres, i8, u8, u16, u32);
 impl_platform_prim_codec!(Postgres, u64, isize, usize);
 
 macro_rules! impl_narrow_int_decode {
-    ($ty:ty, $variant:ident) => {
+    ($ty:ty, $($variant:ident)|+) => {
         impl FromValue<Postgres> for $ty {
             fn from_value(value: Value<'_>) -> Result<Self> {
                 match value {
-                    Value::$variant(v) => <$ty>::try_from(v).map_err(|_| {
-                        Error::ParseError(format!(
-                            "Out of bounds converting {} to {}",
-                            stringify!($variant),
-                            stringify!($ty)
-                        ))
-                    }),
+                    $(
+                        Value::$variant(v) => <$ty>::try_from(v).map_err(|_| {
+                            Error::ParseError(format!(
+                                "Out of bounds converting {} to {}",
+                                stringify!($variant),
+                                stringify!($ty)
+                            ))
+                        }),
+                    )+
                     _ => Err(Error::TypeMismatch(format!(
-                        "Expected {} for {}",
-                        stringify!($variant),
+                        "Expected integer for {}",
                         stringify!($ty)
                     ))),
                 }
@@ -32,10 +33,10 @@ macro_rules! impl_narrow_int_decode {
     };
 }
 
-impl_narrow_int_decode!(i8, Int2);
-impl_narrow_int_decode!(u8, Int2);
-impl_narrow_int_decode!(u16, Int4);
-impl_narrow_int_decode!(u32, Int8);
+impl_narrow_int_decode!(i8, Int2 | Int4 | Int8);
+impl_narrow_int_decode!(u8, Int2 | Int4 | Int8);
+impl_narrow_int_decode!(u16, Int2 | Int4 | Int8);
+impl_narrow_int_decode!(u32, Int2 | Int4 | Int8);
 
 macro_rules! impl_checked_int64 {
     ($ty:ty) => {

@@ -1,8 +1,8 @@
 use crate::runtime::codec::AppCodec;
 use crate::runtime::runtime_client;
 use kova::dsl::func::{
-    Count, DenseRank, FrameBound, GenerateSeries, JsonbEachText, Lag, Lead, Ntile, RowNumber, Sum,
-    Unnest, Wildcard, Window,
+    Case, Coalesce, Concat, Count, DenseRank, FrameBound, GenerateSeries, JsonbEachText, Lag, Lead,
+    Length, Ntile, RowNumber, Sum, Trim, Unnest, Wildcard, Window,
 };
 use kova::query::Select;
 use models::runtime::event_log::{AuditPayload, Decimal, EventLog, TagList};
@@ -22,8 +22,20 @@ async fn pg_cte_window_and_left_join_option_model_execution() {
 
     client
         .insert(vec![
-            User { id: 0, name: "Alice".into(), bio: None, balance: 100.0, is_active: true },
-            User { id: 0, name: "Bob".into(), bio: None, balance: 200.0, is_active: true },
+            User {
+                id: 0,
+                name: "Alice".into(),
+                bio: None,
+                balance: 100.0,
+                is_active: true,
+            },
+            User {
+                id: 0,
+                name: "Bob".into(),
+                bio: None,
+                balance: 200.0,
+                is_active: true,
+            },
         ])
         .execute()
         .await
@@ -31,9 +43,30 @@ async fn pg_cte_window_and_left_join_option_model_execution() {
 
     client
         .insert(vec![
-            Order { id: 0, user_id: 1, amount: 10.0, discount: None, is_active: true, raw_data: vec![1] },
-            Order { id: 0, user_id: 1, amount: 30.0, discount: None, is_active: true, raw_data: vec![2] },
-            Order { id: 0, user_id: 1, amount: 60.0, discount: None, is_active: true, raw_data: vec![3] },
+            Order {
+                id: 0,
+                user_id: 1,
+                amount: 10.0,
+                discount: None,
+                is_active: true,
+                raw_data: vec![1],
+            },
+            Order {
+                id: 0,
+                user_id: 1,
+                amount: 30.0,
+                discount: None,
+                is_active: true,
+                raw_data: vec![2],
+            },
+            Order {
+                id: 0,
+                user_id: 1,
+                amount: 60.0,
+                discount: None,
+                is_active: true,
+                raw_data: vec![3],
+            },
         ])
         .execute()
         .await
@@ -66,7 +99,11 @@ async fn pg_cte_window_and_left_join_option_model_execution() {
                 .having(Sum(Order::amount).ge(100.0)),
         )
         .inner_join::<TopSpender>(User::id.eq(TopSpender::user_id))
-        .columns((User::name, TopSpender::total_amount, TopSpender::order_count))
+        .columns((
+            User::name,
+            TopSpender::total_amount,
+            TopSpender::order_count,
+        ))
         .load_in::<(String, f64, i64)>()
         .await
         .unwrap();
@@ -77,7 +114,11 @@ async fn pg_cte_window_and_left_join_option_model_execution() {
         .select::<Order>()
         .columns((
             Order::id,
-            RowNumber().over(Window().partition_by(Order::user_id).order_by(Order::id.asc())),
+            RowNumber().over(
+                Window()
+                    .partition_by(Order::user_id)
+                    .order_by(Order::id.asc()),
+            ),
             DenseRank().over(Window().order_by(Order::amount.desc())),
             Ntile(2).over(Window().order_by(Order::id.asc())),
             Lag(Order::amount)
@@ -116,9 +157,27 @@ async fn pg_srf_unnest_generate_series_and_jsonb_each_execution() {
 
     client
         .insert(vec![
-            User { id: 0, name: "U1".into(), bio: None, balance: 10.0, is_active: true },
-            User { id: 0, name: "U2".into(), bio: None, balance: 20.0, is_active: true },
-            User { id: 0, name: "U3".into(), bio: None, balance: 30.0, is_active: true },
+            User {
+                id: 0,
+                name: "U1".into(),
+                bio: None,
+                balance: 10.0,
+                is_active: true,
+            },
+            User {
+                id: 0,
+                name: "U2".into(),
+                bio: None,
+                balance: 20.0,
+                is_active: true,
+            },
+            User {
+                id: 0,
+                name: "U3".into(),
+                bio: None,
+                balance: 30.0,
+                is_active: true,
+            },
         ])
         .execute()
         .await
@@ -145,7 +204,9 @@ async fn pg_srf_unnest_generate_series_and_jsonb_each_execution() {
         .select::<User>()
         .srf((
             GenerateSeries(1_i32, 3_i32).step(2_i32).tag::<GsAlias>(),
-            GenerateSeries(10_i32, 20_i32).step(10_i32).tag::<GsAlias2>(),
+            GenerateSeries(10_i32, 20_i32)
+                .step(10_i32)
+                .tag::<GsAlias2>(),
         ))
         .columns((
             User::name,
@@ -183,7 +244,10 @@ async fn pg_srf_unnest_generate_series_and_jsonb_each_execution() {
                 ("k2".to_string(), "v2".to_string()),
             ]),
             cost: Decimal(0),
-            payload: AuditPayload { actor: "sys".into(), level: 1 },
+            payload: AuditPayload {
+                actor: "sys".into(),
+                level: 1,
+            },
             labels: TagList(Vec::new()),
         })
         .execute()
@@ -217,15 +281,33 @@ async fn pg_one_extraction_and_exists_not_exists_execution() {
 
     // 2. Insert RETURNING .one_in() and .one_as()
     let u1_id = client
-        .insert(User { id: 0, name: "Alice".into(), bio: None, balance: 100.0, is_active: true })
+        .insert(User {
+            id: 0,
+            name: "Alice".into(),
+            bio: None,
+            balance: 100.0,
+            is_active: true,
+        })
         .returning(User::id)
         .one_in::<i32>()
         .await
         .unwrap()
         .unwrap();
     let u2 = client
-        .insert(User { id: 0, name: "Bob".into(), bio: None, balance: 200.0, is_active: true })
-        .returning((User::id, User::name, User::bio, User::balance, User::is_active))
+        .insert(User {
+            id: 0,
+            name: "Bob".into(),
+            bio: None,
+            balance: 200.0,
+            is_active: true,
+        })
+        .returning((
+            User::id,
+            User::name,
+            User::bio,
+            User::balance,
+            User::is_active,
+        ))
         .one_as::<User>()
         .await
         .unwrap()
@@ -281,8 +363,7 @@ async fn pg_one_extraction_and_exists_not_exists_execution() {
 }
 
 #[tokio::test]
-async fn pg_rem_trim_and_coalesce_runtime_execution() {
-    use kova::dsl::func::{Coalesce, Trim};
+async fn pg_scalar_functions_and_case_when_runtime_execution() {
     let client = runtime_client().await;
 
     client
@@ -291,38 +372,86 @@ async fn pg_rem_trim_and_coalesce_runtime_execution() {
                 id: 0,
                 name: "  Alice  ".into(),
                 bio: None,
-                balance: 17.0,
+                balance: 1500.0,
                 is_active: true,
             },
             User {
                 id: 0,
                 name: "  Bob  ".into(),
                 bio: Some("  Builder  ".into()),
-                balance: 25.0,
+                balance: 300.0,
                 is_active: true,
+            },
+            User {
+                id: 0,
+                name: "  Charlie  ".into(),
+                bio: None,
+                balance: 20.0,
+                is_active: false,
             },
         ])
         .execute()
         .await
         .unwrap();
 
+    // 1. Concat + Trim + Coalesce + Case (with & without else_) + rem
     let rows = client
         .select::<User>()
         .columns((
             Trim(User::name),
-            Trim(Coalesce(User::bio, "  NoBio  ")),
-            User::id.add(10).rem(3),
+            Length(Trim(User::name)),
+            Concat((Trim(User::name), ": ", Trim(Coalesce(User::bio, "  N/A  ")))),
+            Case()
+                .when(User::balance.ge(1000.0))
+                .then("VIP")
+                .when(User::balance.ge(100.0))
+                .then("Regular")
+                .else_("Basic"),
+            Case()
+                .when(User::is_active.eq(true))
+                .then(User::id.add(10).rem(3)),
         ))
         .order_by(User::id.asc())
-        .load_in::<(String, String, i32)>()
+        .load_in::<(String, i64, String, String, Option<i32>)>()
         .await
         .unwrap();
 
     assert_eq!(
         rows,
         vec![
-            ("Alice".to_string(), "NoBio".to_string(), 2),
-            ("Bob".to_string(), "Builder".to_string(), 0),
+            (
+                "Alice".to_string(),
+                5_i64,
+                "Alice: N/A".to_string(),
+                "VIP".to_string(),
+                Some(2)
+            ),
+            (
+                "Bob".to_string(),
+                3_i64,
+                "Bob: Builder".to_string(),
+                "Regular".to_string(),
+                Some(0)
+            ),
+            (
+                "Charlie".to_string(),
+                7_i64,
+                "Charlie: N/A".to_string(),
+                "Basic".to_string(),
+                None
+            ),
         ]
     );
+
+    // 2. Conditional Aggregation: SUM(CASE WHEN ... THEN ... ELSE 0.0 END)
+    let active_total = client
+        .select::<User>()
+        .columns(Sum(Case()
+            .when(User::is_active.eq(true))
+            .then(User::balance)
+            .else_(0.0)))
+        .one_in::<f64>()
+        .await
+        .unwrap();
+    assert_eq!(active_total, Some(1800.0));
 }

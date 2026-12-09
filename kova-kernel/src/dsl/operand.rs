@@ -104,6 +104,18 @@ impl IntoArrayOutput for Dynamic {
     type Output = Dynamic;
 }
 
+pub trait IntoNullableOutput {
+    type Output;
+}
+
+impl<T> IntoNullableOutput for Static<T> {
+    type Output = Static<Option<T>>;
+}
+
+impl IntoNullableOutput for Dynamic {
+    type Output = Dynamic;
+}
+
 pub trait TypedNode {
     type Output;
 }
@@ -168,6 +180,12 @@ impl<'a, T, X> Compatible<Static<Option<T>>, X> for Static<&'a Box<T>> {}
 impl<'a, T, X> Compatible<Static<Option<T>>, X> for Static<Option<&'a T>> {}
 impl<'a, 'b, T, X> Compatible<Static<Option<T>>, X> for Static<&'b Option<&'a T>> {}
 
+impl<'a, T, X> Compatible<Static<&'a T>, X> for Static<T> {}
+impl<'a, T, X> Compatible<Static<Option<&'a T>>, X> for Static<T> {}
+impl<'a, T, X> Compatible<Static<Option<&'a T>>, X> for Static<Option<T>> {}
+impl<T, X> Compatible<Static<Option<T>>, X> for Static<Option<Option<T>>> {}
+impl<'a, T, X> Compatible<Static<Option<T>>, X> for Static<Option<Option<&'a T>>> {}
+
 // String & str / char compatibility
 impl<'a, X> Compatible<Static<String>, X> for Static<&'a str> {}
 impl<'a, 'b, X> Compatible<Static<String>, X> for Static<&'b &'a str> {}
@@ -180,6 +198,12 @@ impl<'a, X> Compatible<Static<String>, X> for Static<&'a char> {}
 impl<X> Compatible<Static<Option<String>>, X> for Static<char> {}
 impl<'a, X> Compatible<Static<Option<String>>, X> for Static<&'a char> {}
 impl<X> Compatible<Static<Option<String>>, X> for Static<Option<char>> {}
+
+impl<'a, X> Compatible<Static<&'a str>, X> for Static<String> {}
+impl<'a, 'b, X> Compatible<Static<&'a str>, X> for Static<&'b String> {}
+impl<'a, X> Compatible<Static<Option<&'a str>>, X> for Static<String> {}
+impl<'a, X> Compatible<Static<Option<&'a str>>, X> for Static<Option<String>> {}
+impl<'a, X> Compatible<Static<Option<String>>, X> for Static<Option<Option<&'a str>>> {}
 
 // Slice & Fixed-Array -> Vec<T> compatibility
 impl<'a, T, X> Compatible<Static<Vec<T>>, X> for Static<&'a [T]> {}
@@ -253,10 +277,321 @@ impl_compatible_cast!(u32 => u64, usize, i64, f64);
 impl_compatible_cast!(f32 => f64);
 
 // 2. Static -> Dynamic
-impl<T, X> Compatible<Dynamic, X> for Static<T> {}
+impl<T: ?Sized, X> Compatible<Dynamic, X> for Static<T> {}
 
 // 3. Dynamic -> Static
-impl<T, X> Compatible<Static<T>, X> for Dynamic {}
+impl<T: ?Sized, X> Compatible<Static<T>, X> for Dynamic {}
 
 // 4. Dynamic -> Dynamic
 impl<X> Compatible<Dynamic, X> for Dynamic {}
+
+// ------------------------------------------
+// Bidirectional Branch Type Unification (LUB)
+// ------------------------------------------
+#[diagnostic::on_unimplemented(
+    message = "incompatible `CASE` branch types: cannot unify `{Self}` with `{Rhs}` (under codec `{X}`)",
+    label = "branch type conflicts with previous `CASE` branches",
+    note = "all `THEN` and `ELSE` branches in a `CASE` expression must share a common compatible SQL type."
+)]
+pub trait UnifyBranch<Rhs, X> {
+    type Output;
+}
+
+// 1. Identity (also unifies covariant lifetimes such as `&'a T` and `&'b T`)
+impl<T, X> UnifyBranch<Static<T>, X> for Static<T> {
+    type Output = Static<T>;
+}
+
+// 2. References & Box <-> Owned `T`
+impl<'a, T, X> UnifyBranch<Static<T>, X> for Static<&'a T> {
+    type Output = Static<T>;
+}
+impl<'a, T, X> UnifyBranch<Static<&'a T>, X> for Static<T> {
+    type Output = Static<T>;
+}
+impl<'a, 'b, T, X> UnifyBranch<Static<T>, X> for Static<&'b &'a T> {
+    type Output = Static<T>;
+}
+impl<'a, 'b, T, X> UnifyBranch<Static<&'b &'a T>, X> for Static<T> {
+    type Output = Static<T>;
+}
+impl<T, X> UnifyBranch<Static<T>, X> for Static<Box<T>> {
+    type Output = Static<T>;
+}
+impl<T, X> UnifyBranch<Static<Box<T>>, X> for Static<T> {
+    type Output = Static<T>;
+}
+impl<'a, T, X> UnifyBranch<Static<&'a T>, X> for Static<Box<T>> {
+    type Output = Static<T>;
+}
+impl<'a, T, X> UnifyBranch<Static<Box<T>>, X> for Static<&'a T> {
+    type Output = Static<T>;
+}
+
+// 3. Nullability propagation (`T` / `&T` / `Box<T>` / `Option<&T>` <-> `Option<T>`)
+impl<T, X> UnifyBranch<Static<Option<T>>, X> for Static<T> {
+    type Output = Static<Option<T>>;
+}
+impl<T, X> UnifyBranch<Static<T>, X> for Static<Option<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<T>>, X> for Static<&'a T> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<&'a T>, X> for Static<Option<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, 'b, T, X> UnifyBranch<Static<Option<T>>, X> for Static<&'b &'a T> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, 'b, T, X> UnifyBranch<Static<&'b &'a T>, X> for Static<Option<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<T, X> UnifyBranch<Static<Option<T>>, X> for Static<Box<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<T, X> UnifyBranch<Static<Box<T>>, X> for Static<Option<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<T>>, X> for Static<Option<&'a T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<&'a T>>, X> for Static<Option<T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<T>, X> for Static<Option<&'a T>> {
+    type Output = Static<Option<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<&'a T>>, X> for Static<T> {
+    type Output = Static<Option<T>>;
+}
+
+// 4. `String` <-> `&str` / `&&str` / `char`
+impl<'a, X> UnifyBranch<Static<String>, X> for Static<&'a str> {
+    type Output = Static<String>;
+}
+impl<'a, X> UnifyBranch<Static<&'a str>, X> for Static<String> {
+    type Output = Static<String>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<String>, X> for Static<&'b &'a str> {
+    type Output = Static<String>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<&'b &'a str>, X> for Static<String> {
+    type Output = Static<String>;
+}
+impl<'a, X> UnifyBranch<Static<Option<String>>, X> for Static<&'a str> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, X> UnifyBranch<Static<&'a str>, X> for Static<Option<String>> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<Option<String>>, X> for Static<&'b &'a str> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<&'b &'a str>, X> for Static<Option<String>> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, X> UnifyBranch<Static<String>, X> for Static<Option<&'a str>> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, X> UnifyBranch<Static<Option<&'a str>>, X> for Static<String> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, X> UnifyBranch<Static<Option<String>>, X> for Static<Option<&'a str>> {
+    type Output = Static<Option<String>>;
+}
+impl<'a, X> UnifyBranch<Static<Option<&'a str>>, X> for Static<Option<String>> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<String>, X> for Static<char> {
+    type Output = Static<String>;
+}
+impl<X> UnifyBranch<Static<char>, X> for Static<String> {
+    type Output = Static<String>;
+}
+impl<'a, X> UnifyBranch<Static<&'a str>, X> for Static<char> {
+    type Output = Static<String>;
+}
+impl<'a, X> UnifyBranch<Static<char>, X> for Static<&'a str> {
+    type Output = Static<String>;
+}
+impl<X> UnifyBranch<Static<Option<String>>, X> for Static<char> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<char>, X> for Static<Option<String>> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<String>, X> for Static<Option<char>> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<Option<char>>, X> for Static<String> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<Option<String>>, X> for Static<Option<char>> {
+    type Output = Static<Option<String>>;
+}
+impl<X> UnifyBranch<Static<Option<char>>, X> for Static<Option<String>> {
+    type Output = Static<Option<String>>;
+}
+
+// 5. Slices & Fixed Arrays <-> `Vec<T>` / `Vec<String>`
+impl<'a, T, X> UnifyBranch<Static<Vec<T>>, X> for Static<&'a [T]> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<&'a [T]>, X> for Static<Vec<T>> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<Vec<T>>>, X> for Static<&'a [T]> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, X> UnifyBranch<Static<&'a [T]>, X> for Static<Option<Vec<T>>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Vec<T>>, X> for Static<Option<&'a [T]>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<&'a [T]>>, X> for Static<Vec<T>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<Vec<T>>>, X> for Static<Option<&'a [T]>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, X> UnifyBranch<Static<Option<&'a [T]>>, X> for Static<Option<Vec<T>>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+
+impl<T, const N: usize, X> UnifyBranch<Static<Vec<T>>, X> for Static<[T; N]> {
+    type Output = Static<Vec<T>>;
+}
+impl<T, const N: usize, X> UnifyBranch<Static<[T; N]>, X> for Static<Vec<T>> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<Vec<T>>, X> for Static<&'a [T; N]> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<&'a [T; N]>, X> for Static<Vec<T>> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<&'a [T]>, X> for Static<[T; N]> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<[T; N]>, X> for Static<&'a [T]> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, 'b, T, const N: usize, X> UnifyBranch<Static<&'a [T]>, X> for Static<&'b [T; N]> {
+    type Output = Static<Vec<T>>;
+}
+impl<'a, 'b, T, const N: usize, X> UnifyBranch<Static<&'b [T; N]>, X> for Static<&'a [T]> {
+    type Output = Static<Vec<T>>;
+}
+impl<T, const N: usize, X> UnifyBranch<Static<Option<Vec<T>>>, X> for Static<[T; N]> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<T, const N: usize, X> UnifyBranch<Static<[T; N]>, X> for Static<Option<Vec<T>>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<Option<Vec<T>>>, X> for Static<&'a [T; N]> {
+    type Output = Static<Option<Vec<T>>>;
+}
+impl<'a, T, const N: usize, X> UnifyBranch<Static<&'a [T; N]>, X> for Static<Option<Vec<T>>> {
+    type Output = Static<Option<Vec<T>>>;
+}
+
+impl<'a, X> UnifyBranch<Static<Vec<String>>, X> for Static<Vec<&'a str>> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, X> UnifyBranch<Static<Vec<&'a str>>, X> for Static<Vec<String>> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<Vec<String>>, X> for Static<&'b [&'a str]> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<&'b [&'a str]>, X> for Static<Vec<String>> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, const N: usize, X> UnifyBranch<Static<Vec<String>>, X> for Static<[&'a str; N]> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, const N: usize, X> UnifyBranch<Static<[&'a str; N]>, X> for Static<Vec<String>> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, 'b, const N: usize, X> UnifyBranch<Static<Vec<String>>, X> for Static<&'b [&'a str; N]> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, 'b, const N: usize, X> UnifyBranch<Static<&'b [&'a str; N]>, X> for Static<Vec<String>> {
+    type Output = Static<Vec<String>>;
+}
+impl<'a, X> UnifyBranch<Static<Option<Vec<String>>>, X> for Static<Vec<&'a str>> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, X> UnifyBranch<Static<Vec<&'a str>>, X> for Static<Option<Vec<String>>> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<Option<Vec<String>>>, X> for Static<&'b [&'a str]> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, 'b, X> UnifyBranch<Static<&'b [&'a str]>, X> for Static<Option<Vec<String>>> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, const N: usize, X> UnifyBranch<Static<Option<Vec<String>>>, X> for Static<[&'a str; N]> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, const N: usize, X> UnifyBranch<Static<[&'a str; N]>, X> for Static<Option<Vec<String>>> {
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, 'b, const N: usize, X> UnifyBranch<Static<Option<Vec<String>>>, X>
+    for Static<&'b [&'a str; N]>
+{
+    type Output = Static<Option<Vec<String>>>;
+}
+impl<'a, 'b, const N: usize, X> UnifyBranch<Static<&'b [&'a str; N]>, X>
+    for Static<Option<Vec<String>>>
+{
+    type Output = Static<Option<Vec<String>>>;
+}
+
+// 6. Bidirectional Numeric Lossless Widening
+macro_rules! impl_unify_cast {
+    ($from:ty => $($to:ty),+) => {$(
+        impl<X> UnifyBranch<Static<$to>, X> for Static<$from> { type Output = Static<$to>; }
+        impl<X> UnifyBranch<Static<$from>, X> for Static<$to> { type Output = Static<$to>; }
+        impl<'a, X> UnifyBranch<Static<$to>, X> for Static<&'a $from> { type Output = Static<$to>; }
+        impl<'a, X> UnifyBranch<Static<&'a $from>, X> for Static<$to> { type Output = Static<$to>; }
+        impl<'a, X> UnifyBranch<Static<&'a $to>, X> for Static<$from> { type Output = Static<$to>; }
+        impl<'a, X> UnifyBranch<Static<$from>, X> for Static<&'a $to> { type Output = Static<$to>; }
+        impl<'a, 'b, X> UnifyBranch<Static<&'b $to>, X> for Static<&'a $from> { type Output = Static<$to>; }
+        impl<'a, 'b, X> UnifyBranch<Static<&'a $from>, X> for Static<&'b $to> { type Output = Static<$to>; }
+
+        impl<X> UnifyBranch<Static<Option<$to>>, X> for Static<$from> { type Output = Static<Option<$to>>; }
+        impl<X> UnifyBranch<Static<$from>, X> for Static<Option<$to>> { type Output = Static<Option<$to>>; }
+        impl<'a, X> UnifyBranch<Static<Option<$to>>, X> for Static<&'a $from> { type Output = Static<Option<$to>>; }
+        impl<'a, X> UnifyBranch<Static<&'a $from>, X> for Static<Option<$to>> { type Output = Static<Option<$to>>; }
+
+        impl<X> UnifyBranch<Static<$to>, X> for Static<Option<$from>> { type Output = Static<Option<$to>>; }
+        impl<X> UnifyBranch<Static<Option<$from>>, X> for Static<$to> { type Output = Static<Option<$to>>; }
+        impl<'a, X> UnifyBranch<Static<&'a $to>, X> for Static<Option<$from>> { type Output = Static<Option<$to>>; }
+        impl<'a, X> UnifyBranch<Static<Option<$from>>, X> for Static<&'a $to> { type Output = Static<Option<$to>>; }
+
+        impl<X> UnifyBranch<Static<Option<$to>>, X> for Static<Option<$from>> { type Output = Static<Option<$to>>; }
+        impl<X> UnifyBranch<Static<Option<$from>>, X> for Static<Option<$to>> { type Output = Static<Option<$to>>; }
+    )+};
+}
+
+impl_unify_cast!(i8  => i16, i32, i64, isize, f32, f64);
+impl_unify_cast!(i16 => i32, i64, isize, f32, f64);
+impl_unify_cast!(i32 => i64, f64);
+impl_unify_cast!(u8  => u16, u32, u64, usize, i16, i32, i64, isize, f32, f64);
+impl_unify_cast!(u16 => u32, u64, usize, i32, i64, f32, f64);
+impl_unify_cast!(u32 => u64, usize, i64, f64);
+impl_unify_cast!(f32 => f64);
+
+// 7. Dynamic convergence
+impl<T, X> UnifyBranch<Dynamic, X> for Static<T> {
+    type Output = Static<T>;
+}
+impl<T, X> UnifyBranch<Static<T>, X> for Dynamic {
+    type Output = Static<T>;
+}
+impl<X> UnifyBranch<Dynamic, X> for Dynamic {
+    type Output = Dynamic;
+}

@@ -160,9 +160,29 @@ impl<'a: 's, 's, DB: Renderable<'a, 's>> Render<'a, 's, DB> for StandardFunction
                     if i > 0 {
                         ctx.sql.push_str(", ");
                     }
-                    item.render(ctx)?;
+                    match &item.inner {
+                        OperandNode::Value(val) => {
+                            <DB as PlatformRender<'a, 's, &'s DB::Value<'a>>>::render_text(val, ctx)?;
+                        }
+                        _ => item.render(ctx)?,
+                    }
                 }
                 ctx.sql.push(')');
+                Ok(())
+            }
+            StandardFunction::Case { branches, else_ } => {
+                ctx.sql.push_str("case");
+                for (cond, then) in branches {
+                    ctx.sql.push_str(" when ");
+                    cond.render(ctx)?;
+                    ctx.sql.push_str(" then ");
+                    then.render(ctx)?;
+                }
+                if let Some(el) = else_ {
+                    ctx.sql.push_str(" else ");
+                    el.render(ctx)?;
+                }
+                ctx.sql.push_str(" end");
                 Ok(())
             }
         }

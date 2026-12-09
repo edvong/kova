@@ -1,5 +1,5 @@
 use crate::types::Postgres;
-use kova_kernel::dsl::func::{Aggregate, Coalesce, Scalar};
+use kova_kernel::dsl::func::{Aggregate, Case, CaseComplete, Coalesce, Scalar};
 use kova_kernel::dsl::{CanString, Column, Dynamic, JsonType, JsonbType, Static, TypedNode};
 use std::collections::{BTreeMap, HashMap};
 
@@ -86,3 +86,13 @@ impl<'a, M, E, X> CanPgJsonb<X> for Aggregate<'a, Postgres, M, E, X>
 
 impl<'a, Output: CanPgArray<X>, X> CanPgArray<X> for Coalesce<'a, Postgres, Output, X> {}
 impl<'a, Output: CanPgJsonb<X>, X> CanPgJsonb<X> for Coalesce<'a, Postgres, Output, X> {}
+
+impl<'a, Out, S: CaseComplete<Out>, X> CanPgArray<X> for Case<'a, Postgres, Out, S, X>
+    where
+        S::Output: CanPgArray<X> {
+}
+
+impl<'a, Out, S: CaseComplete<Out>, X> CanPgJsonb<X> for Case<'a, Postgres, Out, S, X>
+    where
+        S::Output: CanPgJsonb<X> {
+}

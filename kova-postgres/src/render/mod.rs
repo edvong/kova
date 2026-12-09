@@ -24,6 +24,15 @@ impl<'a: 's, 's> PlatformRender<'a, 's, &'s Value<'a>> for Postgres {
     fn render(val: &'s Value<'a>, ctx: &mut RenderContext<'a, 's, Self>) -> Result<()> {
         <Self as PlatformRender<'a, 's, Value<'s>>>::render(val.as_borrowed(), ctx)
     }
+
+    #[inline(always)]
+    fn render_text(val: &'s Value<'a>, ctx: &mut RenderContext<'a, 's, Self>) -> Result<()> {
+        Self::render(val, ctx)?;
+        if matches!(val, Value::Text(_) | Value::Null) {
+            ctx.sql.push_str("::text");
+        }
+        Ok(())
+    }
 }
 
 impl<'a, 's> Render<'a, 's, Postgres> for ExtAssignment {

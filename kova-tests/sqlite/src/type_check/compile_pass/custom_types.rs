@@ -4,8 +4,8 @@ use chrono::{DateTime, Utc};
 use jiff::Timestamp;
 use kova::Options;
 use kova::dsl::func::{
-    Abs, Avg, Coalesce, Concat, Count, Json, JsonEach, JsonTree, Length, Lower, Sum, Trim, Upper,
-    Wildcard,
+    Abs, Avg, Case, Coalesce, Concat, Count, Json, JsonEach, JsonTree, Length, Lower, Sum, Trim,
+    Upper, Wildcard,
 };
 use models::type_check::event_log::{AuditPayload, Decimal, EventLog};
 use std::collections::HashMap;
@@ -109,7 +109,7 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
     let client = Options::in_memory().build()?.codec::<AppCodec>();
 
     let base_fee = Decimal(100);
-    let _audit = AuditPayload { actor: "system".into(), level: 3 };
+    let audit = AuditPayload { actor: "system".into(), level: 3 };
 
     // 1. CanMath<AppCodec> on `Column<Decimal>` and `Column<Option<Decimal>>`
     let _math_rows = client
@@ -121,6 +121,12 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
             Sum(EventLog::cost),
             Avg(EventLog::opt_cost),
             Abs(EventLog::cost.sub(1000_i64)),
+            // CanMath<AppCodec>: i64 literal and Column<Decimal> unify to Static<Decimal> in Case
+            Case()
+                .when(EventLog::cost.gt(0_i64))
+                .then(100_i64)
+                .else_(EventLog::cost)
+                .add(&base_fee),
         ))
         .filter(
             EventLog::cost.add(100_i64).gt(Decimal(500))
@@ -128,7 +134,7 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
         )
         .group_by((EventLog::cost, EventLog::opt_cost))
         .having(Sum(EventLog::cost).gt(0_i64) & Avg(EventLog::opt_cost).le(&base_fee))
-        .load_in::<(Decimal, Option<Decimal>, Decimal, Option<Decimal>, Decimal)>()?;
+        .load_in::<(Decimal, Decimal, Option<Decimal>, Decimal, Option<Decimal>, Decimal, Decimal)>()?;
 
     client
         .update::<EventLog>()
@@ -150,6 +156,7 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
             EventLog::website.bm25().weights([1.0, 0.5]),
             EventLog::website.highlight(0, "<b>", "</b>"),
             EventLog::opt_website.snippet(0, "[", "]", "...", 16),
+            // CanString<AppCodec>: Concat with Column<Url>, and Case unifying &str with Column<Url> -> Static<Url>
             Concat((EventLog::website, "/path/", EventLog::opt_website)),
         ))
         .filter(
@@ -158,10 +165,15 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
                 & EventLog::website.regexp("^https://[a-z]+")
                 & EventLog::opt_website.regexp("sqlite\\.org$")
                 & EventLog::website.matches("rust AND sqlite")
-                & Length(EventLog::website).gt(10_i64),
+                & Length(EventLog::website).gt(10_i64)
+                & Case()
+                .when(EventLog::description.like("%prod%"))
+                .then("https://rust-lang.org")
+                .else_(EventLog::website)
+                .like("https://%"),
         )
         .order_by(EventLog::website.bm25().asc())
-        .load_in::<(String, String, i64, f64, String, String)>()?;
+        .load_in::<(String, String, i64, String, f64, String, String, String)>()?;
 
     // 3. CanSqliteJson<AppCodec> on `Column<AuditPayload>` and `Column<Option<AuditPayload>>` + SRFs
     let _json_rows = client
@@ -175,13 +187,19 @@ fn compile_check_custom_domain_capabilities() -> Result<()> {
             Json(EventLog::opt_payload),
             EventLog::payload.json_extract("$.actor"),
             EventLog::opt_payload.jsonb_extract("$.level"),
-            Coalesce(EventLog::opt_payload, &_audit).json_extract("$.actor"),
+            Coalesce(EventLog::opt_payload, &audit).json_extract("$.actor"),
+            // CanSqliteJson: &AuditPayload and Column<AuditPayload> unify to Static<AuditPayload>
+            Case()
+                .when(EventLog::cost.gt(0_i64))
+                .then(&audit)
+                .else_(EventLog::payload)
+                .json_extract("$.actor"),
         ))
         .filter(
             EventLog::payload.json_extract("$.actor").eq("admin")
                 & EventLog::opt_payload.jsonb_extract("$.level").gt(1_i32),
         )
-        .load_in::<(String, String, String, i32)>()?;
+        .load_in::<(String, String, String, i32, String, String)>()?;
 
     Ok(())
 }

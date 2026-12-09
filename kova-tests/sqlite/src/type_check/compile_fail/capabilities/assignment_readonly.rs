@@ -1,6 +1,6 @@
 use kova::Options;
 use kova::dsl::Column;
-use kova::dsl::func::{Count, JsonEach, Lower, Wildcard};
+use kova::dsl::func::{Case, Coalesce, Concat, Count, JsonEach, Lower, Trim, Wildcard};
 use kova::types::IdentifierMeta;
 use models::type_check::event_log::EventLog;
 use models::type_check::post_view::PostView;
@@ -32,4 +32,10 @@ fn main() {
     let _ = client
         .update::<EventLog>()
         .set(EventLog::description.bm25().set(1.0_f64));
+    let _ = client.update::<User>().set(Trim(User::name).set("alice"));
+    let _ = client.update::<User>().set(Coalesce(User::bio, "default").set("alice"));
+    let _ = client.update::<User>().set(Concat((User::name, "!")).set("alice"));
+    let _ = client
+        .update::<User>()
+        .set(Case().when(User::id.eq(1)).then("a").else_("b").set("c"));
 }

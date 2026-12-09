@@ -9,6 +9,10 @@ pub trait Decode<T, X>: Database {
     fn decode(val: Self::Value<'_>) -> Result<T>;
 }
 
+pub trait EncodeRef<T: ?Sized, X>: Database {
+    fn encode_ref<'a>(val: &'a T) -> Result<Self::Value<'a>>;
+}
+
 #[macro_export]
 macro_rules! impl_platform_prim_codec {
     ($db:ty, $($prim:ty),+ $(,)?) => {
@@ -311,6 +315,15 @@ macro_rules! impl_platform_codec {
                     return Err($crate::Error::UnexpectedNull("Unexpected NULL for [u8; N]".into()));
                 }
                 $crate::types::FromValue::from_value(value)
+            }
+        }
+
+        impl<T: ?Sized, X> $crate::types::EncodeRef<T, X> for $db
+            where
+                T: Encode<X> {
+            #[inline(always)]
+            fn encode_ref<'a>(val: &'a T) -> $crate::Result<Self::Value<'a>> {
+                <T as Encode<X>>::encode(val)
             }
         }
 

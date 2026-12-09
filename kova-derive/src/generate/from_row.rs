@@ -25,7 +25,7 @@ pub(crate) fn expand_from_row_impl(def: &StructDef) -> TokenStream {
         let col_name = &f.col_name;
 
         quote! {
-            #field_ident: ::kova::types::Row::get_column::<#field_ty, X>(
+        #field_ident: ::kova::types::Row::<'_, DB>::get_column::<#field_ty, X>(
                 row,
                 idx,
                 #col_name,
@@ -34,14 +34,15 @@ pub(crate) fn expand_from_row_impl(def: &StructDef) -> TokenStream {
     });
 
     quote! {
-        impl<X> ::kova::types::FromRow<::kova::types::Engine, X> for #struct_ident
+        impl<DB, X> ::kova::types::FromRow<DB, X> for #struct_ident
             where
-                #( #decode_tys: ::kova::codec::Decode<X>, )* {
+                DB: ::kova::types::Database,
+                #( DB: ::kova::types::Decode<#decode_tys, X>, )* {
             const COLUMN_COUNT: ::core::primitive::usize = #col_count;
 
             #[inline(always)]
             fn from_row_at(
-                row: &<::kova::types::Engine as ::kova::types::Database>::Row<'_>,
+                row: &<DB as ::kova::types::Database>::Row<'_>,
                 idx: &mut ::core::primitive::usize,
             ) -> ::kova::Result<Self> {
                 ::kova::Result::Ok(Self {

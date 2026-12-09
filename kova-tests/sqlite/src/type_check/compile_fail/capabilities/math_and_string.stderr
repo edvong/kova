@@ -185,91 +185,91 @@ note: required by a bound in `Node::<T>::decrement`
     |                ^^^^^^^^^^ required by this bound in `Node::<T>::decrement`
 
 error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<i32>>)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
-  --> src/type_check/compile_fail/capabilities/math_and_string.rs:18:52
-   |
-18 |     let _ = client.select::<User>().columns(Concat((User::name, User::id)));
-   |                                             ------ ^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
-   |                                             |
-   |                                             required by a bound introduced by this call
-   |
-   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<i32>>)`
-   = note: expected a valid SQL construct or encodable value.
-           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
-             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
-           and $N others
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:18:52
+    |
+ 18 |     let _ = client.select::<User>().columns(Concat((User::name, User::id)));
+    |                                             ------ ^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+    |                                             |
+    |                                             required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<i32>>)`
+    = note: expected a valid SQL construct or encodable value.
+            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+    = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+              `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+            and $N others
 note: required by a bound in `Concat`
-  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
-   |
-92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
-93 |     where
-94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
-   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:104:12
+    |
+102 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+103 |     where
+104 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
 
 error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, i32)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
-  --> src/type_check/compile_fail/capabilities/math_and_string.rs:19:52
-   |
-19 |     let _ = client.select::<User>().columns(Concat((User::name, 123_i32)));
-   |                                             ------ ^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
-   |                                             |
-   |                                             required by a bound introduced by this call
-   |
-   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, i32)`
-   = note: expected a valid SQL construct or encodable value.
-           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
-             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
-           and $N others
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:19:52
+    |
+ 19 |     let _ = client.select::<User>().columns(Concat((User::name, 123_i32)));
+    |                                             ------ ^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+    |                                             |
+    |                                             required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, i32)`
+    = note: expected a valid SQL construct or encodable value.
+            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+    = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+              `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+            and $N others
 note: required by a bound in `Concat`
-  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
-   |
-92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
-93 |     where
-94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
-   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:104:12
+    |
+102 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+103 |     where
+104 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
 
 error[E0277]: cannot convert `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<uuid::Uuid>>)` into SQL argument(s) of type `kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>`
-  --> src/type_check/compile_fail/capabilities/math_and_string.rs:20:56
-   |
-20 |     let _ = client.select::<EventLog>().columns(Concat((EventLog::description, EventLog::id)));
-   |                                                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
-   |                                                 |
-   |                                                 required by a bound introduced by this call
-   |
-   = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<uuid::Uuid>>)`
-   = note: expected a valid SQL construct or encodable value.
-           if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
-   = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
-             `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
-             `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
-           and $N others
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:20:56
+    |
+ 20 |     let _ = client.select::<EventLog>().columns(Concat((EventLog::description, EventLog::id)));
+    |                                                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid SQL argument(s)
+    |                                                 |
+    |                                                 required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::scalar::ConcatItem<'_, Engine, _>, _>` is not implemented for `(Node<kova_kernel::dsl::column::Column<String>>, Node<kova_kernel::dsl::column::Column<uuid::Uuid>>)`
+    = note: expected a valid SQL construct or encodable value.
+            if passing a tuple, ensure every element is a valid single argument (nested tuples are not allowed).
+    = help: the following other types implement trait `kova_kernel::dsl::arg::IntoArg<A, M>`:
+              `&'b kova_sqlite::dsl::function::srf::srf_node::SrfNode<A, M, Tag>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::table::FromItem<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Condition<'a, DB, X>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, DB, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::projection::Projection<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<T>` implements `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'a, Engine, X>, kova_kernel::dsl::arg::ArgAst>`
+              `Node<kova_kernel::dsl::column::Column<T, M, Mode>>` implements `kova_kernel::dsl::arg::IntoArg<IdentifierMeta, kova_kernel::dsl::arg::ArgAst>`
+            and $N others
 note: required by a bound in `Concat`
-  --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:94:12
-   |
-92 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
-93 |     where
-94 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
-   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:104:12
+    |
+102 | pub fn Concat<'a, A, M, X>(args: A) -> Concat<'a, X>
+103 |     where
+104 |         A: IntoArg<ConcatItem<'a, Sqlite, X>, M> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Concat`
 
 error[E0277]: numeric capability (`CanMath<AppCodec>`) is not satisfied for `String`
    --> src/type_check/compile_fail/capabilities/math_and_string.rs:23:45
@@ -695,10 +695,41 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
 111 |             A: IntoArg<Projection<'a, Sqlite, X>, M> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
-error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:43:63
+error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i32`
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:42:72
     |
- 43 |     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));
+ 42 |         Case().when(User::is_active.eq(true)).then(1_i32).else_(0_i32).like("%1%"),
+    |                                                                        ^^^^ expected a textual column or string expression
+    |
+    = help: the trait `CanString<_>` is not implemented for `i32`
+    = note: if `i32` is a custom textual type, implement `CanString<_>` for it.
+    = help: the following other types implement trait `CanString<X>`:
+              `&'a T` implements `CanString<X>`
+              `Box<T>` implements `CanString<X>`
+              `Dynamic` implements `CanString<X>`
+              `Node<T>` implements `CanString<X>`
+              `Option<T>` implements `CanString<X>`
+              `Static<T>` implements `CanString<X>`
+              `String` implements `CanString<X>`
+              `char` implements `CanString<X>`
+            and $N others
+    = note: required for `Static<i32>` to implement `CanString<_>`
+    = note: 1 redundant requirement hidden
+    = note: required for `kova_kernel::dsl::function::case::Case<'_, Engine, Static<i32>, Else, _>` to implement `CanString<_>`
+note: required by a bound in `Node::<T>::like`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:204:16
+    |
+200 | impl<'a, T: TypedNode> Node<T> {
+201 |     #[inline(always)]
+202 |     pub fn like<V, K, X>(self, v: V) -> Condition<'a, Sqlite, X>
+203 |         where
+204 |             T: CanString<X> + AstNode<'a, Sqlite, X>,
+    |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
+
+error[E0277]: textual capability (`CanString<_>`) is not satisfied for `i64`
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:46:63
+    |
+ 46 |     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));
     |                                                               ^^^^ expected a textual column or string expression
     |
     = help: the trait `CanString<_>` is not implemented for `i64`
@@ -727,9 +758,9 @@ note: required by a bound in `Node::<T>::like`
     |                ^^^^^^^^^^^^ required by this bound in `Node::<T>::like`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:44:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:47:45
     |
- 44 |     let _ = client.select::<User>().columns(Lower(Length(User::name)));
+ 47 |     let _ = client.select::<User>().columns(Lower(Length(User::name)));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -757,9 +788,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: textual capability (`CanString<AppCodec>`) is not satisfied for `i64`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:45:45
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:48:45
     |
- 45 |     let _ = client.select::<User>().columns(Lower(Count(User::name)));
+ 48 |     let _ = client.select::<User>().columns(Lower(Count(User::name)));
     |                                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected a textual column or string expression
     |                                     |
     |                                     required by a bound introduced by this call
@@ -787,9 +818,9 @@ note: required by a bound in `kova::query::Select::<'a, T, D, S, X>::columns`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Select::<'a, T, D, S, X>::columns`
 
 error[E0277]: numeric capability (`CanMath<_>`) is not satisfied for `String`
-   --> src/type_check/compile_fail/capabilities/math_and_string.rs:46:63
+   --> src/type_check/compile_fail/capabilities/math_and_string.rs:49:63
     |
- 46 |     let _ = client.select::<User>().columns(Lower(User::name).add("x"));
+ 49 |     let _ = client.select::<User>().columns(Lower(User::name).add("x"));
     |                                                               ^^^ expected a numeric column or numeric expression
     |
     = help: the trait `CanMath<_>` is not implemented for `String`

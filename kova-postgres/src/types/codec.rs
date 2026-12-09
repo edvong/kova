@@ -1,6 +1,8 @@
 use crate::types::{Postgres, Value};
 use kova_kernel::types::{FromValue, IntoValue};
-use kova_kernel::{impl_platform_codec, impl_platform_encode_only, impl_platform_prim_codec, Error, Result};
+use kova_kernel::{
+    impl_platform_codec, impl_platform_encode_only, impl_platform_prim_codec, Error, Result
+};
 use std::borrow::Cow;
 
 #[diagnostic::on_unimplemented(
@@ -47,7 +49,7 @@ impl_platform_encode_only!(Postgres, i8, u8, u16, u32);
 // Native Aligned Types (Postgres Native Numeric & Bool)
 // ==========================================
 macro_rules! impl_native_type {
-    ($ty:ty,$variant:ident) => {
+    ($ty:ty, $variant:ident $( | $upcast:ident )* ) => {
         impl<'a> IntoValue<'a, Postgres> for $ty {
             #[inline(always)]
             fn into_value(self) -> Result<Value<'a>> {
@@ -63,9 +65,11 @@ macro_rules! impl_native_type {
         }
 
         impl FromValue<Postgres> for $ty {
+            #[inline(always)]
             fn from_value(value: Value<'_>) -> Result<Self> {
                 match value {
                     Value::$variant(v) => Ok(v),
+                    $( Value::$upcast(v) => Ok(<$ty>::from(v)), )*
                     _ => Err(Error::TypeMismatch(format!(
                         "Expected {} for {}",
                         stringify!($variant),
@@ -78,10 +82,10 @@ macro_rules! impl_native_type {
 }
 
 impl_native_type!(i16, Int2);
-impl_native_type!(i32, Int4);
-impl_native_type!(i64, Int8);
+impl_native_type!(i32, Int4 | Int2);
+impl_native_type!(i64, Int8 | Int4 | Int2);
 impl_native_type!(f32, Float4);
-impl_native_type!(f64, Float8);
+impl_native_type!(f64, Float8 | Float4);
 impl_native_type!(bool, Bool);
 
 // ==========================================

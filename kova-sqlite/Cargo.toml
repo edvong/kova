@@ -19,3 +19,6 @@ rusqlite = { workspace = true, features = ["functions"] }
 default = []
 narrow-cast = []
 bundled = ["rusqlite/bundled"]
+
+[package.metadata.docs.rs]
+features = ["narrow-cast"]

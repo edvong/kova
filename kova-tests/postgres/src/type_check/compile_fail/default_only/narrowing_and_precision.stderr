@@ -1,7 +1,7 @@
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i32>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:16:56
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:17:56
    |
-16 |     let _ = client.select::<User>().filter(User::id.eq(100_i64));
+17 |     let _ = client.select::<User>().filter(User::id.eq(100_i64));
    |                                                     -- ^^^^^^^ incompatible SQL type
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -30,9 +30,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<i16>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:17:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:18:55
    |
-17 |     let _ = client.select::<User>().filter(I16_COL.eq(100_i32));
+18 |     let _ = client.select::<User>().filter(I16_COL.eq(100_i32));
    |                                                    -- ^^^^^^^ incompatible SQL type
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -58,9 +58,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i16>` is not compatible with `Static<i8>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:18:54
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:19:54
    |
-18 |     let _ = client.select::<User>().filter(I8_COL.eq(10_i16));
+19 |     let _ = client.select::<User>().filter(I8_COL.eq(10_i16));
    |                                                   -- ^^^^^^ incompatible SQL type
    |                                                   |
    |                                                   required by a bound introduced by this call
@@ -90,9 +90,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<Option<i64>>` is not compatible with `Static<Option<i32>>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:19:59
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:20:59
    |
-19 |     let _ = client.select::<User>().filter(OPT_I32_COL.eq(Some(100_i64)));
+20 |     let _ = client.select::<User>().filter(OPT_I32_COL.eq(Some(100_i64)));
    |                                                        -- ^^^^^^^^^^^^^ incompatible SQL type
    |                                                        |
    |                                                        required by a bound introduced by this call
@@ -121,9 +121,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<f32>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:22:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:23:55
    |
-22 |     let _ = client.select::<User>().filter(F32_COL.eq(1.5_f64));
+23 |     let _ = client.select::<User>().filter(F32_COL.eq(1.5_f64));
    |                                                    -- ^^^^^^^ incompatible SQL type
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -152,9 +152,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<f64>` is not compatible with `Static<i32>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:23:56
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:24:56
    |
-23 |     let _ = client.select::<User>().filter(User::id.eq(1.5_f64));
+24 |     let _ = client.select::<User>().filter(User::id.eq(1.5_f64));
    |                                                     -- ^^^^^^^ incompatible SQL type
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -183,9 +183,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<f64>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:26:62
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:27:62
    |
-26 |     let _ = client.select::<Order>().filter(Order::amount.eq(100_i64));
+27 |     let _ = client.select::<Order>().filter(Order::amount.eq(100_i64));
    |                                                           -- ^^^^^^^ incompatible SQL type
    |                                                           |
    |                                                           required by a bound introduced by this call
@@ -214,9 +214,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<Option<f64>>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:27:64
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:28:64
    |
-27 |     let _ = client.select::<Order>().filter(Order::discount.eq(100_i64));
+28 |     let _ = client.select::<Order>().filter(Order::discount.eq(100_i64));
    |                                                             -- ^^^^^^^ incompatible SQL type
    |                                                             |
    |                                                             required by a bound introduced by this call
@@ -245,9 +245,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<f32>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:28:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:29:55
    |
-28 |     let _ = client.select::<User>().filter(F32_COL.eq(100_i32));
+29 |     let _ = client.select::<User>().filter(F32_COL.eq(100_i32));
    |                                                    -- ^^^^^^^ incompatible SQL type
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -273,9 +273,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<u8>` is not compatible with `Static<i8>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:31:54
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:32:54
    |
-31 |     let _ = client.select::<User>().filter(I8_COL.eq(10_u8));
+32 |     let _ = client.select::<User>().filter(I8_COL.eq(10_u8));
    |                                                   -- ^^^^^ incompatible SQL type
    |                                                   |
    |                                                   required by a bound introduced by this call
@@ -315,9 +315,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<u16>` is not compatible with `Static<i16>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:32:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:33:55
    |
-32 |     let _ = client.select::<User>().filter(I16_COL.eq(10_u16));
+33 |     let _ = client.select::<User>().filter(I16_COL.eq(10_u16));
    |                                                    -- ^^^^^^ incompatible SQL type
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -351,9 +351,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<u32>` is not compatible with `Static<i32>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:33:56
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:34:56
    |
-33 |     let _ = client.select::<User>().filter(User::id.eq(10_u32));
+34 |     let _ = client.select::<User>().filter(User::id.eq(10_u32));
    |                                                     -- ^^^^^^ incompatible SQL type
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -381,9 +381,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<u64>` is not compatible with `Static<i64>` (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:34:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:35:55
    |
-34 |     let _ = client.select::<User>().filter(I64_COL.eq(10_u64));
+35 |     let _ = client.select::<User>().filter(I64_COL.eq(10_u64));
    |                                                    -- ^^^^^^ incompatible SQL type
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -412,9 +412,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: cannot use `u64` as an operand where `Static<i64>` is expected (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:34:55
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:35:55
    |
-34 |     let _ = client.select::<User>().filter(I64_COL.eq(10_u64));
+35 |     let _ = client.select::<User>().filter(I64_COL.eq(10_u64));
    |                                                    -- ^^^^^^ invalid or incompatible SQL operand
    |                                                    |
    |                                                    required by a bound introduced by this call
@@ -444,9 +444,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<f64>>` as an operand where `Static<i32>` is expected (under codec `_`)
-  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:37:56
+  --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:38:56
    |
-37 |     let _ = client.select::<User>().filter(User::id.eq(Order::amount));
+38 |     let _ = client.select::<User>().filter(User::id.eq(Order::amount));
    |                                                     -- ^^^^^^^^^^^^^ invalid or incompatible SQL operand
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -470,9 +470,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:38:58
+   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:39:58
     |
- 38 |     let _ = client.select::<User>().columns(User::id.add(10_i64));
+ 39 |     let _ = client.select::<User>().columns(User::id.add(10_i64));
     |                                                      --- ^^^^^^ incompatible SQL type
     |                                                      |
     |                                                      required by a bound introduced by this call
@@ -501,9 +501,9 @@ note: required by a bound in `Node::<T>::add`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::add`
 
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:39:61
+   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:40:61
     |
- 39 |     let _ = client.select::<User>().filter(User::id.between(1_i64, 10_i64));
+ 40 |     let _ = client.select::<User>().filter(User::id.between(1_i64, 10_i64));
     |                                                     ------- ^^^^^ incompatible SQL type
     |                                                     |
     |                                                     required by a bound introduced by this call
@@ -532,9 +532,9 @@ note: required by a bound in `Node::<T>::between`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::between`
 
 error[E0277]: SQL type mismatch: `Static<i64>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:39:68
+   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:40:68
     |
- 39 |     let _ = client.select::<User>().filter(User::id.between(1_i64, 10_i64));
+ 40 |     let _ = client.select::<User>().filter(User::id.between(1_i64, 10_i64));
     |                                                     -------        ^^^^^^ incompatible SQL type
     |                                                     |
     |                                                     required by a bound introduced by this call
@@ -561,3 +561,81 @@ note: required by a bound in `Node::<T>::between`
 ...
 146 |             U: IntoOperand<'a, T::Output, Postgres, KU, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::between`
+
+error[E0277]: incompatible `CASE` branch types: cannot unify `Static<i64>` with `Static<f64>` (under codec `_`)
+   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:47:20
+    |
+ 47 |             .else_(Order::amount),
+    |              ----- ^^^^^^^^^^^^^ branch type conflicts with previous `CASE` branches
+    |              |
+    |              required by a bound introduced by this call
+    |
+    = help: the trait `UnifyBranch<Static<f64>, _>` is not implemented for `Static<i64>`
+    = note: all `THEN` and `ELSE` branches in a `CASE` expression must share a common compatible SQL type.
+    = help: `Static<i64>` implements trait `UnifyBranch<Rhs, X>`:
+              UnifyBranch<Static<&i16>, X>
+              UnifyBranch<Static<&i32>, X>
+              UnifyBranch<Static<&i8>, X>
+              UnifyBranch<Static<&u16>, X>
+              UnifyBranch<Static<&u32>, X>
+              UnifyBranch<Static<&u8>, X>
+              UnifyBranch<Static<Option<i16>>, X>
+              UnifyBranch<Static<Option<i32>>, X>
+              UnifyBranch<Static<Option<i8>>, X>
+              UnifyBranch<Static<Option<u16>>, X>
+              UnifyBranch<Static<Option<u32>>, X>
+              UnifyBranch<Static<Option<u8>>, X>
+              UnifyBranch<Static<i16>, X>
+              UnifyBranch<Static<i32>, X>
+              UnifyBranch<Static<i8>, X>
+              UnifyBranch<Static<u16>, X>
+              UnifyBranch<Static<u32>, X>
+              UnifyBranch<Static<u8>, X>
+note: required by a bound in `kova_postgres::dsl::function::standard::<impl Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>>::else_`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:136:18
+    |
+131 | impl<'a, Out, X> Case<'a, Out, Then, X> {
+132 |     #[inline(always)]
+133 |     pub fn else_<V, K>(self, fallback: V) -> Case<'a, <Out as UnifyBranch<V::Output, X>>::Output, Else, X>
+...
+136 |             Out: UnifyBranch<V::Output, X> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `kova_postgres::dsl::function::standard::<impl Node<Case<'a, Engine, Out, Then, X>>>::else_`
+
+error[E0277]: incompatible `CASE` branch types: cannot unify `Static<u32>` with `Static<i32>` (under codec `_`)
+   --> src/type_check/compile_fail/default_only/narrowing_and_precision.rs:53:20
+    |
+ 53 |             .else_(User::id),
+    |              ----- ^^^^^^^^ branch type conflicts with previous `CASE` branches
+    |              |
+    |              required by a bound introduced by this call
+    |
+    = help: the trait `UnifyBranch<Static<i32>, _>` is not implemented for `Static<u32>`
+    = note: all `THEN` and `ELSE` branches in a `CASE` expression must share a common compatible SQL type.
+    = help: `Static<u32>` implements trait `UnifyBranch<Rhs, X>`:
+              UnifyBranch<Static<&f64>, X>
+              UnifyBranch<Static<&i64>, X>
+              UnifyBranch<Static<&u16>, X>
+              UnifyBranch<Static<&u64>, X>
+              UnifyBranch<Static<&u8>, X>
+              UnifyBranch<Static<&usize>, X>
+              UnifyBranch<Static<Option<f64>>, X>
+              UnifyBranch<Static<Option<i64>>, X>
+              UnifyBranch<Static<Option<u16>>, X>
+              UnifyBranch<Static<Option<u64>>, X>
+              UnifyBranch<Static<Option<u8>>, X>
+              UnifyBranch<Static<Option<usize>>, X>
+              UnifyBranch<Static<f64>, X>
+              UnifyBranch<Static<i64>, X>
+              UnifyBranch<Static<u16>, X>
+              UnifyBranch<Static<u64>, X>
+              UnifyBranch<Static<u8>, X>
+              UnifyBranch<Static<usize>, X>
+note: required by a bound in `kova_postgres::dsl::function::standard::<impl Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>>::else_`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:136:18
+    |
+131 | impl<'a, Out, X> Case<'a, Out, Then, X> {
+132 |     #[inline(always)]
+133 |     pub fn else_<V, K>(self, fallback: V) -> Case<'a, <Out as UnifyBranch<V::Output, X>>::Output, Else, X>
+...
+136 |             Out: UnifyBranch<V::Output, X> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `kova_postgres::dsl::function::standard::<impl Node<Case<'a, Engine, Out, Then, X>>>::else_`

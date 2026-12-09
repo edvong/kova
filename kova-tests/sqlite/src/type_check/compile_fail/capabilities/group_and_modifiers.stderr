@@ -11,11 +11,11 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::CountMarker` cannot be use
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::CountMarker, Wildcard, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
@@ -43,11 +43,11 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, AppCodec>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
@@ -75,11 +75,11 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
     = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -106,11 +106,11 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::JsonGroupArrayMarker` cann
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_sqlite::dsl::function::aggregate::JsonGroupArrayMarker, Node<kova_kernel::dsl::column::Column<i32>>, AppCodec>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_sqlite::dsl::function::aggregate::JsonGroupArrayMarker, Node<kova_kernel::dsl::column::Column<i32>>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
@@ -138,11 +138,11 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::JsonbGroupArrayMarker` can
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_sqlite::dsl::function::aggregate::JsonbGroupArrayMarker, Node<kova_kernel::dsl::column::Column<i32>>, AppCodec>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_sqlite::dsl::function::aggregate::JsonbGroupArrayMarker, Node<kova_kernel::dsl::column::Column<i32>>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
@@ -170,11 +170,11 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, AppCodec>` to implement `kova_kernel::dsl::can::CanGroup`
     = note: 2 redundant requirements hidden
@@ -204,11 +204,11 @@ error[E0277]: `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::ds
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -235,11 +235,11 @@ error[E0277]: `kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::ds
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonbObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonbObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -266,11 +266,11 @@ error[E0277]: `kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>` cannot
               Node<T>
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
-              kova_kernel::dsl::function::scalar::LowerMarker
             and $N others
     = note: required for `Node<kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>>` to implement `kova_kernel::dsl::clause::group_by::IntoGroupBy<'_, Engine, AppCodec>`
     = note: required for `Node<kova_sqlite::dsl::function::fts5::InnerBm25<'_, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::group_by::GroupBy<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -301,12 +301,12 @@ error[E0277]: the trait bound `kova_sqlite::dsl::function::json::InnerJsonObject
     = help: the following other types implement trait `kova_kernel::dsl::can::CanOrder`:
               kova_kernel::dsl::column::Column<T, M, Mode>
               kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+              kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
               kova_kernel::dsl::function::scalar::AbsMarker
               kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
               kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
               kova_kernel::dsl::function::scalar::LengthMarker
               kova_kernel::dsl::function::scalar::LowerMarker
-              kova_kernel::dsl::function::scalar::Scalar<M, E>
             and $N others
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::clause::order::IntoOrdering<'_, Engine, AppCodec>`
     = note: required for `Node<kova_sqlite::dsl::function::json::InnerJsonObject<kova_sqlite::dsl::function::json::JsonObjectMarker, (Node<kova_kernel::dsl::column::Column<i32>>, Node<kova_kernel::dsl::column::Column<String>>), kova_kernel::dsl::arg::ArgTuple<(kova_kernel::dsl::arg::ArgAst, kova_kernel::dsl::arg::ArgAst)>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::order::Ordering<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
@@ -333,11 +333,11 @@ error[E0277]: `kova_kernel::dsl::function::aggregate::SumMarker` cannot be used 
              Node<T>
              kova_kernel::dsl::column::Column<T, M, Mode>
              kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+             kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
              kova_kernel::dsl::function::scalar::AbsMarker
              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
              kova_kernel::dsl::function::scalar::LengthMarker
-             kova_kernel::dsl::function::scalar::LowerMarker
            and $N others
    = note: required for `kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, _>` to implement `kova_kernel::dsl::can::CanGroup`
    = note: required for `Node<kova_kernel::dsl::function::aggregate::Aggregate<'_, Engine, kova_kernel::dsl::function::aggregate::SumMarker, Node<kova_kernel::dsl::column::Column<f64>>, _>>` to implement `kova_kernel::dsl::function::window::IntoPartitionBy<'_, Engine, _>`
@@ -364,11 +364,11 @@ error[E0277]: `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<
              Node<T>
              kova_kernel::dsl::column::Column<T, M, Mode>
              kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>
+             kova_kernel::dsl::function::case::Case<'a, DB, Out, S, X>
              kova_kernel::dsl::function::scalar::AbsMarker
              kova_kernel::dsl::function::scalar::Coalesce<'a, DB, Output, X>
              kova_kernel::dsl::function::scalar::Concat<'a, DB, X>
              kova_kernel::dsl::function::scalar::LengthMarker
-             kova_kernel::dsl::function::scalar::LowerMarker
            and $N others
    = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, _>>` to implement `kova_kernel::dsl::function::window::IntoPartitionBy<'_, Engine, _>`
    = note: required for `Node<kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'_, Node<kova_kernel::dsl::column::Column<String>>, _>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::function::window::PartitionBy<'_, Engine, _>, kova_kernel::dsl::arg::ArgAst>`
@@ -555,8 +555,8 @@ error[E0599]: the method `distinct` exists for struct `Node<kova_kernel::dsl::co
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanDistinct` or `_: SetDistinct`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanDistinct` or `_: SetDistinct`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<i32>: kova_kernel::dsl::can::CanDistinct`
@@ -669,3 +669,74 @@ note: required by a bound in `Node::<T>::order_by`
 359 |         where
 360 |             T: CanOrderBy + SetOrderBy<'a, Sqlite, X>,
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::order_by`
+
+error[E0277]: window clause `.over(...)` is not available on `kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>`
+   --> src/type_check/compile_fail/capabilities/group_and_modifiers.rs:53:71
+    |
+ 53 |     let _ = client.select::<User>().columns(Concat((User::name, "a")).over(Window()));
+    |                                                                       ^^^^ only aggregate and window functions support `.over(...)`
+    |
+    = help: the trait `kova_kernel::dsl::can::CanWindow` is not implemented for `kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>`
+help: the following other types implement trait `kova_kernel::dsl::can::CanWindow`
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/aggregate.rs:110:1
+    |
+110 | impl<'a, DB: Database, M, E, X> CanWindow for Aggregate<'a, DB, M, E, X> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>`
+    |
+   ::: /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/aggregate.rs:156:1
+    |
+156 | impl<'a, T, X> CanWindow for InnerGroupConcat<'a, T, X> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'a, T, X>`
+note: required by a bound in `Node::<T>::over`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:346:16
+    |
+342 | impl<'a, T> Node<T> {
+343 |     #[inline(always)]
+344 |     pub fn over<X>(self, window: Window<'a, Sqlite, X>) -> Self
+345 |         where
+346 |             T: CanWindow + SetWindow<'a, Sqlite, X> {
+    |                ^^^^^^^^^ required by this bound in `Node::<T>::over`
+
+error[E0277]: the trait bound `kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>: kova_kernel::dsl::function::SetWindow<'_, Engine, _>` is not satisfied
+   --> src/type_check/compile_fail/capabilities/group_and_modifiers.rs:53:76
+    |
+ 53 |     let _ = client.select::<User>().columns(Concat((User::name, "a")).over(Window()));
+    |                                                                       ---- ^^^^^^^^ unsatisfied trait bound
+    |                                                                       |
+    |                                                                       required by a bound introduced by this call
+    |
+    = help: the trait `kova_kernel::dsl::function::SetWindow<'_, Engine, _>` is not implemented for `kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>`
+help: the following other types implement trait `kova_kernel::dsl::function::SetWindow<'a, DB, X>`
+   --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/aggregate.rs:100:1
+    |
+100 | impl<'a, DB: Database, M, E, X> SetWindow<'a, DB, X> for Aggregate<'a, DB, M, E, X> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_kernel::dsl::function::aggregate::Aggregate<'a, DB, M, E, X>` implements `kova_kernel::dsl::function::SetWindow<'a, DB, X>`
+    |
+   ::: /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/aggregate.rs:141:1
+    |
+141 | impl<'a, T, X> SetWindow<'a, Sqlite, X> for InnerGroupConcat<'a, T, X> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `kova_sqlite::dsl::function::aggregate::InnerGroupConcat<'a, T, X>` implements `kova_kernel::dsl::function::SetWindow<'a, Engine, X>`
+note: required by a bound in `Node::<T>::over`
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/node.rs:346:28
+    |
+342 | impl<'a, T> Node<T> {
+343 |     #[inline(always)]
+344 |     pub fn over<X>(self, window: Window<'a, Sqlite, X>) -> Self
+345 |         where
+346 |             T: CanWindow + SetWindow<'a, Sqlite, X> {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::over`
+
+error[E0599]: the method `distinct` exists for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/capabilities/group_and_modifiers.rs:55:58
+   |
+55 |         Case().when(User::id.eq(1)).then("a").else_("b").distinct(),
+   |                                                          ^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:75:1
+   |
+75 | pub struct Case<'a, DB: Database, Out, S, X> {
+   | -------------------------------------------- doesn't satisfy `_: CanDistinct` or `_: SetDistinct`
+   |
+   = note: the following trait bounds were not satisfied:
+           `kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>: kova_kernel::dsl::can::CanDistinct`
+           `kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>: kova_kernel::dsl::function::SetDistinct`

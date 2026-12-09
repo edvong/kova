@@ -641,17 +641,17 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
     |                                     |
     |                                     required by a bound introduced by this call
     |
-    = help: the trait `Decode` is not implemented for `u8`
+    = help: the trait `kova::codec::Decode` is not implemented for `u8`
     = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-    = help: the following other types implement trait `Decode<X>`:
+    = help: the following other types implement trait `kova::codec::Decode<X>`:
               f32
               f64
               i16
               i32
               i64
-    = note: required for `Option<u8>` to implement `Decode`
-    = note: required for `Engine` to implement `kova_kernel::types::codec::Decode<Option<u8>, ()>`
+    = note: required for `Option<u8>` to implement `kova::codec::Decode`
+    = note: required for `Engine` to implement `kova::types::Decode<Option<u8>, ()>`
     = note: required for `Option<u8>` to implement `DecodeColumn<Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
@@ -669,17 +669,17 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
  22 |     let _ = client.select::<User>().load_in::<Option<u8>>().await;
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not decodable under codec `()`
     |
-    = help: the trait `Decode` is not implemented for `u8`
+    = help: the trait `kova::codec::Decode` is not implemented for `u8`
     = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-    = help: the following other types implement trait `Decode<X>`:
+    = help: the following other types implement trait `kova::codec::Decode<X>`:
               f32
               f64
               i16
               i32
               i64
-    = note: required for `Option<u8>` to implement `Decode`
-    = note: required for `Engine` to implement `kova_kernel::types::codec::Decode<Option<u8>, ()>`
+    = note: required for `Option<u8>` to implement `kova::codec::Decode`
+    = note: required for `Engine` to implement `kova::types::Decode<Option<u8>, ()>`
     = note: required for `Option<u8>` to implement `DecodeColumn<Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16
@@ -697,17 +697,17 @@ error[E0277]: type `u8` cannot be decoded from a PostgreSQL value under codec `(
  22 |     let _ = client.select::<User>().load_in::<Option<u8>>().await;
     |                                                             ^^^^^ not decodable under codec `()`
     |
-    = help: the trait `Decode` is not implemented for `u8`
+    = help: the trait `kova::codec::Decode` is not implemented for `u8`
     = note: if `u8` is a custom type, implement `Decode<()> for u8` and register `kova::codec!((), u8)`.
             for narrowing integer extractions (`i8`, `u8`, `u16`, `u32`, `u64`, `usize`, `isize`), enable the `narrow-cast` feature.
-    = help: the following other types implement trait `Decode<X>`:
+    = help: the following other types implement trait `kova::codec::Decode<X>`:
               f32
               f64
               i16
               i32
               i64
-    = note: required for `Option<u8>` to implement `Decode`
-    = note: required for `Engine` to implement `kova_kernel::types::codec::Decode<Option<u8>, ()>`
+    = note: required for `Option<u8>` to implement `kova::codec::Decode`
+    = note: required for `Engine` to implement `kova::types::Decode<Option<u8>, ()>`
     = note: required for `Option<u8>` to implement `DecodeColumn<Engine, ()>`
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_in`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:247:16

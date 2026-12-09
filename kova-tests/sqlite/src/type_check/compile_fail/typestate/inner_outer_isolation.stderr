@@ -282,11 +282,11 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `Exists`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:80:12
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:90:12
     |
- 78 | pub fn Exists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
- 79 |     where
- 80 |         V: IntoSelectStatement<'a, Sqlite, X> {
+ 88 | pub fn Exists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
+ 89 |     where
+ 90 |         V: IntoSelectStatement<'a, Sqlite, X> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Exists`
 
 error[E0277]: the trait bound `kova::query::Select<'_, models::type_check::user::User, kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>, kova_sqlite::query::select::JustAddFrom, ()>: kova_kernel::dsl::statement::select::IntoSelectStatement<'_, Engine, _>` is not satisfied
@@ -306,9 +306,9 @@ help: the trait `kova_kernel::dsl::statement::select::IntoSelectStatement<'_, En
     | |_______________________________________^
     = help: for that trait implementation, expected `kova_sqlite::query::select::InnerQuery`, found `kova_sqlite::query::select::OuterQuery<'_, kova_sqlite::types::conn::SqlitePool>`
 note: required by a bound in `NotExists`
-   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:87:12
+   --> /Users/me/Workspace/kova/kova-sqlite/src/dsl/function/standard.rs:97:12
     |
- 85 | pub fn NotExists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
- 86 |     where
- 87 |         V: IntoSelectStatement<'a, Sqlite, X> {
+ 95 | pub fn NotExists<'a, V, X>(v: V) -> Condition<'a, Sqlite, X>
+ 96 |     where
+ 97 |         V: IntoSelectStatement<'a, Sqlite, X> {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `NotExists`

@@ -1,6 +1,6 @@
 use kova::Options;
 use kova::dsl::{Column, Constraint};
-use kova::dsl::func::{Count, JsonbBuildObject, Lower, RowNumber, Unnest, Wildcard};
+use kova::dsl::func::{Case, Coalesce, Concat, Count, JsonbBuildObject, Lower, RowNumber, Unnest, Wildcard};
 use kova::types::IdentifierMeta;
 use models::type_check::event_log::EventLog;
 use models::type_check::user::User;
@@ -39,4 +39,7 @@ fn main() {
     // 6. Parameterized arithmetic or JSONB text extraction expressions cannot be ON CONFLICT targets
     let _ = client.insert(&user).on_conflict(User::id.add(1));
     let _ = client.insert(&user).on_conflict(EventLog::metadata.json_path_text("key"));
+    let _ = client.insert(&user).on_conflict(Concat((User::name, "a")));
+    let _ = client.insert(&user).on_conflict(Coalesce(User::bio, "a"));
+    let _ = client.insert(&user).on_conflict(Case().when(User::bio.eq("a").then("b")));
 }

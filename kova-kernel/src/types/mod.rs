@@ -12,7 +12,7 @@ mod row;
 mod value;
 
 pub use {
-    codec::{Decode, Encode},
+    codec::{Decode, Encode, EncodeRef},
     conn::{
         Connection, ConnectionAsync, ConnectionSync, Executable, ExecutableAsync, ExecutableSync,
     },

@@ -1,3 +1,4 @@
+use kova::dsl::func::Case;
 use kova::Options;
 use kova::dsl::Column;
 use models::type_check::order::Order;
@@ -37,4 +38,18 @@ fn main() {
     let _ = client.select::<User>().filter(User::id.eq(Order::amount));
     let _ = client.select::<User>().columns(User::id.add(10_i64));
     let _ = client.select::<User>().filter(User::id.between(1_i64, 10_i64));
+
+    // 6. Case branch unification rejects lossy i64 <-> f64 and same-width u32 <-> i32
+    let _ = client.select::<Order>().columns(
+        Case()
+            .when(Order::is_active.eq(true))
+            .then(100_i64)
+            .else_(Order::amount),
+    );
+    let _ = client.select::<User>().columns(
+        Case()
+            .when(User::is_active.eq(true))
+            .then(10_u32)
+            .else_(User::id),
+    );
 }

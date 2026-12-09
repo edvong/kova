@@ -1,6 +1,6 @@
-use kova::dsl::Column;
-use kova::types::{ColumnMeta, Database, Engine, FromRow, Model, Relation};
 use kova::Result;
+use kova::dsl::Column;
+use kova::types::{ColumnMeta, Database, FromRow, Model, Relation};
 
 pub struct Comment;
 
@@ -8,17 +8,18 @@ impl Relation for Comment {
     const NAME: &'static str = "comment";
 }
 
-impl<X> FromRow<Engine, X> for Comment {
+impl<DB: Database, X> FromRow<DB, X> for Comment {
     const COLUMN_COUNT: usize = 0;
 
-    fn from_row_at(_: &<Engine as Database>::Row<'_>, _idx: &mut usize) -> Result<Self> {
+    fn from_row_at(_: &<DB as Database>::Row<'_>, _idx: &mut usize) -> Result<Self> {
         unimplemented!()
     }
 }
 
-impl<X> Model<Engine, X> for Comment {
+impl<DB: Database, X> Model<DB, X> for Comment {
     const COLUMNS_META: &'static [ColumnMeta] = &[];
-    fn write_values<'a>( &'a self, _out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<()> {
+
+    fn write_values<'a>(&'a self, _out: &mut Vec<<DB as Database>::Value<'a>>) -> Result<()> {
         unimplemented!()
     }
 }

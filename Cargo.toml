@@ -11,22 +11,21 @@ exclude = ["kova-tests"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Edmond Vong <edmond@edvong.com>"]
 description = "A compile-time checked Rust ORM and SQL query builder for PostgreSQL and SQLite, with no query macros, no trait imports, and flat builder types."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/edvong/kova"
-documentation = "https://docs.rs/kova"
 keywords = ["postgres", "sqlite", "orm", "sql", "database"]
 categories = ["database", "asynchronous"]
 
 [workspace.dependencies]
-kova-kernel = { path = "kova-kernel", version = "0.1.1" }
-kova-derive = { path = "kova-derive", version = "0.1.1" }
-kova-postgres = { path = "kova-postgres", version = "0.1.1" }
-kova-sqlite = { path = "kova-sqlite", version = "0.1.1" }
+kova-kernel = { path = "kova-kernel", version = "0.2.0" }
+kova-derive = { path = "kova-derive", version = "0.2.0" }
+kova-postgres = { path = "kova-postgres", version = "0.2.0" }
+kova-sqlite = { path = "kova-sqlite", version = "0.2.0" }
 
 tokio-postgres = "0.7"
 deadpool-postgres = "0.15.0"
@@ -34,7 +33,7 @@ deadpool-postgres = "0.15.0"
 rustls = "0.23"
 tokio-postgres-rustls = "0.14"
 
-native-tls = "0.2.18"
+native-tls = "0.2"
 postgres-native-tls = "0.5"
 
 rusqlite = "0.43.0"

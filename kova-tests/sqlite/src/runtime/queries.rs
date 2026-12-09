@@ -1,7 +1,8 @@
 use crate::runtime::runtime_client;
 use kova::Model;
 use kova::dsl::func::{
-    Count, FrameBound, GroupConcat, JsonEach, JsonTree, Sum, Wildcard, Window,
+    Case, Coalesce, Concat, Count, FrameBound, GroupConcat, JsonEach, JsonTree, Sum, Trim, Wildcard,
+    Window,
 };
 use kova::query::Select;
 use models::runtime::order::Order;
@@ -255,26 +256,14 @@ fn one_extraction_and_exists_not_exists_execution() {
 }
 
 #[test]
-fn rem_trim_and_coalesce_runtime_execution() {
-    use kova::dsl::func::{Coalesce, Concat, Trim};
+fn scalar_functions_and_case_when_runtime_execution() {
     let client = runtime_client();
 
     client
         .insert(vec![
-            User {
-                id: 0,
-                name: "  Alice  ".into(),
-                bio: None,
-                balance: 17.0,
-                is_active: true,
-            },
-            User {
-                id: 0,
-                name: "  Bob  ".into(),
-                bio: Some("  Builder  ".into()),
-                balance: 25.0,
-                is_active: true,
-            },
+            User { id: 0, name: "  Alice  ".into(), bio: None, balance: 1500.0, is_active: true },
+            User { id: 0, name: "  Bob  ".into(), bio: Some("  Builder  ".into()), balance: 300.0, is_active: true },
+            User { id: 0, name: "  Charlie  ".into(), bio: None, balance: 20.0, is_active: false },
         ])
         .execute()
         .unwrap();
@@ -283,19 +272,39 @@ fn rem_trim_and_coalesce_runtime_execution() {
         .select::<User>()
         .columns((
             Trim(User::name),
-            Concat((Trim(User::name), " - ", Trim(Coalesce(User::bio, "NoBio")))),
-            User::id.add(10).rem(3),
-
+            Concat((Trim(User::name), ": ", Trim(Coalesce(User::bio, "  N/A  ")))),
+            Case()
+                .when(User::balance.ge(1000.0))
+                .then("VIP")
+                .when(User::balance.ge(100.0))
+                .then("Regular")
+                .else_("Basic"),
+            Case()
+                .when(User::is_active.eq(true))
+                .then(User::id.add(10).rem(3)),
         ))
         .order_by(User::id.asc())
-        .load_in::<(String, String, i32)>()
+        .load_in::<(String, String, String, Option<i32>)>()
         .unwrap();
 
     assert_eq!(
         rows,
         vec![
-            ("Alice".to_string(), "Alice - NoBio".to_string(), 2),  // (1 + 10) % 3 = 2
-            ("Bob".to_string(), "Bob - Builder".to_string(), 0),    // (2 + 10) % 3 = 0
+            ("Alice".to_string(), "Alice: N/A".to_string(), "VIP".to_string(), Some(2)),
+            ("Bob".to_string(), "Bob: Builder".to_string(), "Regular".to_string(), Some(0)),
+            ("Charlie".to_string(), "Charlie: N/A".to_string(), "Basic".to_string(), None),
         ]
     );
+
+    let active_total = client
+        .select::<User>()
+        .columns(Sum(
+            Case()
+                .when(User::is_active.eq(true))
+                .then(User::balance)
+                .else_(0.0),
+        ))
+        .one_in::<f64>()
+        .unwrap();
+    assert_eq!(active_total, Some(1800.0));
 }

@@ -1,5 +1,5 @@
 use crate::types::Sqlite;
-use kova_kernel::dsl::func::{Aggregate, Coalesce, Scalar};
+use kova_kernel::dsl::func::{Aggregate, Case, CaseComplete, Coalesce, Scalar};
 use kova_kernel::dsl::{
     CanString, Column, Dynamic, JsonType, JsonbType, Static, TypedNode,
 };
@@ -77,3 +77,8 @@ impl<'a, M, E, X> CanSqliteJson<X> for Aggregate<'a, Sqlite, M, E, X>
 }
 
 impl<'a, Output: CanSqliteJson<X>, X> CanSqliteJson<X> for Coalesce<'a, Sqlite, Output, X> {}
+
+impl<'a, Out, S: CaseComplete<Out>, X> CanSqliteJson<X> for Case<'a, Sqlite, Out, S, X>
+    where
+        S::Output: CanSqliteJson<X> {
+}

@@ -17,6 +17,7 @@ pub type Client<X = ()> = kova_kernel::database::Client<types::Engine, kova_kern
 #[cfg(feature = "sqlite")]
 pub type Client<X = ()> = kova_kernel::database::Client<types::Engine, kova_kernel::types::Sync, X>;
 
+#[cfg(any(feature = "postgres", feature = "sqlite"))]
 pub type Transaction<'b, 't, X = ()> = kova_kernel::database::Transaction<'b, 't, types::Engine, X>;
 
 pub mod options {
@@ -29,7 +30,8 @@ pub mod options {
 
 pub mod types {
     pub use kova_kernel::types::{
-        ColumnMeta, Cte, Database, FromRow, IdentifierMeta, Model, Relation, Row,
+        // Decode/EncodeRef: for derive
+        ColumnMeta, Cte, Database, Decode, EncodeRef, FromRow, IdentifierMeta, Model, Relation, Row,
     };
 
     #[cfg(feature = "postgres")]
@@ -42,7 +44,7 @@ pub mod types {
 pub mod codec {
     pub use crate::{codec, compatible};
     pub use kova_kernel::dsl::{
-        CanMath, CanString, Compatible, JsonType, JsonbType, Static,
+        CanMath, CanString, Compatible, JsonType, JsonbType, Static, UnifyBranch,
     };
     pub use kova_kernel::types::DecodeColumn;
 
@@ -62,20 +64,34 @@ pub mod codec {
 pub mod dsl {
     pub use kova_kernel::dsl::{Condition, Dynamic, Identifier, Table};
 
+    #[cfg(not(any(feature = "postgres", feature = "sqlite")))]
+    pub use kova_kernel::dsl::Column;
+
     #[cfg(feature = "postgres")]
     pub use kova_postgres::dsl::{Column, Constraint, LockMode, Node, WaitPolicy};
 
     #[cfg(feature = "sqlite")]
     pub use kova_sqlite::dsl::{Column, Node};
 
+    // #[cfg(feature = "postgres")]
+    // pub use kova_postgres::dsl::{Column, Constraint, LockMode, Node, WaitPolicy};
+    //
+    // #[cfg(feature = "sqlite")]
+    // pub use kova_sqlite::dsl::{Column, Node};
+
+
+
+
     pub mod func {
-        pub use kova_kernel::dsl::func::{FrameBound, FrameType, Wildcard, Window};
+        pub use kova_kernel::dsl::func::{
+            FrameBound, FrameType, Wildcard, Window, Else, Init, Then, Unset, When,
+        };
 
         #[cfg(feature = "postgres")]
         pub use kova_postgres::dsl::func::{
             // Standard
             Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
-            Upper,
+            Upper, Case,
 
             // Extension
             All, Any, ArrayAgg, CumeDist, DenseRank, GenerateSeries, JsonbAgg, JsonbArrayElements,
@@ -87,7 +103,7 @@ pub mod dsl {
         pub use kova_sqlite::dsl::func::{
             // Standard
             Abs, Avg, Coalesce, Concat, Count, Exists, Length, Lower, Max, Min, NotExists, Sum, Trim,
-            Upper,
+            Upper, Case,
 
             // Extension
             Bm25, GroupConcat, Highlight, Json, JsonEach, JsonExtract, JsonGroupArray, JsonObject,

@@ -74,9 +74,9 @@ error[E0277]: cannot extract `i128` from the database column(s)
     = note: if `i128` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), i128)`.
             if passing a tuple, ensure every element implements `Decode<()>`.
 help: the following other types implement trait `DecodeColumn<DB, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:79:13
+   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:83:13
     |
- 79 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
+ 83 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |             |
     |             `f64`
@@ -110,9 +110,9 @@ error[E0277]: cannot extract `u128` from the database column(s)
     = note: if `u128` is a custom scalar type, implement `Decode<()>` and register `kova::codec!((), u128)`.
             if passing a tuple, ensure every element implements `Decode<()>`.
 help: the following other types implement trait `DecodeColumn<DB, X>`
-   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:79:13
+   --> /Users/me/Workspace/kova/kova-kernel/src/types/codec.rs:83:13
     |
- 79 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
+ 83 |             impl<X> $crate::types::DecodeColumn<$db, X> for $prim where $prim: Decode<X> {
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |             |
     |             `f64`

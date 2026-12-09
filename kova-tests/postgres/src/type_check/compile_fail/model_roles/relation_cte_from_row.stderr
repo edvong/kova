@@ -375,14 +375,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyCte` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
@@ -408,14 +408,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyCte` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
@@ -441,14 +441,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyCte`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyCte` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
@@ -476,14 +476,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyRelation` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
@@ -509,14 +509,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyRelation` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16
@@ -542,14 +542,14 @@ help: the trait `FromRow<Engine, ()>` is not implemented for `OnlyRelation`
     = note: expected a type that implements `FromRow<Engine, ()>`.
             if `OnlyRelation` is a struct, ensure it derives `Model` or `FromRow` and all fields implement `Decode` under codec `()`.
     = help: the following other types implement trait `FromRow<DB, X>`:
-              `Option<T>` implements `FromRow<DB, X>`
-              `models::runtime::comment::Comment` implements `FromRow<Engine, X>`
-              `models::runtime::event_log::EventLog` implements `FromRow<Engine, X>`
-              `models::runtime::order::Order` implements `FromRow<Engine, X>`
-              `models::runtime::post::Post` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::CommentDto` implements `FromRow<Engine, X>`
-              `models::runtime::post_view::PostView` implements `FromRow<Engine, X>`
-              `models::runtime::user::User` implements `FromRow<Engine, X>`
+              Option<T>
+              models::runtime::comment::Comment
+              models::runtime::event_log::EventLog
+              models::runtime::order::Order
+              models::runtime::post::Post
+              models::runtime::post_view::CommentDto
+              models::runtime::post_view::PostView
+              models::runtime::user::User
             and $N others
 note: required by a bound in `kova::query::Select::<'a, T, kova_postgres::query::select::OuterQuery<'c, E>, S, X>::load_as`
    --> /Users/me/Workspace/kova/kova-postgres/src/query/select.rs:241:16

@@ -6,8 +6,8 @@ error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::column:
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<i32, IdentifierMeta>: kova_kernel::dsl::can::CanAssignment`
@@ -20,8 +20,8 @@ error[E0599]: the method `increment` exists for struct `Node<kova_kernel::dsl::c
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<i32, IdentifierMeta>: kova_kernel::dsl::can::CanAssignment`
@@ -34,8 +34,8 @@ error[E0599]: the method `decrement` exists for struct `Node<kova_kernel::dsl::c
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<i32, IdentifierMeta>: kova_kernel::dsl::can::CanAssignment`
@@ -48,8 +48,8 @@ error[E0599]: the method `excluded` exists for struct `Node<kova_kernel::dsl::co
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<models::type_check::post_view::Author, IdentifierMeta>: kova_kernel::dsl::can::CanAssignment`
@@ -62,8 +62,8 @@ error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::column:
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<String, IdentifierMeta>: kova_kernel::dsl::can::CanAssignment`
@@ -76,8 +76,8 @@ error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::column:
    |
   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/column.rs:11:1
    |
-11 | pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
-   | ------------------------------------------------------ doesn't satisfy `_: CanAssignment`
+11 | pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
+   | ---------------------------------------------------------------- doesn't satisfy `_: CanAssignment`
    |
    = note: the following trait bounds were not satisfied:
            `kova_kernel::dsl::column::Column<Dynamic, IdentifierMeta, Dynamic>: kova_kernel::dsl::can::CanAssignment`
@@ -151,3 +151,59 @@ error[E0599]: the method `set` exists for struct `Node<kova_sqlite::dsl::functio
    |
    = note: the following trait bounds were not satisfied:
            `kova_sqlite::dsl::function::fts5::InnerBm25<'_, _>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::TrimMarker, Node<kova_kernel::dsl::column::Column<String>>>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:35:58
+   |
+35 |     let _ = client.update::<User>().set(Trim(User::name).set("alice"));
+   |                                                          ^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:16:1
+   |
+16 | pub struct Scalar<M, E>(pub E, PhantomData<M>);
+   | ----------------------- doesn't satisfy `_: CanAssignment`
+   |
+   = note: the following trait bounds were not satisfied:
+           `kova_kernel::dsl::function::scalar::Scalar<kova_kernel::dsl::function::scalar::TrimMarker, Node<kova_kernel::dsl::column::Column<String>>>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, _>>`, but its trait bounds were not satisfied
+   --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:36:72
+    |
+ 36 |     let _ = client.update::<User>().set(Coalesce(User::bio, "default").set("alice"));
+    |                                                                        ^^^ method cannot be called due to unsatisfied trait bounds
+    |
+   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:126:1
+    |
+126 | pub struct Coalesce<'a, DB: Database, Output, X> {
+    | ------------------------------------------------ doesn't satisfy `_: CanAssignment`
+    |
+    = note: the following trait bounds were not satisfied:
+            `kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, _>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>>`, but its trait bounds were not satisfied
+   --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:37:67
+    |
+ 37 |     let _ = client.update::<User>().set(Concat((User::name, "!")).set("alice"));
+    |                                                                   ^^^ method cannot be called due to unsatisfied trait bounds
+    |
+   ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/scalar.rs:209:1
+    |
+209 | pub struct Concat<'a, DB: Database, X> {
+    | -------------------------------------- doesn't satisfy `_: CanAssignment`
+    |
+    = note: the following trait bounds were not satisfied:
+            `kova_kernel::dsl::function::scalar::Concat<'_, Engine, _>: kova_kernel::dsl::can::CanAssignment`
+
+error[E0599]: the method `set` exists for struct `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>>`, but its trait bounds were not satisfied
+  --> src/type_check/compile_fail/capabilities/assignment_readonly.rs:40:63
+   |
+40 |         .set(Case().when(User::id.eq(1)).then("a").else_("b").set("c"));
+   |                                                               ^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:75:1
+   |
+75 | pub struct Case<'a, DB: Database, Out, S, X> {
+   | -------------------------------------------- doesn't satisfy `_: CanAssignment`
+   |
+   = note: the following trait bounds were not satisfied:
+           `kova_kernel::dsl::function::case::Case<'_, Engine, Static<&str>, Else, _>: kova_kernel::dsl::can::CanAssignment`

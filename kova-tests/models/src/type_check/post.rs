@@ -1,5 +1,5 @@
 use kova::dsl::Column;
-use kova::types::{ColumnMeta, Database, Engine, FromRow, Model, Relation};
+use kova::types::{ColumnMeta, Database, FromRow, Model, Relation};
 
 pub struct Post;
 
@@ -7,17 +7,18 @@ impl Relation for Post {
     const NAME: &'static str = "post";
 }
 
-impl<X> FromRow<Engine, X> for Post {
+impl<DB: Database, X> FromRow<DB, X> for Post {
     const COLUMN_COUNT: usize = 0;
 
-    fn from_row_at(_: &<Engine as Database>::Row<'_>, _idx: &mut usize) -> kova::Result<Self> {
+    fn from_row_at(_: &<DB as Database>::Row<'_>, _idx: &mut usize) -> kova::Result<Self> {
         unimplemented!()
     }
 }
 
-impl<X> Model<Engine, X> for Post {
+impl<DB: Database, X> Model<DB, X> for Post {
     const COLUMNS_META: &'static [ColumnMeta] = &[];
-    fn write_values<'a>( &'a self, _out: &mut Vec<<Engine as Database>::Value<'a>>) -> kova::Result<()> {
+
+    fn write_values<'a>(&'a self, _out: &mut Vec<<DB as Database>::Value<'a>>) -> kova::Result<()> {
         unimplemented!()
     }
 }

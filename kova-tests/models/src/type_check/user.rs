@@ -1,9 +1,8 @@
 #![allow(unreachable_code, dead_code, unused)]
 
 use kova::{Error, Result};
-use kova::codec::{Decode, Encode};
 use kova::dsl::{Column, Table};
-use kova::types::{ColumnMeta, Database, Engine, FromRow, Model, Relation, Row};
+use kova::types::{ColumnMeta, Database, Decode, EncodeRef, FromRow, Model, Relation, Row};
 
 #[derive(Default, Clone)]
 pub struct User {
@@ -21,21 +20,35 @@ impl Relation for User {
     const NAME: &'static str = "user";
 }
 
-impl<X> FromRow<Engine, X> for User {
-    const COLUMN_COUNT: usize = 0;
+impl<DB, X> FromRow<DB, X> for User
+    where
+        DB: Database,
+        DB: Decode<i32, X>,
+        DB: Decode<String, X>,
+        DB: Decode<Option<String>, X>,
+        DB: Decode<f64, X>,
+        DB: Decode<bool, X> {
+    const COLUMN_COUNT: usize = 5;
 
-    fn from_row_at(row: &<Engine as Database>::Row<'_>, idx: &mut usize) -> Result<Self, Error> {
+    fn from_row_at(row: &<DB as Database>::Row<'_>, idx: &mut usize) -> Result<Self, Error> {
         Ok(Self {
-            id: row.get_column::<_, X>(idx, "id")?,
-            name: row.get_column::<_, X>(idx, "name")?,
-            bio: row.get_column::<_, X>(idx, "bio")?,
-            balance: row.get_column::<_, X>(idx, "balance")?,
-            is_active: row.get_column::<_, X>(idx, "is_active")?,
+            id: Row::<'_, DB>::get_column::<i32, X>(row, idx, "id")?,
+            name: Row::<'_, DB>::get_column::<String, X>(row, idx, "name")?,
+            bio: Row::<'_, DB>::get_column::<Option<String>, X>(row, idx, "bio")?,
+            balance: Row::<'_, DB>::get_column::<f64, X>(row, idx, "balance")?,
+            is_active: Row::<'_, DB>::get_column::<bool, X>(row, idx, "is_active")?,
         })
     }
 }
 
-impl<X> Model<Engine, X> for User {
+impl<DB, X> Model<DB, X> for User
+    where
+        DB: Database,
+        Self: FromRow<DB, X>,
+        DB: EncodeRef<String, X>,
+        DB: EncodeRef<Option<String>, X>,
+        DB: EncodeRef<f64, X>,
+        DB: EncodeRef<bool, X> {
     const COLUMNS_META: &'static [ColumnMeta] = &[
         ColumnMeta::new("user", "id", true),
         ColumnMeta::new("user", "name", false),
@@ -44,11 +57,11 @@ impl<X> Model<Engine, X> for User {
         ColumnMeta::new("user", "is_active", false),
     ];
 
-    fn write_values<'a>(&'a self, out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<()> {
-        out.push(Encode::<X>::encode(&self.name)?);
-        out.push(Encode::<X>::encode(&self.bio)?);
-        out.push(Encode::<X>::encode(&self.balance)?);
-        out.push(Encode::<X>::encode(&self.is_active)?);
+    fn write_values<'a>(&'a self, out: &mut Vec<<DB as Database>::Value<'a>>) -> Result<()> {
+        out.push(<DB as EncodeRef<String, X>>::encode_ref(&self.name)?);
+        out.push(<DB as EncodeRef<Option<String>, X>>::encode_ref(&self.bio)?);
+        out.push(<DB as EncodeRef<f64, X>>::encode_ref(&self.balance)?);
+        out.push(<DB as EncodeRef<bool, X>>::encode_ref(&self.is_active)?);
         Ok(())
     }
 }

@@ -8,7 +8,7 @@ use crate::dsl::{
 use crate::types::{ColumnMeta, Database, IdentifierMeta, SetTag};
 use std::marker::PhantomData;
 
-pub struct Column<T, M = ColumnMeta, Mode = Static<T>> {
+pub struct Column<T = Dynamic, M = ColumnMeta, Mode = Static<T>> {
     meta: M,
     _marker: PhantomData<(T, Mode)>,
 }

@@ -85,6 +85,47 @@ macro_rules! compatible {
                 $crate::codec::Static<::core::option::Option<$to>>,
                 $codec,
             > for $crate::codec::Static<&'a ::core::option::Option<$from>> {}
+
+            impl $crate::codec::UnifyBranch<$crate::codec::Static<$to>, $codec>
+                for $crate::codec::Static<$from> {
+                type Output = $crate::codec::Static<$to>;
+            }
+            impl $crate::codec::UnifyBranch<$crate::codec::Static<$from>, $codec>
+                for $crate::codec::Static<$to> {
+                type Output = $crate::codec::Static<$to>;
+            }
+            impl $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$to>>,
+                $codec,
+            > for $crate::codec::Static<$from> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl $crate::codec::UnifyBranch<$crate::codec::Static<$from>, $codec>
+                for $crate::codec::Static<::core::option::Option<$to>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl $crate::codec::UnifyBranch<$crate::codec::Static<$to>, $codec>
+                for $crate::codec::Static<::core::option::Option<$from>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$from>>,
+                $codec,
+            > for $crate::codec::Static<$to> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$to>>,
+                $codec,
+            > for $crate::codec::Static<::core::option::Option<$from>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$from>>,
+                $codec,
+            > for $crate::codec::Static<::core::option::Option<$to>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
         )+
         $( $crate::compatible!(@next $codec, $($rest)*); )?
     };
@@ -123,6 +164,47 @@ macro_rules! compatible {
                 $crate::codec::Static<::core::option::Option<$to>>,
                 $codec,
             > for $crate::codec::Static<&'b ::core::option::Option<&'a $from>> {}
+
+            impl<'a> $crate::codec::UnifyBranch<$crate::codec::Static<$to>, $codec>
+                for $crate::codec::Static<&'a $from> {
+                type Output = $crate::codec::Static<$to>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<$crate::codec::Static<&'a $from>, $codec>
+                for $crate::codec::Static<$to> {
+                type Output = $crate::codec::Static<$to>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$to>>,
+                $codec,
+            > for $crate::codec::Static<&'a $from> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<$crate::codec::Static<&'a $from>, $codec>
+                for $crate::codec::Static<::core::option::Option<$to>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<$crate::codec::Static<$to>, $codec>
+                for $crate::codec::Static<::core::option::Option<&'a $from>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<&'a $from>>,
+                $codec,
+            > for $crate::codec::Static<$to> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<$to>>,
+                $codec,
+            > for $crate::codec::Static<::core::option::Option<&'a $from>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
+            impl<'a> $crate::codec::UnifyBranch<
+                $crate::codec::Static<::core::option::Option<&'a $from>>,
+                $codec,
+            > for $crate::codec::Static<::core::option::Option<$to>> {
+                type Output = $crate::codec::Static<::core::option::Option<$to>>;
+            }
         )+
     };
 }

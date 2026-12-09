@@ -1,7 +1,7 @@
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i32>` (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:10:56
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:11:56
    |
-10 |     let _ = client.select::<User>().filter(User::id.eq("not_an_int"));
+11 |     let _ = client.select::<User>().filter(User::id.eq("not_an_int"));
    |                                                     -- ^^^^^^^^^^^^ incompatible SQL type
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -30,9 +30,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<String>` (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:11:58
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:12:58
    |
-11 |     let _ = client.select::<User>().filter(User::name.eq(123_i32));
+12 |     let _ = client.select::<User>().filter(User::name.eq(123_i32));
    |                                                       -- ^^^^^^^ incompatible SQL type
    |                                                       |
    |                                                       required by a bound introduced by this call
@@ -58,9 +58,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<i32>` is not compatible with `Static<bool>` (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:12:63
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:13:63
    |
-12 |     let _ = client.select::<User>().filter(User::is_active.eq(1_i32));
+13 |     let _ = client.select::<User>().filter(User::is_active.eq(1_i32));
    |                                                            -- ^^^^^ incompatible SQL type
    |                                                            |
    |                                                            required by a bound introduced by this call
@@ -86,9 +86,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<Vec<u8>>` (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:13:64
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:14:64
    |
-13 |     let _ = client.select::<Order>().filter(Order::raw_data.eq("not_bytes"));
+14 |     let _ = client.select::<Order>().filter(Order::raw_data.eq("not_bytes"));
    |                                                             -- ^^^^^^^^^^^ incompatible SQL type
    |                                                             |
    |                                                             required by a bound introduced by this call
@@ -117,9 +117,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<&[i32]>` is not compatible with `Static<Vec<String>>` (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:14:58
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:15:58
    |
-14 |     let _ = client.select::<Post>().filter(Post::tags.eq(&[1_i32, 2_i32][..]));
+15 |     let _ = client.select::<Post>().filter(Post::tags.eq(&[1_i32, 2_i32][..]));
    |                                                       -- ^^^^^^^^^^^^^^^^^^^ incompatible SQL type
    |                                                       |
    |                                                       required by a bound introduced by this call
@@ -148,9 +148,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:15:68
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:16:68
     |
- 15 |     let _ = client.select::<User>().filter(User::id.between(1_i32, "ten"));
+ 16 |     let _ = client.select::<User>().filter(User::id.between(1_i32, "ten"));
     |                                                     -------        ^^^^^ incompatible SQL type
     |                                                     |
     |                                                     required by a bound introduced by this call
@@ -179,9 +179,9 @@ note: required by a bound in `Node::<T>::between`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::between`
 
 error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<String>>` as an operand where `Static<i32>` is expected (under codec `_`)
-  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:18:56
+  --> src/type_check/compile_fail/compatibility/type_mismatch.rs:19:56
    |
-18 |     let _ = client.select::<User>().filter(User::id.eq(User::name));
+19 |     let _ = client.select::<User>().filter(User::id.eq(User::name));
    |                                                     -- ^^^^^^^^^^ invalid or incompatible SQL operand
    |                                                     |
    |                                                     required by a bound introduced by this call
@@ -205,9 +205,9 @@ note: required by a bound in `Node::<T>::eq`
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::eq`
 
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:19:58
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:20:58
     |
- 19 |     let _ = client.select::<User>().columns(User::id.add("not_a_number"));
+ 20 |     let _ = client.select::<User>().columns(User::id.add("not_a_number"));
     |                                                      --- ^^^^^^^^^^^^^^ incompatible SQL type
     |                                                      |
     |                                                      required by a bound introduced by this call
@@ -236,9 +236,9 @@ note: required by a bound in `Node::<T>::add`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::add`
 
 error[E0277]: SQL type mismatch: `Static<&str>` is not compatible with `Static<i32>` (under codec `_`)
-   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:22:54
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:23:54
     |
- 22 |     let _ = client.update::<User>().set(User::id.set("wrong_value"));
+ 23 |     let _ = client.update::<User>().set(User::id.set("wrong_value"));
     |                                                  --- ^^^^^^^^^^^^^ incompatible SQL type
     |                                                  |
     |                                                  required by a bound introduced by this call
@@ -267,9 +267,9 @@ note: required by a bound in `Node::<T>::set`
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::set`
 
 error[E0277]: cannot use `Node<kova_kernel::dsl::column::Column<String>>` as an operand where `Static<i32>` is expected (under codec `_`)
-   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:23:54
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:24:54
     |
- 23 |     let _ = client.update::<User>().set(User::id.set(User::name));
+ 24 |     let _ = client.update::<User>().set(User::id.set(User::name));
     |                                                  --- ^^^^^^^^^^ invalid or incompatible SQL operand
     |                                                  |
     |                                                  required by a bound introduced by this call
@@ -291,3 +291,72 @@ note: required by a bound in `Node::<T>::set`
 ...
 293 |             V: IntoOperand<'a, T::Output, Postgres, K, X> {
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Node::<T>::set`
+
+error[E0277]: incompatible `CASE` branch types: cannot unify `Static<&str>` with `Static<i32>` (under codec `_`)
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:31:20
+    |
+ 31 |             .else_(123_i32),
+    |              ----- ^^^^^^^ branch type conflicts with previous `CASE` branches
+    |              |
+    |              required by a bound introduced by this call
+    |
+    = help: the trait `UnifyBranch<Static<i32>, _>` is not implemented for `Static<&str>`
+    = note: all `THEN` and `ELSE` branches in a `CASE` expression must share a common compatible SQL type.
+    = help: the following other types implement trait `UnifyBranch<Rhs, X>`:
+              `Static<&&T>` implements `UnifyBranch<Static<Option<T>>, X>`
+              `Static<&&T>` implements `UnifyBranch<Static<T>, X>`
+              `Static<&&str>` implements `UnifyBranch<Static<Option<String>>, X>`
+              `Static<&&str>` implements `UnifyBranch<Static<String>, X>`
+              `Static<&T>` implements `UnifyBranch<Static<Box<T>>, X>`
+              `Static<&T>` implements `UnifyBranch<Static<Option<T>>, X>`
+              `Static<&T>` implements `UnifyBranch<Static<T>, X>`
+              `Static<&[&str; N]>` implements `UnifyBranch<Static<Option<Vec<String>>>, X>`
+            and $N others
+note: required by a bound in `kova_postgres::dsl::function::standard::<impl Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, Then, X>>>::else_`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:136:18
+    |
+131 | impl<'a, Out, X> Case<'a, Out, Then, X> {
+132 |     #[inline(always)]
+133 |     pub fn else_<V, K>(self, fallback: V) -> Case<'a, <Out as UnifyBranch<V::Output, X>>::Output, Else, X>
+...
+136 |             Out: UnifyBranch<V::Output, X> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `kova_postgres::dsl::function::standard::<impl Node<Case<'a, Engine, Out, Then, X>>>::else_`
+
+error[E0277]: incompatible `CASE` branch types: cannot unify `Static<i32>` with `Static<bool>` (under codec `_`)
+   --> src/type_check/compile_fail/compatibility/type_mismatch.rs:38:19
+    |
+ 38 |             .then(true),
+    |              ---- ^^^^ branch type conflicts with previous `CASE` branches
+    |              |
+    |              required by a bound introduced by this call
+    |
+    = help: the trait `UnifyBranch<Static<bool>, _>` is not implemented for `Static<i32>`
+    = note: all `THEN` and `ELSE` branches in a `CASE` expression must share a common compatible SQL type.
+    = help: `Static<i32>` implements trait `UnifyBranch<Rhs, X>`:
+              UnifyBranch<Static<&f64>, X>
+              UnifyBranch<Static<&i16>, X>
+              UnifyBranch<Static<&i64>, X>
+              UnifyBranch<Static<&i8>, X>
+              UnifyBranch<Static<&u16>, X>
+              UnifyBranch<Static<&u8>, X>
+              UnifyBranch<Static<Option<f64>>, X>
+              UnifyBranch<Static<Option<i16>>, X>
+              UnifyBranch<Static<Option<i64>>, X>
+              UnifyBranch<Static<Option<i8>>, X>
+              UnifyBranch<Static<Option<u16>>, X>
+              UnifyBranch<Static<Option<u8>>, X>
+              UnifyBranch<Static<f64>, X>
+              UnifyBranch<Static<i16>, X>
+              UnifyBranch<Static<i64>, X>
+              UnifyBranch<Static<i8>, X>
+              UnifyBranch<Static<u16>, X>
+              UnifyBranch<Static<u8>, X>
+note: required by a bound in `kova_postgres::dsl::function::standard::<impl Node<kova_kernel::dsl::function::case::Case<'a, Engine, Out, When, X>>>::then`
+   --> /Users/me/Workspace/kova/kova-postgres/src/dsl/function/standard.rs:126:14
+    |
+121 | impl<'a, Out, X> Case<'a, Out, When, X> {
+122 |     #[inline(always)]
+123 |     pub fn then<V, K>(self, val: V) -> Case<'a, <Out as UnifyBranch<V::Output, X>>::Output, Then, X>
+...
+126 |         Out: UnifyBranch<V::Output, X> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `kova_postgres::dsl::function::standard::<impl Node<Case<'a, Engine, Out, When, X>>>::then`

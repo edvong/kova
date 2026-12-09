@@ -29,9 +29,8 @@ fn inspect_sql(sql: &str, params: &[Value<'_>]) {
 }
 
 pub async fn capture_all<F, R>(fut: F) -> (R, Vec<CapturedQuery>)
-where
-    F: Future<Output = R>,
-{
+    where
+        F: Future<Output = R> {
     RECORDS
         .scope(RefCell::new(Vec::new()), async move {
             let result = fut.await;
@@ -43,9 +42,8 @@ where
 
 /// Captures a single SQL statement and asserts that the PostgreSQL server parsed and executed it without error.
 pub async fn capture_one<F, T>(fut: F) -> CapturedQuery
-where
-    F: Future<Output = kova::Result<T>>,
-{
+    where
+        F: Future<Output = kova::Result<T>> {
     let (res, mut logs) = capture_all(fut).await;
     assert!(
         res.is_ok(),

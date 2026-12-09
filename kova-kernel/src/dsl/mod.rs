@@ -19,12 +19,13 @@ pub(crate) mod table;
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, AbsMarker, Aggregate, AggregateBuild, AggregateMarker, Avg, AvgMarker, Coalesce,
-        CoalesceOutput, Concat, ConcatItem, Count, CountMarker, FrameBound, FrameType, Function,
-        IntoPartitionBy, Length, LengthMarker, Lower, LowerMarker, Max, MaxMarker, Min, MinMarker,
-        PartitionBy, Quantifier, Scalar, ScalarBuild, ScalarMarker, SetDistinct, SetFilter,
-        SetOrderBy, SetWindow, StandardFunction, Sum, SumMarker, Trim, TrimMarker, Upper,
-        UpperMarker, Wildcard, Window,
+        Abs, AbsMarker, Aggregate, AggregateBuild, AggregateMarker, Avg, AvgMarker, CanWhen, Case,
+        CaseComplete, Coalesce, CoalesceOutput, Concat, ConcatItem, Count, CountMarker, Else,
+        FrameBound, FrameType, Function, Init, IntoCaseBranch, IntoPartitionBy, Length,
+        LengthMarker, Lower, LowerMarker, Max, MaxMarker, Min, MinMarker, PartitionBy, Quantifier,
+        Scalar, ScalarBuild, ScalarMarker, SetDistinct, SetFilter, SetOrderBy, SetWindow,
+        StandardFunction, Sum, SumMarker, Then, Trim, TrimMarker, Unset, Upper, UpperMarker, When,
+        Wildcard, Window,
     };
 }
 
@@ -38,13 +39,13 @@ pub use {
     clause::*,
     column::Column,
     comparator::Comparator,
-    component::{Component, Std, Ext},
+    component::{Component, Ext, Std},
     condition::Condition,
     identifier::{Identifier, IntoIdentifier},
     math::Math,
     operand::{
-        AstNode, Close, Compatible, Dynamic, IntoArrayOutput, IntoOperand, JsonType, JsonbType,
-        MathOperator, Open, Operand, Static, TypedNode,
+        AstNode, Close, Compatible, Dynamic, IntoArrayOutput, IntoNullableOutput, IntoOperand,
+        JsonType, JsonbType, MathOperator, Open, Operand, Static, TypedNode, UnifyBranch,
     },
     operator::{Operator, StandardOperator},
     relation::IntoRelationList,

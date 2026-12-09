@@ -1,6 +1,6 @@
 use crate::render::{capture_all, capture_one, render_client};
+use kova::dsl::func::{Case, Coalesce, Concat, Count, Length, Lower, Sum, Trim, Wildcard};
 use kova::dsl::{LockMode, WaitPolicy};
-use kova::dsl::func::{Count, Lower, Sum, Wildcard};
 use kova::query::Select;
 use models::runtime::comment::Comment;
 use models::runtime::order::Order;
@@ -35,7 +35,7 @@ async fn select_clause_overwrite_condition_ordering_and_numbered_placeholders() 
             .offset(40)
             .load_in::<(String, f64)>(),
     )
-        .await;
+    .await;
 
     assert_eq!(
         cap.sql,
@@ -61,7 +61,7 @@ async fn pg_row_locking_modes_and_wait_policies() {
             .lock_all(LockMode::KeyShare, None)
             .load(),
     )
-        .await;
+    .await;
 
     assert_eq!(
         cap.sql,
@@ -81,8 +81,20 @@ async fn pg_polymorphic_joins_borrowed_slice_insert_and_mutation_overwrites() {
 
     // 2. Borrowed slice `&[User]` insert + Returning.
     let batch = [
-        User { id: 0, name: "u1".into(), bio: None, balance: 1.0, is_active: true },
-        User { id: 0, name: "u2".into(), bio: Some("b".into()), balance: 2.0, is_active: false },
+        User {
+            id: 0,
+            name: "u1".into(),
+            bio: None,
+            balance: 1.0,
+            is_active: true,
+        },
+        User {
+            id: 0,
+            name: "u2".into(),
+            bio: Some("b".into()),
+            balance: 2.0,
+            is_active: false,
+        },
     ];
     let cap_slice = capture_one(
         client
@@ -90,7 +102,7 @@ async fn pg_polymorphic_joins_borrowed_slice_insert_and_mutation_overwrites() {
             .returning(User::id)
             .execute_in::<i32>(),
     )
-        .await;
+    .await;
     assert_eq!(
         cap_slice.sql,
         r#"insert into "user" ("name", "bio", "balance", "is_active") values ($1, $2, $3, $4), ($5, $6, $7, $8) returning "user"."id""#
@@ -113,7 +125,7 @@ async fn pg_polymorphic_joins_borrowed_slice_insert_and_mutation_overwrites() {
             .tag::<P2>()
             .load_in::<i32>(),
     )
-        .await;
+    .await;
 
     assert_eq!(
         cap_join.sql,
@@ -133,7 +145,7 @@ async fn pg_polymorphic_joins_borrowed_slice_insert_and_mutation_overwrites() {
             .returning((User::id, Lower(User::name)))
             .execute_in::<(i32, String)>(),
     )
-        .await;
+    .await;
 
     assert_eq!(
         cap_upd.sql,
@@ -152,11 +164,49 @@ async fn pg_polymorphic_joins_borrowed_slice_insert_and_mutation_overwrites() {
             .returning(Post::id)
             .execute_in::<i32>(),
     )
-        .await;
+    .await;
 
     assert_eq!(
         cap_ins_sel.sql,
         r#"insert into "post" ("title", "content", "author_id") select "user"."name", "user"."name", "user"."id" from "user" where "user"."is_active" = $1 returning "post"."id""#
     );
     assert_eq!(cap_ins_sel.params, "[Bool(true)]");
+}
+
+#[tokio::test]
+async fn pg_concat_case_when_coalesce_trim_and_rem_rendering() {
+    let client = render_client().await;
+
+    let cap = capture_one(
+        client
+            .select::<User>()
+            .columns((
+                Concat((Trim(User::name), " - ", Lower(Coalesce(User::bio, "N/A")))),
+                Length(Trim(User::name)),
+                User::id.add(10).rem(3),
+                Case()
+                    .when(User::balance.ge(1000.0))
+                    .then("VIP")
+                    .when(User::balance.ge(100.0))
+                    .then(User::name)
+                    .else_("Basic")
+                    .alias(User::name),
+                Case()
+                    .when(User::is_active.eq(true))
+                    .then(10_i16)
+                    .when(User::id.eq(1))
+                    .then(User::id),
+            ))
+            .load_in::<(String, i64, i32, String, Option<i32>)>(),
+    )
+    .await;
+
+    assert_eq!(
+        cap.sql,
+        r#"select concat(trim("user"."name"), $1::text, lower(coalesce("user"."bio", $2))), length(trim("user"."name")), (("user"."id" + $3) % $4), case when "user"."balance" >= $5 then $6 when "user"."balance" >= $7 then "user"."name" else $8 end as "name", case when "user"."is_active" = $9 then $10 when "user"."id" = $11 then "user"."id" end from "user""#
+    );
+    assert_eq!(
+        cap.params,
+        r#"[Text(" - "), Text("N/A"), Int4(10), Int4(3), Float8(1000.0), Text("VIP"), Float8(100.0), Text("Basic"), Bool(true), Int2(10), Int4(1)]"#
+    );
 }

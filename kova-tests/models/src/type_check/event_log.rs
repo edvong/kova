@@ -1,9 +1,8 @@
 use chrono::{DateTime, Utc};
 use jiff::Timestamp;
 use kova::Result;
-use kova::codec::{Decode, Encode};
 use kova::dsl::Column;
-use kova::types::{ColumnMeta, Database, Engine, FromRow, Model, Relation, Row};
+use kova::types::{ColumnMeta, Database, Decode, EncodeRef, FromRow, Model, Relation, Row};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use url::Url;
@@ -23,37 +22,39 @@ impl Relation for EventLog {
     const NAME: &'static str = "event_log";
 }
 
-impl<X> FromRow<Engine, X> for EventLog
+impl<DB, X> FromRow<DB, X> for EventLog
     where
-        Uuid: Decode<X>,
-        String: Decode<X>,
-        DateTime<Utc>: Decode<X>,
-        Timestamp: Decode<X>,
-        Url: Decode<X>,
-        HashMap<String, String>: Decode<X> {
-    const COLUMN_COUNT: usize = 0;
+        DB: Database,
+        DB: Decode<Uuid, X>,
+        DB: Decode<String, X>,
+        DB: Decode<DateTime<Utc>, X>,
+        DB: Decode<Timestamp, X>,
+        DB: Decode<Url, X>,
+        DB: Decode<HashMap<String, String>, X> {
+    const COLUMN_COUNT: usize = 6;
 
-    fn from_row_at(row: &<Engine as Database>::Row<'_>, idx: &mut usize) -> Result<Self> {
+    fn from_row_at(row: &<DB as Database>::Row<'_>, idx: &mut usize) -> Result<Self> {
         Ok(Self {
-            id: row.get_column::<_, X>(idx, "id")?,
-            description: row.get_column::<_, X>(idx, "description")?,
-            created_at: row.get_column::<_, X>(idx, "created_at")?,
-            updated_at: row.get_column::<_, X>(idx, "updated_at")?,
-            website: row.get_column::<_, X>(idx, "website")?,
-            metadata: row.get_column::<_, X>(idx, "metadata")?,
+            id: Row::<'_, DB>::get_column::<Uuid, X>(row, idx, "id")?,
+            description: Row::<'_, DB>::get_column::<String, X>(row, idx, "description")?,
+            created_at: Row::<'_, DB>::get_column::<DateTime<Utc>, X>(row, idx, "created_at")?,
+            updated_at: Row::<'_, DB>::get_column::<Timestamp, X>(row, idx, "updated_at")?,
+            website: Row::<'_, DB>::get_column::<Url, X>(row, idx, "website")?,
+            metadata: Row::<'_, DB>::get_column::<HashMap<String, String>, X>(row, idx, "metadata")?,
         })
     }
 }
 
-impl<X> Model<Engine, X> for EventLog
+impl<DB, X> Model<DB, X> for EventLog
     where
-        Self: FromRow<Engine, X>,
-        Uuid: Encode<X>,
-        String: Encode<X>,
-        DateTime<Utc>: Encode<X>,
-        Timestamp: Encode<X>,
-        Url: Encode<X>,
-        HashMap<String, String>: Encode<X> {
+        DB: Database,
+        Self: FromRow<DB, X>,
+        DB: EncodeRef<Uuid, X>,
+        DB: EncodeRef<String, X>,
+        DB: EncodeRef<DateTime<Utc>, X>,
+        DB: EncodeRef<Timestamp, X>,
+        DB: EncodeRef<Url, X>,
+        DB: EncodeRef<HashMap<String, String>, X> {
     const COLUMNS_META: &'static [ColumnMeta] = &[
         ColumnMeta::new("event_log", "id", true),
         ColumnMeta::new("event_log", "description", false),
@@ -63,13 +64,13 @@ impl<X> Model<Engine, X> for EventLog
         ColumnMeta::new("event_log", "metadata", false),
     ];
 
-    fn write_values<'a>(&'a self, out: &mut Vec<<Engine as Database>::Value<'a>>) -> Result<()> {
-        out.push(Encode::<X>::encode(&self.id)?);
-        out.push(Encode::<X>::encode(&self.description)?);
-        out.push(Encode::<X>::encode(&self.created_at)?);
-        out.push(Encode::<X>::encode(&self.updated_at)?);
-        out.push(Encode::<X>::encode(&self.website)?);
-        out.push(Encode::<X>::encode(&self.metadata)?);
+    fn write_values<'a>(&'a self, out: &mut Vec<<DB as Database>::Value<'a>>) -> Result<()> {
+        out.push(<DB as EncodeRef<Uuid, X>>::encode_ref(&self.id)?);
+        out.push(<DB as EncodeRef<String, X>>::encode_ref(&self.description)?);
+        out.push(<DB as EncodeRef<DateTime<Utc>, X>>::encode_ref(&self.created_at)?);
+        out.push(<DB as EncodeRef<Timestamp, X>>::encode_ref(&self.updated_at)?);
+        out.push(<DB as EncodeRef<Url, X>>::encode_ref(&self.website)?);
+        out.push(<DB as EncodeRef<HashMap<String, String>, X>>::encode_ref(&self.metadata)?);
         Ok(())
     }
 }

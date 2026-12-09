@@ -5,8 +5,8 @@ use jiff::Timestamp;
 use kova::Options;
 use kova::dsl::LockMode;
 use kova::dsl::func::{
-    Abs, Avg, Coalesce, Concat, Count, JsonbArrayElements, JsonbEach, JsonbEachText, JsonbObject,
-    Length, Lower, Sum, Trim, Unnest, Upper, Wildcard,
+    Abs, Avg, Case, Coalesce, Concat, Count, JsonbArrayElements, JsonbEach, JsonbEachText,
+    JsonbObject, Length, Lower, Sum, Trim, Unnest, Upper, Wildcard,
 };
 use models::type_check::event_log::{AuditPayload, Decimal, EventLog, TagList};
 use models::type_check::post::Post;
@@ -159,6 +159,12 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
             Avg(EventLog::opt_cost),
             Abs(EventLog::cost.sub(1000_i64)),
             Trim(Coalesce(EventLog::opt_website, "https://rust-lang.org")),
+            // CanMath<AppCodec>: i64 literal and Column<Decimal> unify to Static<Decimal> in Case
+            Case()
+                .when(EventLog::cost.gt(0_i64))
+                .then(100_i64)
+                .else_(EventLog::cost)
+                .add(&base_fee),
         ))
         .filter(
             EventLog::cost.add(100_i64).gt(Decimal(500))
@@ -170,7 +176,7 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
         )
         .group_by((EventLog::cost, EventLog::opt_cost))
         .having(Sum(EventLog::cost).gt(0_i64) & Avg(EventLog::opt_cost).le(&base_fee))
-        .load_in::<(Decimal, Option<Decimal>, Decimal, Option<Decimal>, Decimal)>()
+        .load_in::<(Decimal, Decimal, Option<Decimal>, Decimal, Option<Decimal>, Decimal, String, Decimal)>()
         .await?;
 
     client
@@ -190,6 +196,7 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
             Lower(EventLog::website),
             Upper(EventLog::opt_website),
             Length(EventLog::website),
+            // CanString<AppCodec>: Concat with Column<Url>, and Case unifying &str with Column<Url> -> Static<Url>
             Concat((EventLog::website, "/path/", EventLog::opt_website)),
         ))
         .filter(
@@ -199,9 +206,14 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
                 & EventLog::opt_website.not_ilike("%tracking%")
                 & EventLog::website.matches("^https://[a-z]+")
                 & EventLog::opt_website.imatches("rust-lang")
-                & Length(EventLog::website).gt(12_i64),
+                & Length(EventLog::website).gt(12_i64)
+                & Case()
+                    .when(EventLog::description.like("%prod%"))
+                    .then("https://rust-lang.org")
+                    .else_(EventLog::website)
+                    .like("https://%")
         )
-        .load_in::<(String, String, i64)>()
+        .load_in::<(String, String, i64, String)>()
         .await?;
 
     // 3. CanPgJsonb<AppCodec> on `Column<AuditPayload>` and `Column<Option<AuditPayload>>` + SRFs
@@ -217,7 +229,14 @@ async fn compile_check_custom_domain_capabilities() -> Result<()> {
                 & EventLog::opt_payload.json_path_text("actor").eq("admin")
                 & EventLog::payload.json_has_key("level")
                 & EventLog::opt_payload.json_has_all_keys(["actor", "level"])
-                & EventLog::payload.json_path_exists("$.level ? (@ > 1)"),
+                & EventLog::payload.json_path_exists("$.level ? (@ > 1)")
+                // CanPgJsonb: &AuditPayload and Column<AuditPayload> unify to Static<AuditPayload>
+                & Case()
+                    .when(EventLog::cost.gt(0_i64))
+                    .then(&audit)
+                    .else_(EventLog::payload)
+                    .json_path_text("actor")
+                    .eq("system")
         )
         .load_as::<EventLog>()
         .await?;

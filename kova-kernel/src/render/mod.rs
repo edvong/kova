@@ -16,6 +16,11 @@ pub trait Render<'a, 's, DB: Database> {
 // Platform-specific rendering protocol (bind placeholders, pagination, conflict clauses, SRFs).
 pub trait PlatformRender<'a, 's, T>: Database {
     fn render(node: T, ctx: &mut RenderContext<'a, 's, Self>) -> Result<()>;
+
+    #[inline(always)]
+    fn render_text(node: T, ctx: &mut RenderContext<'a, 's, Self>) -> Result<()> {
+        Self::render(node, ctx)
+    }
 }
 
 // Inverts `T: Render<'a, 's, DB>` into a supertrait bound `DB: RenderDispatch<'a, 's, T>`.

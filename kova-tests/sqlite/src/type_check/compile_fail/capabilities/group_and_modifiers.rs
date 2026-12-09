@@ -1,7 +1,7 @@
 use kova::Options;
 use kova::dsl::func::{
-    Abs, Count, GroupConcat, JsonGroupArray, JsonObject, JsonbGroupArray, JsonbObject, Lower, Sum,
-    Wildcard, Window,
+    Abs, Case, Concat, Count, GroupConcat, JsonGroupArray, JsonObject, JsonbGroupArray, JsonbObject,
+    Lower, Sum, Wildcard, Window,
 };
 use models::type_check::event_log::EventLog;
 use models::type_check::order::Order;
@@ -50,4 +50,8 @@ fn main() {
     let _ = client.select::<User>().columns(User::id.distinct());
     let _ = client.select::<User>().columns(Lower(User::name).filter(User::is_active.eq(true)));
     let _ = client.select::<User>().columns(User::id.order_by(User::id.asc()));
+    let _ = client.select::<User>().columns(Concat((User::name, "a")).over(Window()));
+    let _ = client.select::<User>().columns(
+        Case().when(User::id.eq(1)).then("a").else_("b").distinct(),
+    );
 }

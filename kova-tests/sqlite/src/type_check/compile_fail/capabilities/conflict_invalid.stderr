@@ -268,3 +268,135 @@ help: consider removing this method call, as the receiver has type `Node<kova_ke
 34 -         .on_conflict(EventLog::description.bm25());
 34 +         .on_conflict(EventLog::description);
    |
+
+error[E0277]: `kova_kernel::dsl::function::scalar::Concat<'_, Engine, AppCodec>` cannot be used as an `ON CONFLICT` target
+  --> src/type_check/compile_fail/capabilities/conflict_invalid.rs:35:46
+   |
+35 |     let _ = client.insert(&user).on_conflict(Concat((User::name, "a")));
+   |                                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected a physical table column, scalar expression over physical columns, or `Constraint`
+   |                                  |
+   |                                  required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::can::CanConflict` is not implemented for `kova_kernel::dsl::function::scalar::Concat<'_, Engine, AppCodec>`
+   = help: the following other types implement trait `kova_kernel::dsl::can::CanConflict`:
+             Node<T>
+             kova_kernel::dsl::column::Column<T>
+             kova_kernel::dsl::function::scalar::AbsMarker
+             kova_kernel::dsl::function::scalar::LengthMarker
+             kova_kernel::dsl::function::scalar::LowerMarker
+             kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
+             kova_kernel::dsl::function::scalar::UpperMarker
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Concat<'_, Engine, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Concat<'_, Engine, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Concat<'_, Engine, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflictTarget<'_, Engine, (kova_kernel::dsl::component::Std, kova_kernel::dsl::arg::ArgAst), AppCodec>`
+note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
+   |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
+57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
+58 |         where
+59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
+
+error[E0277]: `kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, AppCodec>` cannot be used as an `ON CONFLICT` target
+  --> src/type_check/compile_fail/capabilities/conflict_invalid.rs:36:46
+   |
+36 |     let _ = client.insert(&user).on_conflict(Coalesce(User::bio, "a"));
+   |                                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected a physical table column, scalar expression over physical columns, or `Constraint`
+   |                                  |
+   |                                  required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::can::CanConflict` is not implemented for `kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, AppCodec>`
+   = help: the following other types implement trait `kova_kernel::dsl::can::CanConflict`:
+             Node<T>
+             kova_kernel::dsl::column::Column<T>
+             kova_kernel::dsl::function::scalar::AbsMarker
+             kova_kernel::dsl::function::scalar::LengthMarker
+             kova_kernel::dsl::function::scalar::LowerMarker
+             kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
+             kova_kernel::dsl::function::scalar::UpperMarker
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
+   = note: required for `Node<kova_kernel::dsl::function::scalar::Coalesce<'_, Engine, Static<String>, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflictTarget<'_, Engine, (kova_kernel::dsl::component::Std, kova_kernel::dsl::arg::ArgAst), AppCodec>`
+note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
+   |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
+57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
+58 |         where
+59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
+
+error[E0599]: no method named `then` found for struct `Condition<'a, DB, X>` in the current scope
+  --> src/type_check/compile_fail/capabilities/conflict_invalid.rs:37:76
+   |
+37 |     let _ = client.insert(&user).on_conflict(Case().when(User::bio.eq("a").then("b")));
+   |                                                          ---------         ^^^^ method not found in `Condition<'_, Engine, _>`
+   |                                                          |
+   |                                                          method `then` is available on `Node<kova_kernel::dsl::column::Column<Option<String>>>`
+
+error[E0277]: `kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>` cannot be used as an `ON CONFLICT` target
+  --> src/type_check/compile_fail/capabilities/conflict_invalid.rs:37:46
+   |
+37 |     let _ = client.insert(&user).on_conflict(Case().when(User::bio.eq("a").then("b")));
+   |                                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected a physical table column, scalar expression over physical columns, or `Constraint`
+   |                                  |
+   |                                  required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::can::CanConflict` is not implemented for `kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>`
+   = help: the following other types implement trait `kova_kernel::dsl::can::CanConflict`:
+             Node<T>
+             kova_kernel::dsl::column::Column<T>
+             kova_kernel::dsl::function::scalar::AbsMarker
+             kova_kernel::dsl::function::scalar::LengthMarker
+             kova_kernel::dsl::function::scalar::LowerMarker
+             kova_kernel::dsl::function::scalar::Scalar<M, E>
+             kova_kernel::dsl::function::scalar::TrimMarker
+             kova_kernel::dsl::function::scalar::UpperMarker
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflictTarget<'_, Engine, (kova_kernel::dsl::component::Std, kova_kernel::dsl::arg::ArgAst), AppCodec>`
+note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
+   |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
+57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
+58 |         where
+59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`
+
+error[E0277]: incomplete `CASE` expression (currently in `When` state)
+  --> src/type_check/compile_fail/capabilities/conflict_invalid.rs:37:46
+   |
+37 |     let _ = client.insert(&user).on_conflict(Case().when(User::bio.eq("a").then("b")));
+   |                                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ complete the `CASE` branch with `.when(...).then(...)` before using it as a SQL expression
+   |                                  |
+   |                                  required by a bound introduced by this call
+   |
+   = help: the trait `kova_kernel::dsl::function::case::CaseComplete<Unset>` is not implemented for `When`
+help: the following other types implement trait `kova_kernel::dsl::function::case::CaseComplete<Out>`
+  --> /Users/me/Workspace/kova/kova-kernel/src/dsl/function/case.rs:36:1
+   |
+36 | impl<Out: IntoNullableOutput> CaseComplete<Out> for Then {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Then`
+...
+40 | impl<Out> CaseComplete<Out> for Else {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Else`
+   = note: required for `kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>` to implement `kova_kernel::dsl::operand::AstNode<'_, Engine, AppCodec>`
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflict<'_, Engine, AppCodec>`
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::arg::IntoArg<kova_kernel::dsl::clause::conflict::Conflict<'_, Engine, AppCodec>, kova_kernel::dsl::arg::ArgAst>`
+   = note: required for `Node<kova_kernel::dsl::function::case::Case<'_, Engine, Unset, When, AppCodec>>` to implement `kova_kernel::dsl::clause::conflict::IntoConflictTarget<'_, Engine, (kova_kernel::dsl::component::Std, kova_kernel::dsl::arg::ArgAst), AppCodec>`
+note: required by a bound in `Insert::<'c, 'a, T, E, R, kova_sqlite::query::insert::NoConflict, X>::on_conflict`
+  --> /Users/me/Workspace/kova/kova-sqlite/src/query/insert.rs:59:16
+   |
+54 | impl<'c, 'a, T, E, R, X> Insert<'c, 'a, T, E, R, NoConflict, X>
+...
+57 |     pub fn on_conflict<A, M>(mut self, targets: A) -> Insert<'c, 'a, T, E, R, ConflictTarget, X>
+58 |         where
+59 |             A: IntoConflictTarget<'a, Sqlite, M, X>, {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Insert::<'c, 'a, T, E, R, NoConflict, X>::on_conflict`

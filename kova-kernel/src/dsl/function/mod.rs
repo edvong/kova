@@ -1,7 +1,11 @@
 mod aggregate;
 mod scalar;
 mod window;
+mod case;
 
+pub use self::case::{
+    CanWhen, Case, CaseComplete, Else, Init, IntoCaseBranch, Then, Unset, When,
+};
 pub use self::aggregate::{
     Aggregate, AggregateBuild, AggregateMarker, Avg, AvgMarker, Count, CountMarker, Max, MaxMarker,
     Min, MinMarker, Sum, SumMarker, Wildcard,
@@ -83,6 +87,10 @@ pub enum StandardFunction<'a, DB: Database> {
     Abs(Box<Operand<'a, DB>>),
     Coalesce(Box<Operand<'a, DB>>, Box<Operand<'a, DB>>),
     Concat(Vec<Operand<'a, DB>>),
+    Case {
+        branches: Vec<(Condition<'a, DB, ()>, Operand<'a, DB>)>,
+        else_: Option<Box<Operand<'a, DB>>>,
+    },
 }
 
 #[derive(Clone, Copy)]

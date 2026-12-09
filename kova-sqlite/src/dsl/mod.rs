@@ -20,8 +20,8 @@ pub(crate) use {
 
 pub mod func {
     pub use crate::dsl::function::{
-        Abs, Avg, Bm25, Coalesce, Concat, Count, Exists, GroupConcat, Highlight, Json, JsonEach,
-        JsonExtract, JsonGroupArray, JsonObject, JsonTree, JsonbExtract, JsonbGroupArray,
+        Abs, Avg, Bm25, Case, Coalesce, Concat, Count, Exists, GroupConcat, Highlight, Json,
+        JsonEach, JsonExtract, JsonGroupArray, JsonObject, JsonTree, JsonbExtract, JsonbGroupArray,
         JsonbObject, Length, Lower, Math, Max, Min, NotExists, Snippet, Sum, Trim, Upper,
     };
 

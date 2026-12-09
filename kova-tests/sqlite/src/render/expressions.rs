@@ -114,3 +114,39 @@ fn math_nesting_and_agg_modifiers_isolation() {
         "[Float8(10.0), Float8(2.0), Float8(3.0), Float8(4.0), Float8(5.0), Int8(1), Float8(0.0), Int8(1), Text(\"N/A\")]"
     );
 }
+
+#[test]
+fn concat_and_case_when_rendering() {
+    use kova::dsl::func::{Case, Concat, Lower};
+    let client = render_client();
+
+    let cap = capture_one(|| {
+        client
+            .select::<User>()
+            .columns((
+                Concat((User::name, " - ", Lower(User::name))),
+                Case()
+                    .when(User::balance.ge(1000.0))
+                    .then("VIP")
+                    .when(User::balance.ge(100.0))
+                    .then(User::name)
+                    .else_("Basic")
+                    .alias(User::name),
+                Case()
+                    .when(User::is_active.eq(true))
+                    .then(10_i16)
+                    .when(User::id.eq(1))
+                    .then(User::id),
+            ))
+            .load_in::<(String, String, Option<i32>)>()
+    });
+
+    assert_eq!(
+        cap.sql,
+        r#"select concat("user"."name", ?, lower("user"."name")), case when "user"."balance" >= ? then ? when "user"."balance" >= ? then "user"."name" else ? end as "name", case when "user"."is_active" = ? then ? when "user"."id" = ? then "user"."id" end from "user""#
+    );
+    assert_eq!(
+        cap.params,
+        r#"[Text(" - "), Float8(1000.0), Text("VIP"), Float8(100.0), Text("Basic"), Int8(1), Int8(10), Int8(1)]"#
+    );
+}

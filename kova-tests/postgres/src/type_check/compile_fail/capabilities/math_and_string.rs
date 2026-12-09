@@ -1,5 +1,5 @@
 use kova::Options;
-use kova::dsl::func::{Abs, Avg, Concat, Count, Length, Lower, Sum, Trim, Upper};
+use kova::dsl::func::{Abs, Avg, Case, Concat, Count, Length, Lower, Sum, Trim, Upper};
 use models::type_check::event_log::EventLog;
 use models::type_check::order::Order;
 use models::type_check::user::User;
@@ -39,6 +39,9 @@ fn main() {
     let _ = client.select::<User>().columns(Length(Order::amount));
     let _ = client.select::<User>().columns(Trim(User::id));
     let _ = client.select::<User>().columns(Trim(User::is_active));
+    let _ = client.select::<User>().filter(
+        Case().when(User::is_active.eq(true)).then(1_i32).else_(0_i32).like("%1%"),
+    );
 
     // 4. Output type transition: Length/Count -> Static<i64> (loses CanString); Lower -> Static<String> (no CanMath)
     let _ = client.select::<User>().filter(Length(User::name).like("%1%"));
